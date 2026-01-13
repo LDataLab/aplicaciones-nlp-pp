@@ -15,32 +15,13 @@ execute:
 
 ---
 
-# Inventario {background-color="#fdede8"}
+# Introducción {background-color="#fdede8"}
 
 ## Depósito general de archivos
 
-```
-.
-├── Exceles
-│   ├── 251111_BASE PROCURACIÓN DE FONDOS_2025-11-12.xlsx
-│   ├── 251111_ODs_2025-11-12.xlsx
-│   ├── 251111_Suscripciones_2025-11-12.xlsx
-│   └── Historico_Donativos_2025-10-23.xlsx
-├── Perfiles
-│   ├── 2016
-│   ├── 2017
-│   ├── 2018
-│   ├── 2019
-│   ├── 2020
-│   ├── 2021
-│   ├── 2022
-│   ├── 2023
-│   ├── 2024
-│   ├── 2025
-│   └── Perfiles_Word
-└── Reportes CRM
-    └── SolicitudesInv_CRM_2025-10-23.csv
+```{python, echo=FALSE, results="hide", warning=FALSE, message=FALSE}
 
+print('hola')
 ```
 
 ## Perfiles
