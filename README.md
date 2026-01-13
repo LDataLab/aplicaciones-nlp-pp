@@ -1,93 +1,138 @@
+![](imgs/egytp_logo.jpg)
+
 # Aplicaciones de procesamiento del lenguaje natural en políticas públicas
 
+**Por Elena Villalobos Nolasco**
+
+- Otoño 2025.
+
+## Generalidades de la clase: 
+
+- Se impartirá de manera presencial en Mixcoac.
+- Horario: 18:30 a 21:00.
+	- Break de 19:40 a 19:50.
+    - Salón 2.4.
+	- Las clases se repartirán entre teóría y práctica, pero será una clase principalmente práctica.
+- Todo el contenido del curso se mostrará en este repositorio.
+- Las tareas se entregarán y calificarán en **canvas** pero se desarrollarán en el repositorio.
+- Necesitas una computadora para la clase, no tablet. 
+
+## Temario general
+
+1. Introducción al procesamiento del lenguaje natural (NLP).
+2. Preprocesamiento de texto
+3. Modelado de texto básico
+4. Embeddings 
+5. Modelado de texto avanzado
+6. Análisis de sentimientos y resumen automático
+7. Categorización/clasificación de texto
+8. Técnicas avanzadas de NLP 
+9. Linkeo de entidades
+10. Implicaciones éticas
+
+## Calendario
+
+| Clase | Tema                                          | Fecha            | Sede     |
+| ----- | --------------------------------------------- | ---------------- | -------- |
+| 01    | Introducción a NLP                            | [2026-01-14 Wed] | Mixcoac  |
+| 02    | Preprocesamiento de texto                     | [2026-01-21 Wed] | Mixcoac  |
+| 03    | Modelado de texto básico                      | [2026-01-28 Wed] | Mixcoac  |
+| 04    | Embeddings                                    | [2026-02-04 Wed] | Mixcoac  |
+| 05    | Modelado de texto avanzado                    | [2026-02-11 Wed] | Mixcoac  |
+| 06    | Análisis de sentimientos y resumen automático | [2026-02-18 Wed] | Mixcoac  |
+| 07    | Midterm evaluation                            | [2026-02-25 Wed] | Mixcoac  |
+| 08    | Categorización/clasificación de texto         | [2026-03-04 Wed] | Mixcoac  |
+| 09    | Técnicas avanzadas de NLP                     | [2026-03-11 Wed] | Mixcoac  |
+| 10    | Linkeo de entidades                           | [2026-03-18 Wed] | Mixcoac  |
+| 11    | Implicaciones éticas                          | [2026-03-25 Wed] | Mixcoac  |
+| 12    | Evaluación final                              | [2026-04-08 Wed] | Mixcoac  |
 
 
-## Getting started
+## Políticas de la clase
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Enfoque muy práctico.
+- Suposición de que quieres aprender:
+	- Asistencia importante.
+	- Si necesitas faltar avisar con anticipación y hacerte responsable de revisar el material visto.
+	- **NO** se grabarán las clases.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **NO** se permite el uso de teléfonos durante la clase.
 
-## Add your files
+- **NO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS**
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp.git
-git branch -M main
-git push -uf origin main
-```
+### Política de uso de modelos de lenguaje (LLMs) en la clase
 
-## Integrate with your tools
+Con el objetivo de fomentar habilidades de resolución de problemas, pensamiento crítico y lectura técnica, 
+el uso de modelos de lenguaje (LLMs) como ChatGPT, Claude, Gemini, Copilot, entre otros, estará 
+regulado bajo las siguientes pautas:
 
-* [Set up project integrations](https://gitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp/-/settings/integrations)
+1. **NO** esta permitido durante el horario de clase.
 
-## Collaborate with your team
+2. Uso para propósitos de la clase fuera del horario de clase:
+    - Antes de ir al uso de LLMs considera lo siguiente: 
+        - Revisar documentación oficial.
+        - Consultar recursos previamente compartidos (ej. notas del curso, cheatsheets, manuales, foros recomendados).
+        - Si es para resolver un error de programación:
+            - Revisar sintaxis detalladamente. 
+            - **Leer detalladamente los errores o resultados que arrojen los programas.**
+        - Hacer preguntas en clase o discutir con compañeros.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+    - En caso de utilizar LLMs para resolver preguntas, errores o apoyo con tareas, el estudiante debe de escribir 
+    y entregar el prompt exacto utilizado. 
+        - El prompt debe ser planteado de manera crítica y una vez realizado el paso anterior.
+        - Se deben evitar prompts genéricos del tipo “hazme el código de…” o “resuélveme esto”, y preferir en su lugar:
+            - “¿Por qué este error aparece si estoy usando tal librería?”
+            - “¿Cuál es la diferencia entre estos dos métodos?”
+            - “¿Qué significa este mensaje en la documentación de pandas?”
 
-## Test and Deploy
+3. Documentación del uso:
 
-Use the built-in continuous integration in GitLab.
+    - En cualquier entrega (scripts, notebooks, reportes) donde se haya consultado un LLM:
+    - Se debe incluir al final una sección titulada “Consultas realizadas con LLMs” que contenga:
+    - El prompt exacto usado.
+    - Un resumen breve de la respuesta y cómo fue utilizada (o descartada)
+    - Ejemplo: 
+        - **Prompt:** Estoy limpiando nombres para un proceso de record linkage en Python, y ya normalicé mayúsculas y tildes. 
+        Estoy utilizando `SequenceMatcher` para comparar nombres, pero me está fallando cuando hay diferencias menores como 
+        un segundo nombre adicional. ¿Hay una mejor métrica que considere esto y que esté disponible en alguna librería estándar?
+        - **Respuesta:** El LLM sugirió que `SequenceMatcher` no es la mejor opción para comparar nombres con estructuras distintas
+         y que en estos casos es mejor usar `Jaro-Winkler` o `SoftTF-IDF`, ya que son más tolerantes a errores de inserción y 
+         transposición. También sugirió usar `jellyfish` o `textdistance` como librerías de Python que implementan estas métricas.
+        - **Uso:** Probé con `jellyfish.jaro_winkler_similarity()` y obtuve mejores resultados en pares con nombres compuestos.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
-***
+4. Evaluación y ética: 
+    - El uso no transparente de LLMs será considerado una falta a la honestidad académica.
+    - El propósito de esta política no es prohibir herramientas, sino fomentar su uso ético, consciente y crítico.
 
-# Editing this README
+## Evaluación
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Concepto                  | Porcentaje
+| ------------------------  | ----------
+| Tareas                    |  60
+| Evaluación intermedia     |  20 
+| Evaluación final          |  20
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Repositorio
 
-## Name
-Choose a self-explaining name for your project.
+- Las presentaciones para el curso están la carpeta de `slides`.
+- La estructura de este repo es parte de lo que se enseña en este curso.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Contacto
+- villalobos_elena@tec.mx
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Office-hours
+- A petición a mi correo 
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Referencias 
+- Patel, A. A., & Arasanipalai, A. U. (2021). Applied natural language processing in the enterprise. " O'Reilly Media, Inc.".
+- Vajjala, S., Majumder, B., Gupta, A., & Surana, H. (2020). Practical natural language processing: a comprehensive guide to building real-world NLP systems. O'Reilly Media.
+- Jurafsky, D., & Martin, J. H. (2024) Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition.
+- Lane, H., & Dyshel, M. (2025). Natural language processing in action. Simon and Schuster.
+- Bird, S., Klein, E., & Loper, E. (2009). Natural language processing with Python: analyzing text with the natural language toolkit. " O'Reilly Media, Inc.".
+- Sri, M. (2021). Practical natural language processing with Python: With case studies from industries using text data at scale. Apress.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

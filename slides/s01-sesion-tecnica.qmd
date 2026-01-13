@@ -1,0 +1,239 @@
+---
+title: Introducción al Procesamiento de Lenguaje Natural
+subtitle: "Clase 1"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+date: today
+
+execute:
+  freeze: auto
+
+---
+
+# Inventario {background-color="#fdede8"}
+
+## Depósito general de archivos
+
+```
+.
+├── Exceles
+│   ├── 251111_BASE PROCURACIÓN DE FONDOS_2025-11-12.xlsx
+│   ├── 251111_ODs_2025-11-12.xlsx
+│   ├── 251111_Suscripciones_2025-11-12.xlsx
+│   └── Historico_Donativos_2025-10-23.xlsx
+├── Perfiles
+│   ├── 2016
+│   ├── 2017
+│   ├── 2018
+│   ├── 2019
+│   ├── 2020
+│   ├── 2021
+│   ├── 2022
+│   ├── 2023
+│   ├── 2024
+│   ├── 2025
+│   └── Perfiles_Word
+└── Reportes CRM
+    └── SolicitudesInv_CRM_2025-10-23.csv
+
+```
+
+## Perfiles
+
+
+:::: {.columns}
+
+::: {.column style="width:50%; font-size: 0.8em;"}
+
+
+- Ordenamiento de carpetas
+
+```
+.
+├── 2016
+│   ├── Familiares_o_Grupos
+│   └── Individuales
+├── 2017
+│   ├── Empresas
+│   └── Individuales
+├── 2018
+│   ├── Empresas
+│   ├── Familiares_o_Grupos
+│   └── Individuales
+├── 2019
+│   ├── Empresas
+│   ├── Individuales
+│   └── familiares_o_grupos
+├── 2020
+│   ├── Empresas
+│   ├── Individuales
+│   └── familiares_o_grupos
+├── 2021
+│   ├── Empresas
+│   ├── Individuales
+│   └── familiares_o_grupos
+├── 2022
+│   ├── Empresas
+│   ├── Individuales
+│   ├── familiares_o_grupos
+│   └── individuales
+├── 2023
+│   ├── Empresas
+│   ├── Individuales
+│   └── familiares_o_grupos
+├── 2024
+│   ├── Empresas
+│   ├── Individuales
+│   ├── especiales
+│   └── individuales
+├── 2025
+│   ├── Empresas
+│   └── Individuales
+└── Perfiles_Word
+    ├── 2016
+    ├── 2017
+    ├── 2018
+    ├── 2019
+    ├── 2020
+    ├── 2021
+    ├── 2022
+    ├── 2023
+    ├── 2024
+    └── 2025
+```
+- Igual en Word*
+
+
+:::
+
+::: {.column style="width:50%; font-size: 0.8em;"}
+
+- Cantidad de archivos por carpeta::
+
+```
+| Cantidad | Año  | Categoría           |
+| -------  | ---- | ------------------- |
+|      386 | 2021 | Individuales        |
+|      340 | 2024 | Empresas            |
+|      296 | 2022 | Individuales        |
+|      273 | 2019 | Individuales        |
+|      269 | 2025 | Empresas            |
+|      265 | 2018 | Individuales        |
+|      262 | 2023 | Empresas            |
+|      256 | 2023 | Individuales        |
+|      204 | 2017 | Individuales        |
+|      183 | 2020 | Individuales        |
+|      154 | 2020 | Empresas            |
+|      135 | 2022 | Empresas            |
+|      127 | 2024 | Individuales        |
+|      109 | 2025 | Individuales        |
+|      105 | 2016 | Individuales        |
+|       86 | 2021 | Empresas            |
+|       24 | 2019 | Empresas            |
+|       19 | 2018 | Empresas            |
+|       11 | 2021 | familiares_o_grupos |
+|        9 | 2022 | familiares_o_grupos |
+|        5 | 2023 | familiares_o_grupos |
+|        5 | 2019 | familiares_o_grupos |
+|        3 | 2020 | familiares_o_grupos |
+|        3 | 2017 | Empresas            |
+|        1 | 2024 | especiales          |
+|        1 | 2018 | Familiares_o_Grupos |
+|        1 | 2016 | Familiares_o_Grupos |
+```
+
+- Total de perfiles: 3,532
+:::
+
+::::
+
+---
+
+
+
+# Exceles y csv {background-color="#fdede8"} 
+
+## Solicitudes 
+### SolicitudesInv_CRM_2025-10-23.csv
+
+<small>
+Columnas:
+
+  1. Solicitud de investigación: Nombre de ADV Solicitud de investigación
+  2. Fecha Captura
+  3. Fecha Investigación entregada
+  4. Fecha compromiso de entrega
+  5. Cuenta
+  6. Nivel de perfil
+  7. Frontliner solicitante
+  8. Responsable
+  9. Etapa
+
+Filas en archivo: 1052
+
+</small>
+
+
+## Oportunidad de donación
+### 251111_ODs_2025-11-12.xlsx
+
+
+|       Hojas      |  Columnas   |    Filas   |
+|------------------|-------------|------------|
+| ODs              |    43       |    8,620   |
+| Claves de campus |    4        |     137    |
+| Claves Regiones  |    2        |  133,688   |
+| Consj&Inst       |    2        |     20     |
+| CATÁLOGO I Y CD  |    5        |     632    |
+
+
+
+
+## Procuración de fondos
+### 251111_BASE PROCURACIÓN DE FONDOS_2025-11-12.xlsx
+
+|       Hojas      |  Columnas   |    Filas   |
+|------------------|-------------|------------|
+| Base             |    76       |  132,856   |
+| Claves campus    |    4        |     142    |
+| Claves Regiones  |    2        |  133,688   |
+| Catálogo Campus  |    4        |     36     |
+
+
+
+
+## Donaciones histórico
+### Historico_Donativos_2025-10-23.xlsx
+
+
+|       Hojas      |  Columnas   |    Filas   |
+|------------------|-------------|------------|
+| Global           |    47       |  1,048,916 |
+| Sheet1           |    NA       |  NA        |
+| Sheet4           |    NA       |  NA        |
+| Sheet2           |    NA       |  NA        |
+| Sheet3           |    NA       |  NA        |
+
+## Suscripciones
+### 251111_Suscripciones_2025-11-12.xlsx
+
+Hojas:
+
+- SuscripcionesActivasTarjetaPara
+- Recurrencias
+- Catálogo campus
+
+
+
+
+
+# ¡Gracias! {background-color="#fdede8"} 
+
+
+
+
