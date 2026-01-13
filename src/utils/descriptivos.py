@@ -10,3 +10,4 @@ def descriptivos(valores):
     print('\n Max:', valores.max())
     print('\n Min:', valores.min())
 
+
