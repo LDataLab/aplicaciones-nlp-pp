@@ -1,6 +1,6 @@
 ---
-title: Introducción al Procesamiento de Lenguaje Natural
-subtitle: "Clase 1"
+title: Introducción NLP
+subtitle: "Clase 01"
 format: clean-revealjs
 html-math-method:
   method: mathjax
@@ -8,213 +8,157 @@ html-math-method:
 
 author:
   - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
 date: today
 
 execute:
   freeze: auto
 
+bibliography: references.bib
 ---
 
 # Introducción {background-color="#fdede8"}
 
-## Depósito general de archivos
+## Natural Language Processing
+### NLP
 
-```{python, echo=FALSE, results="hide", warning=FALSE, message=FALSE}
+- Si las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?
+- El lenguaje natural es la principal forma de comunicarnos entre los seres humanos.
 
-print('hola')
-```
-
-## Perfiles
-
-
-:::: {.columns}
-
-::: {.column style="width:50%; font-size: 0.8em;"}
+> Área de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. [@vajjala2020practical]
 
 
-- Ordenamiento de carpetas
+## Aplicaciones
 
-```
-.
-├── 2016
-│   ├── Familiares_o_Grupos
-│   └── Individuales
-├── 2017
-│   ├── Empresas
-│   └── Individuales
-├── 2018
-│   ├── Empresas
-│   ├── Familiares_o_Grupos
-│   └── Individuales
-├── 2019
-│   ├── Empresas
-│   ├── Individuales
-│   └── familiares_o_grupos
-├── 2020
-│   ├── Empresas
-│   ├── Individuales
-│   └── familiares_o_grupos
-├── 2021
-│   ├── Empresas
-│   ├── Individuales
-│   └── familiares_o_grupos
-├── 2022
-│   ├── Empresas
-│   ├── Individuales
-│   ├── familiares_o_grupos
-│   └── individuales
-├── 2023
-│   ├── Empresas
-│   ├── Individuales
-│   └── familiares_o_grupos
-├── 2024
-│   ├── Empresas
-│   ├── Individuales
-│   ├── especiales
-│   └── individuales
-├── 2025
-│   ├── Empresas
-│   └── Individuales
-└── Perfiles_Word
-    ├── 2016
-    ├── 2017
-    ├── 2018
-    ├── 2019
-    ├── 2020
-    ├── 2021
-    ├── 2022
-    ├── 2023
-    ├── 2024
-    └── 2025
-```
-- Igual en Word*
+![Tomado de @vajjala2020practical](imgs/aplicaciones.png)
+
+## Aplicaciones
+
+- **Text classification**: Asignar texto a un conjunto conocido de categorías.
+	- **Sentiment analysis**: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral) 
+- **Topic modeling**: Descubrir estructuras temáticas de una gran colección de documentos. 
+- **Language modeling**: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.
+	- **Text and audio generation**: Generación automática de texto o audio a partir de datos previos. 
+
+## Aplicaciones
+- **Machine translation**: Traducir texto de un idioma a otro sin intervención humana. 
+- **Speech recognition**: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).  
+- **Question answering (QA)**: Dado un texto o una pregunta, generar una respuesta apropiada. 
+- **Text summarization**: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.
+- **Information retrieval**: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda). 
+
+## Aplicaciones[^1]
+
+- **Chatbots**: Sistemas que responden automáticamente a preguntas de los usuarios.
+- **Text-to-speech (TTS) y and speech-to-text (STT)**: Conversión entre texto y audio. 
+- **Voicebots**: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).
+- **Information extraction**: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas. 
+
+[^1]: Tomado de @patel2021applied  
+ 
+## Aplicaciones
+### Dificultad
+
+![Tomado de @vajjala2020practical](imgs/dificultad.png)
+
+:::{.notes}
+construcción de sistemas de diálogo
+
+
+Muchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala.
+:::
+
+## Un poco de historia...
+
+- **1950**: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.
+- **1954**: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).
+- **1966**: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.
+- **Década de 1980**: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.
+- **Década de 1990**: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.
+- **2010**: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM).
+
+## Un poco de historia...
+
+### Puntos de inflexión
+
+- **2014**: Popularización de asistentes de voz (voicebots).
+- **2016**: Traducción automática neuronal a gran escala.
+- **2018**: Modelos de lenguaje preentrenados (por ejemplo, BERT).
+- **2019**: Modelos generativos basados en transformers (GPT-2).
+- **2020**: Modelos de lenguaje a gran escala (GPT-3).
+
+
+## ¿Por qué NLP tiene sus dificultades?
+
+- **Ambigüedad**: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.
+	- *¿Cómo están emparentadas Maria y Susana?*
+
+- **Sentido común**: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.
+
+- **Creatividad y variabilidad**: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.
+
+- **Diversidad entre idiomas**: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.
+
+
+:::{.notes}
+	- Maria y Susana son hermanas
+	- Maria y Susana son madres
+
+
+A solution that works for one language might not work at all for
+another language. This means that one either builds a solution that is language agnos‐
+tic or that one needs to build separate solutions for each language. While the first one
+is conceptually very hard, the other is laborious and time intensive.
 
 
 :::
 
-::: {.column style="width:50%; font-size: 0.8em;"}
 
-- Cantidad de archivos por carpeta::
+## Aproximaciones a tareas de NLP
 
-```
-| Cantidad | Año  | Categoría           |
-| -------  | ---- | ------------------- |
-|      386 | 2021 | Individuales        |
-|      340 | 2024 | Empresas            |
-|      296 | 2022 | Individuales        |
-|      273 | 2019 | Individuales        |
-|      269 | 2025 | Empresas            |
-|      265 | 2018 | Individuales        |
-|      262 | 2023 | Empresas            |
-|      256 | 2023 | Individuales        |
-|      204 | 2017 | Individuales        |
-|      183 | 2020 | Individuales        |
-|      154 | 2020 | Empresas            |
-|      135 | 2022 | Empresas            |
-|      127 | 2024 | Individuales        |
-|      109 | 2025 | Individuales        |
-|      105 | 2016 | Individuales        |
-|       86 | 2021 | Empresas            |
-|       24 | 2019 | Empresas            |
-|       19 | 2018 | Empresas            |
-|       11 | 2021 | familiares_o_grupos |
-|        9 | 2022 | familiares_o_grupos |
-|        5 | 2023 | familiares_o_grupos |
-|        5 | 2019 | familiares_o_grupos |
-|        3 | 2020 | familiares_o_grupos |
-|        3 | 2017 | Empresas            |
-|        1 | 2024 | especiales          |
-|        1 | 2018 | Familiares_o_Grupos |
-|        1 | 2016 | Familiares_o_Grupos |
-```
+- **Basadas en reglas o heurísticos**: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.
 
-- Total de perfiles: 3,532
-:::
+- **Machine learning tradicional**: Enfoques estadísticos basados en datos y características diseñadas manualmente.
 
-::::
+- **Redes neuronales**: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor.
 
 ---
 
+![Tomado de @vajjala2020practical](imgs/nlp-otras.png)
 
+## ¿Por qué DL no es la solución definitiva para NLP?
+### Primera parte
 
-# Exceles y csv {background-color="#fdede8"} 
+- **Dependencia de datos:** Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.
 
-## Solicitudes 
-### SolicitudesInv_CRM_2025-10-23.csv
+- **Adaptación de dominio:** Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.
 
-<small>
-Columnas:
+- **Falta de interpretabilidad:** A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas.
 
-  1. Solicitud de investigación: Nombre de ADV Solicitud de investigación
-  2. Fecha Captura
-  3. Fecha Investigación entregada
-  4. Fecha compromiso de entrega
-  5. Cuenta
-  6. Nivel de perfil
-  7. Frontliner solicitante
-  8. Responsable
-  9. Etapa
+## ¿Por qué DL no es la solución definitiva para NLP?
+### Segunda parte
 
-Filas en archivo: 1052
+- **Sentido común y razonamiento:** Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.
 
-</small>
+- **Costo computacional:** Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).
 
+- **Validación**: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal.
 
-## Oportunidad de donación
-### 251111_ODs_2025-11-12.xlsx
+## NLP Pipeline
+### Como está implementado el temario del curso
 
-
-|       Hojas      |  Columnas   |    Filas   |
-|------------------|-------------|------------|
-| ODs              |    43       |    8,620   |
-| Claves de campus |    4        |     137    |
-| Claves Regiones  |    2        |  133,688   |
-| Consj&Inst       |    2        |     20     |
-| CATÁLOGO I Y CD  |    5        |     632    |
+![Tomado de @vajjala2020practical](imgs/pipeline-nlp.png)
 
 
 
+:::{.notes}
+Y no siempre el costo vale la pena, comparado con tareas
+:::
 
-## Procuración de fondos
-### 251111_BASE PROCURACIÓN DE FONDOS_2025-11-12.xlsx
-
-|       Hojas      |  Columnas   |    Filas   |
-|------------------|-------------|------------|
-| Base             |    76       |  132,856   |
-| Claves campus    |    4        |     142    |
-| Claves Regiones  |    2        |  133,688   |
-| Catálogo Campus  |    4        |     36     |
-
-
-
-
-## Donaciones histórico
-### Historico_Donativos_2025-10-23.xlsx
-
-
-|       Hojas      |  Columnas   |    Filas   |
-|------------------|-------------|------------|
-| Global           |    47       |  1,048,916 |
-| Sheet1           |    NA       |  NA        |
-| Sheet4           |    NA       |  NA        |
-| Sheet2           |    NA       |  NA        |
-| Sheet3           |    NA       |  NA        |
-
-## Suscripciones
-### 251111_Suscripciones_2025-11-12.xlsx
-
-Hojas:
-
-- SuscripcionesActivasTarjetaPara
-- Recurrencias
-- Catálogo campus
-
-
-
-
-
-# ¡Gracias! {background-color="#fdede8"} 
-
+# Referencias
 
 
 

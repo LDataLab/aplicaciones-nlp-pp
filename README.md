@@ -20,30 +20,96 @@
 ## Temario general
 
 1. Introducción al procesamiento del lenguaje natural (NLP).
-2. Preprocesamiento de texto
-3. Modelado de texto básico
-4. Embeddings 
-5. Modelado de texto avanzado
-6. Análisis de sentimientos y resumen automático
-7. Categorización/clasificación de texto
-8. Técnicas avanzadas de NLP 
-9. Linkeo de entidades
-10. Implicaciones éticas
+	- ¿Qué es NLP?
+	- Principales aplicaciones de NLP
+	- Breve historia del NLP
+	- Heurísticas - ML - DL
+	- Alcances y limitaciones actuales del NLP
+
+2. Adquisición de datos y limpieza de texto
+	- Fuentes de datos textuales:
+		- documentos
+		- bases de datos
+		- APIs
+		- web scraping
+	- Formatos comunes (TXT, CSV, JSON, PDF)
+	- Problemas frecuentes en datos textuales:
+		- ruido
+		- codificación
+		- duplicados
+		- textos incompletos
+
+3. Preprocesamiento de texto
+	- Normalización de texto: minúsculas, eliminación de signos, manejo de acentos
+	- Tokenización
+	- Stopwords
+	- Stemming y lematización
+	- Consideraciones lingüísticas y de dominio
+	- Cuándo no preprocesar demasiado
+
+4. Modelado de texto básico
+	- N-gramas
+		- Bag of Words
+		- N-gramas de palabras y caracteres
+		- Ventajas y limitaciones
+		- Casos de uso prácticos
+	- Embeddings
+		- ¿Qué son?
+		- Word embeddings vs document embeddings
+		- Similitud semántica
+		- Uso de embeddings preentrenados
+
+5. Linkage de entidades
+	- ¿Qué es entity linkage y por qué es relevante?
+	- Identificación y normalización de entidades
+	- Bloqueo
+	- Métodos basados en reglas y similitud
+	- Métricas de evaluación
+	- Ambigüedad y duplicados en texto
+
+6. Modelado de texto con Machine Learning
+	-  Categorización de texto
+		- Clasificación supervisada
+	- Topic Modeling
+		- Modelado no supervisado
+		- Limitaciones, supuestos y validación
+	-  Otros modelos
+		- Clustering de documentos
+		- Recuperación de información
+	- Casos híbridos supervisado / no supervisado
+
+7. Evaluación, validación, implementación
+	- Métricas y limitaciones
+	- Validación humana y cualitativa
+	- Análisis de errores
+
+8. Técnicas avanzadas: Deep Learning y LLMs enfoque práctico
+	- Redes neuronales para texto
+	- Transformers y self-attention
+	- Modelos de lenguaje
+	- LLMs: capacidades y límites
+	- Uso práctico de modelos preentrenados
+
+9. Implicaciones éticas y sociales del NLP
+	- Sesgos en datos y modelos
+	- Alucinaciones y errores
+	- Privacidad y uso responsable
+	- Impacto social y laboral
 
 ## Calendario
 
 | Clase | Tema                                          | Fecha            | Sede     |
 | ----- | --------------------------------------------- | ---------------- | -------- |
 | 01    | Introducción a NLP                            | [2026-01-14 Wed] | Mixcoac  |
-| 02    | Preprocesamiento de texto                     | [2026-01-21 Wed] | Mixcoac  |
-| 03    | Modelado de texto básico                      | [2026-01-28 Wed] | Mixcoac  |
-| 04    | Embeddings                                    | [2026-02-04 Wed] | Mixcoac  |
-| 05    | Modelado de texto avanzado                    | [2026-02-11 Wed] | Mixcoac  |
-| 06    | Análisis de sentimientos y resumen automático | [2026-02-18 Wed] | Mixcoac  |
+| 02    | Adquisicion de datos y preprocesamiento       | [2026-01-21 Wed] | Mixcoac  |
+| 03    | Modelado de texto básico y exploratorio       | [2026-01-28 Wed] | Mixcoac  |
+| 04    | Linkage de entidades                          | [2026-02-04 Wed] | Mixcoac  |
+| 05    | Categorización de texto                       | [2026-02-11 Wed] | Mixcoac  |
+| 06    | Topic modeling                                | [2026-02-18 Wed] | Mixcoac  |
 | 07    | Midterm evaluation                            | [2026-02-25 Wed] | Mixcoac  |
-| 08    | Categorización/clasificación de texto         | [2026-03-04 Wed] | Mixcoac  |
-| 09    | Técnicas avanzadas de NLP                     | [2026-03-11 Wed] | Mixcoac  |
-| 10    | Linkeo de entidades                           | [2026-03-18 Wed] | Mixcoac  |
+| 08    | Otros modelos clásicos                        | [2026-03-04 Wed] | Mixcoac  |
+| 09    | Evaluación, validación, implementación        | [2026-03-11 Wed] | Mixcoac  |
+| 10    | Técnicas avanzadas de NLP                     | [2026-03-18 Wed] | Mixcoac  |
 | 11    | Implicaciones éticas                          | [2026-03-25 Wed] | Mixcoac  |
 | 12    | Evaluación final                              | [2026-04-08 Wed] | Mixcoac  |
 
@@ -106,13 +172,23 @@ regulado bajo las siguientes pautas:
     - El uso no transparente de LLMs será considerado una falta a la honestidad académica.
     - El propósito de esta política no es prohibir herramientas, sino fomentar su uso ético, consciente y crítico.
 
+
+
 ## Evaluación
 
-| Concepto                  | Porcentaje
-| ------------------------  | ----------
-| Tareas                    |  60
-| Evaluación intermedia     |  20 
-| Evaluación final          |  20
+- Trabajo en pares 
+- Desarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.
+
+Los componentes de la calificación incluyen:
+
+  Concepto                 Responsabilidad   Porcentaje
+  ------------------------ ----------------  ------------
+  Tareas                   Pares              50
+  Exposiciones[^1]         Pares              20 
+  Evaluación intermedia    Individual         15
+  Evaluación final         Individual         15
+
+[^1]: Algunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos.
 
 
 ## Repositorio
