@@ -228,12 +228,15 @@ Los componentes de la calificación incluyen:
 - Pasarme su usuario para el repositorio
 - Hacer pares
 - Crear un su propio repositorio
+- Hacerme mantainer 
+- Mandarme correo con los nombres de los integrantes (ASAP).
+
+Tarea 1 en canvas (todavía por actualizar): 
 - Su repositorio debe de tener:
 	- `.envrc`
 	- `.secrets` con credenciales
 		-  [**NUNCA SE SUBE AL REPOSITORIO**]{.bg style="--col: #e64173"}
 	- conexión individual a la base de datos de `several_db_`
-- Tarea 1 en canvas
 
 
 ## Nuevos elementos en infraestructura

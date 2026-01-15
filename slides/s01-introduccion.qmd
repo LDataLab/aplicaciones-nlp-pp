@@ -74,11 +74,18 @@ Muchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: m
 ## Un poco de historia...
 
 - **1950**: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.
+
+![Tomado de Wikipedia 14 de enero del 2016](imgs/turing.png)
+
+## Un poco de historia...
+
 - **1954**: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).
 - **1966**: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.
 - **Década de 1980**: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.
 - **Década de 1990**: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.
 - **2010**: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM).
+
+
 
 ## Un poco de historia...
 
