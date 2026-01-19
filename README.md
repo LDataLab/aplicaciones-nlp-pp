@@ -181,12 +181,13 @@ regulado bajo las siguientes pautas:
 
 Los componentes de la calificación incluyen:
 
-  Concepto                 Responsabilidad   Porcentaje
-  ------------------------ ----------------  ------------
-  Tareas                   Pares              50
-  Exposiciones[^1]         Pares              20 
-  Evaluación intermedia    Individual         15
-  Evaluación final         Individual         15
+
+Concepto                 Responsabilidad   Porcentaje
+------------------------ ----------------  ------------
+Tareas                   Pares              50
+Exposiciones[^1]         Pares              20 
+Evaluación intermedia    Individual         15
+Evaluación final         Individual         15
 
 [^1]: Algunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos.
 
