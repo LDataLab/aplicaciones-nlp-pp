@@ -1,0 +1,327 @@
+---
+title: Adquisión de datos, limpieza y preprocesamiento de texto
+subtitle: "Clase 02"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
+date: today
+
+execute:
+  freeze: auto
+
+bibliography: references.bib
+---
+
+
+# Adquisición de datos y limpieza de texto {background-color="#fdede8"}
+
+
+## Fuentes de datos textuales
+### Documentos
+
+- Los documentos suelen ser una de las fuentes más comunes de texto,
+pero también de las más problemáticas para análisis automatizado.
+Generalmente están diseñados para lectura humana, no para procesamiento computacional.
+
+- Formatos comunes
+	- `.doc`, `.docx`
+	- `.pdf`
+
+
+## Fuentes de datos textuales
+### Documentos
+
+
+- Herramientas en Python
+
+```
+# Word
+uv add python-docx
+
+# PDF (texto digital, no escaneado)
+uv add pdfminer.six 
+```
+
+**Consideraciones importantes**
+
+- Los PDFs pueden ser:
+	- texto digital (extraíble)
+ 	- El orden del texto puede perderse
+	- Encabezados y pies de página suelen repetirse
+
+:::{.notes}
+Extraer texto de un PDF no significa que ya tengamos un texto ‘limpio’.
+:::
+
+## Fuentes de datos textuales
+### Bases de datos
+
+Las bases de datos suelen ser la fuente más estable y estructurada
+para trabajar con texto, aunque el texto no siempre esté limpio.
+
+- Formatos comunes
+	- `csv`
+	- `json`
+	- `sql`
+	- `parquet`
+
+- Estructura clara
+- Metadatos asociados (fechas, ids, categorías)
+- Fácil integración con pipelines de análisis
+
+
+:::{.notes}
+
+Los archivos Parquet son un formato de almacenamiento de datos de código abierto, optimizado para el análisis de grandes volúmenes de datos (Big Data), que organiza la información de forma columnar en lugar de por filas, lo que permite una compresión y lectura más eficientes de datos específicos para consultas analíticas en sistemas como Hadoop y Spark. Son binarios, auto-descriptivos (incluyen metadatos) y ofrecen un alto rendimiento para cargas de trabajo analíticas, siendo muy usados en Data Lakes y almacenes de datos. 
+:::
+
+## Fuentes de datos textuales
+### APIs
+
+Las APIs permiten acceder a datos actualizados y reproducibles,
+pero requieren entender límites técnicos y de uso.
+
+- Características típicas
+	- Requieren un token personal
+	- Uso de variables de entorno (`.secrets`)
+	- Paginación y límites de descarga
+
+
+## Fuentes de datos textuales
+### APIs
+
+- Buenas prácticas
+	- Nunca hardcodear tokens
+	- Descargar solo las variables necesarias
+	- Usar APIs para actualizaciones, no históricos completos
+
+
+
+```
+curl -L \
+  "https://data.cityofnewyork.us/api/v3/views/43nn-pn8j/query.csv?pageNumber=1&pageSize=2000&app_token=${APITOKEN}" \
+    -o data/restaurant_inspections.csv
+```
+
+
+## Fuentes de datos textuales
+### Web scraping
+
+El web scraping permite obtener texto directamente de páginas web
+cuando no existe una API disponible.
+
+- Requiere entender
+	- La estructura HTML de la página
+	- Selectores (tags, clases, ids)
+	- Paginación y enlaces internos
+
+- Herramientas comunes
+	- `requests`
+	- `BeautifulSoup`
+	- `lxml`
+
+
+## Fuentes de datos textuales
+### Web scraping
+
+- Consideraciones éticas y técnicas
+	- Revisar `robots.txt`
+	- No sobrecargar servidores
+	- Respetar términos de uso
+
+## Problemas frecuentes en datos textuales:
+
+El principal reto en NLP es la calidad y consistencia del texto.
+
+**Problemas comunes**
+
+- **Ruido**: encabezados, firmas, caracteres extraños
+- **Codificación**: acentos mal interpretados, símbolos rotos
+- **Duplicados**: documentos repetidos o versiones similares
+- **Textos incompletos**: cortes, OCR parcial, campos truncados
+
+- Estos problemas impactan directamente en la tokenización, los conteos de frecuencia, embeddings, modelos de clasificación
+- Un modelo muy sofisticado no arregla un texto mal extraído.
+
+## OJO
+
+Antes de modelar texto, es fundamental entender:
+
+- de dónde viene
+- cómo fue creado
+- el contexto de esa información
+- qué se perdió en el proceso de extracción
+
+
+# Preprocesamiento de texto {background-color="#fdede8"}
+
+## Preprocesamiento 
+
+- El preprocesamiento transforma texto crudo en una representación
+más manejable para análisis computacional.
+
+- No existe un preprocesamiento “correcto” universal:
+depende del idioma, del dominio y del objetivo analítico.
+
+- Qué es señal y qué es ruido en el texto
+
+## Expresiones regulares
+
+Las expresiones regulares permiten buscar, filtrar o modificar
+patrones de texto de forma flexible.
+Son una herramienta poderosa, pero fácil de usar incorrectamente.
+
+
+## Expresiones regulares
+### Ejercicio
+
+1. Ocurrencias del artículo de el: `/el/`
+2. No capturará cuando empieza la oración, entonces especificamos con mayúscula: `/eEl/`
+3. Tomará palabras como "piel" o "fidelidad", entonces colocamos límites para cada lado: `/\b[eE]l\b/`
+4. Pero esto eliminará nombres como "el_mexa" porque \b solamente considera espacios. Necesitamos entonces especificar que queremos caracteres no-alfanuméricos de cada lado de la palabra: `/[^a-zА-Z][еЕ]1[^a-zA—z]/`
+5. Pero no lo va a encontrar si empieza una línea, porque está forzando que exista un caracter no-AN antes. La expresión final es: `/ (^ |[^a-zA-Z]) [eE]1([^a-zA-Z] |$)/`
+
+
+
+
+## Normalización de texto
+
+La normalización busca reducir variaciones superficiales del texto
+sin alterar su significado esencial.
+
+
+Operaciones comunes:
+
+- pasar a minúsculas
+- eliminar signos de puntuación
+- normalizar acentos
+- Ejemplo:
+	- "Árboles, niños y fútbol" → "arboles ninos y futbol"
+
+
+::: {.callout-warning}
+- Normalizar demasiado puede borrar información relevante
+:::
+
+## Stopwords
+
+- minúsculas, 
+- eliminación de signos, 
+- manejo de acentos
+- Ejemplos en español:
+	- artículos: el, la, los, las
+	- preposiciones: de, con, sin
+	- pronombres: él, ella, nosotros
+
+
+::: {.callout-warning}
+
+Eliminar stopwords no siempre es buena idea, depende del contexto
+:::
+
+:::{.notes} 
+a acá ahí al algo algún/a/o/s allá/í ambos ante antes aquel aquella/o/s aquí arriba así atrás aun aunque bien cada casi como con cual cuales cualquier/a/s cuan cuando cuanto/a/s de del demás desde donde dos el él ella/o/s en eres esa/e/o/s esta/s este/o/s etc ha hasta la/o/s me mi/s mía/s mientras muy ni nosotras/ nosotros nuestra/ nuestro/ nuestras / nuestros os otra/o/s para pero pues que qué si sí siempre siendo sin sino so sobre sr sra sres sta su/s te tu tus un/a/o/s usted/ ustedes vosotras/ vosotros vuestra/ vuestro/ vuestras / vuestros y ya yo
+
+Ejemplos donde importan:
+- análisis de estilo
+- análisis legal
+- modelos de lenguaje
+- embeddings modernos
+:::
+
+
+
+## Stemming y lematización
+
+Ambos métodos buscan reducir palabras a una forma común,
+pero lo hacen de maneras distintas.
+
+
+---
+
+### Stemming
+
+- Reduce palabras a una raíz aproximada
+- No considera contexto ni gramática
+- Puede producir palabras inexistentes
+- Ejemplo:
+	- correr, corriendo, corrió → corr
+
+- Ventaja:
+	- rápido
+- Desventaja:
+	- poco preciso
+
+
+---
+
+### Lematización
+
+- Reduce palabras a su forma canónica (lema)
+- Considera gramática y contexto
+- Ejemplo:
+	- correr, corriendo, corrió → correr
+
+- Ventaja:
+	- más interpretable
+- Desventaja:
+	- más costosa computacionalmente
+
+
+
+## Tokenización
+
+La tokenización es el proceso de dividir el texto
+en unidades más pequeñas llamadas tokens.
+
+Tokens pueden ser:
+- palabras
+- subpalabras
+- caracteres
+- oraciones
+
+- ¿Cuáles son los tokens en la siguiente oración?
+
+	- Ayer pagué $12,543.25 por una televisión, me pareció barata. Hoy voy a estrenarla viendo el béisbol.
+
+- En general, los métodos de tokenización de oraciones funcionan mediante la construcción de un clasificador binario (basado en una secuencia de reglas o en machine learning) que decide si un punto es parte de la
+palabra o es un marcador de límite de oración.
+
+## Consideraciones lingüísticas y de dominio
+
+-  Otros idiomas, como Chino, Japonés o Tailandés, no
+tienen este separador explícito.
+
+
+
+## Cuándo no preprocesar demasiado
+
+
+
+## ejemplo
+
+> Área de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. [@vajjala2020practical]
+
+
+
+
+![Tomado de @vajjala2020practical](imgs/nlp-otras.png)
+
+
+
+:::{.notes}
+Y no siempre el costo vale la pena, comparado con tareas
+:::
+
+# Referencias
+
+
+

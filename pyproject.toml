@@ -4,6 +4,17 @@ version = "0.1.0"
 description = "Paquetes de python para NLP"
 readme = "README.md"
 requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "lxml>=6.0.2",
+    "matplotlib>=3.10.8",
+    "parquet-tools>=0.2.16",
+    "pdfminer-six>=20260107",
+    "psycopg[binary]>=3.3.2",
+    "python-docx>=1.2.0",
+    "requests>=2.32.5",
+    "sqlalchemy>=2.0.45",
+]
 
 [build-system]
 requires = ["hatchling"]
