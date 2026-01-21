@@ -231,6 +231,7 @@ Los componentes de la calificación incluyen:
 - Hacerme mantainer 
 - Mandarme correo con los nombres de los integrantes (ASAP).
 - Su repositorio debe de tener:
+
 	- `.envrc`
 	- `.secrets` con credenciales
 		-  [**NUNCA SE SUBE AL REPOSITORIO**]{.bg style="--col: #e64173"}
