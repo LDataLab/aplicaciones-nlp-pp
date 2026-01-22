@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expresiones Regulares - Guía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            color: #333;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.8em;
+        }
+        
+        .regex-pattern {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            margin: 15px 0;
+            border-left: 5px solid #50fa7b;
+        }
+        
+        .pattern {
+            color: #ff79c6;
+            font-weight: bold;
+        }
+        
+        .example-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .test-text {
+            background: #fff;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            line-height: 2;
+        }
+        
+        .match {
+            background: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .no-match {
+            color: #999;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .regex-code {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        
+        .explanation {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .python-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .keyword {
+            color: #569cd6;
+        }
+        
+        .string {
+            color: #ce9178;
+        }
+        
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+        
+        .function {
+            color: #dcdcaa;
+        }
+        
+        .visual-demo {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .visual-demo h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .cheatsheet {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .cheat-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .cheat-item code {
+            background: #2d2d2d;
+            color: #ff79c6;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Expresiones Regulares (Regex)</h1>
+            <p>Guía práctica para buscar y extraer patrones de texto</p>
+        </header>
+
+        <!-- Sección 1: ¿Qué son? -->
+        <div class="section">
+            <h2 class="section-title">1. ¿Qué son las Expresiones Regulares?</h2>
+            
+            <div class="explanation">
+                <strong>Las expresiones regulares (regex) son patrones de búsqueda de texto.</strong>
+                <p style="margin-top: 10px;">
+                    Imagina que tienes que buscar todos los emails en un documento. En lugar de buscar email por email, 
+                    usas un patrón: <span class="regex-code">usuario@dominio.com</span>
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo Visual:</h3>
+                <p><strong>Texto:</strong></p>
+                <div class="test-text">
+                    Mi email es <span class="match">juan@ejemplo.com</span> y el de María es <span class="match">maria@universidad.edu</span>
+                </div>
+                <p><strong>Patrón Regex:</strong> <span class="regex-code">\w+@\w+\.\w+</span></p>
+                <p><strong>Resultado:</strong> Encuentra ambos emails automáticamente</p>
+            </div>
+        </div>
+
+        <!-- Sección 2: Caracteres Básicos -->
+        <div class="section">
+            <h2 class="section-title">2. Caracteres Literales</h2>
+            
+            <table>
+                <tr>
+                    <th>Patrón</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">gato</span></td>
+                    <td>Busca exactamente "gato"</td>
+                    <td>El <span class="match">gato</span> negro</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">123</span></td>
+                    <td>Busca exactamente "123"</td>
+                    <td>Número <span class="match">123</span>45</td>
+                </tr>
+            </table>
+
+            <div class="python-code">
+<span class="keyword">import</span> re
+
+texto = <span class="string">"El gato negro"</span>
+patron = <span class="string">r"gato"</span>
+resultado = re.<span class="function">search</span>(patron, texto)
+<span class="keyword">print</span>(resultado.<span class="function">group</span>())  <span class="comment"># Output: gato</span>
+            </div>
+        </div>
+
+        <!-- Sección 3: Metacaracteres -->
+        <div class="section">
+            <h2 class="section-title">3. Metacaracteres Especiales</h2>
+            
+            <table>
+                <tr>
+                    <th>Símbolo</th>
+                    <th>Significado</th>
+                    <th>Ejemplo</th>
+                    <th>Coincide con</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">.</span></td>
+                    <td>Cualquier carácter</td>
+                    <td><span class="regex-code">g.to</span></td>
+                    <td><span class="match">gato</span>, <span class="match">gito</span>, <span class="match">g@to</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">^</span></td>
+                    <td>Inicio de línea</td>
+                    <td><span class="regex-code">^Hola</span></td>
+                    <td><span class="match">Hola</span> mundo (al inicio)</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">$</span></td>
+                    <td>Final de línea</td>
+                    <td><span class="regex-code">adiós$</span></td>
+                    <td>Hasta <span class="match">adiós</span> (al final)</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">*</span></td>
+                    <td>0 o más veces</td>
+                    <td><span class="regex-code">go*gle</span></td>
+                    <td><span class="match">ggle</span>, <span class="match">gogle</span>, <span class="match">google</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">+</span></td>
+                    <td>1 o más veces</td>
+                    <td><span class="regex-code">go+gle</span></td>
+                    <td><span class="match">gogle</span>, <span class="match">google</span> (no ggle)</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">?</span></td>
+                    <td>0 o 1 vez (opcional)</td>
+                    <td><span class="regex-code">colou?r</span></td>
+                    <td><span class="match">color</span>, <span class="match">colour</span></td>
+                </tr>
+            </table>
+
+            <div class="visual-demo">
+                <h4>Demostración Visual del Punto (.)</h4>
+                <p><strong>Patrón:</strong> <span class="regex-code">c.t</span></p>
+                <div class="test-text">
+                    <span class="match">cat</span>, <span class="match">cot</span>, <span class="match">cut</span>, <span class="match">c9t</span>, <span class="match">c@t</span>
+                </div>
+                <p>✅ El punto coincide con CUALQUIER carácter</p>
+            </div>
+        </div>
+
+        <!-- Sección 4: Clases de Caracteres -->
+        <div class="section">
+            <h2 class="section-title">4. Clases de Caracteres</h2>
+            
+            <table>
+                <tr>
+                    <th>Clase</th>
+                    <th>Descripción</th>
+                    <th>Equivalente</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\d</span></td>
+                    <td>Cualquier dígito</td>
+                    <td>[0-9]</td>
+                    <td><span class="match">0</span>, <span class="match">5</span>, <span class="match">9</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\D</span></td>
+                    <td>NO es dígito</td>
+                    <td>[^0-9]</td>
+                    <td><span class="match">a</span>, <span class="match">!</span>, <span class="match">@</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\w</span></td>
+                    <td>Letra, dígito o _</td>
+                    <td>[a-zA-Z0-9_]</td>
+                    <td><span class="match">a</span>, <span class="match">Z</span>, <span class="match">3</span>, <span class="match">_</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\W</span></td>
+                    <td>NO es letra/dígito/_</td>
+                    <td>[^a-zA-Z0-9_]</td>
+                    <td><span class="match">@</span>, <span class="match">!</span>, <span class="match"> </span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\s</span></td>
+                    <td>Espacio en blanco</td>
+                    <td>[ \t\n\r]</td>
+                    <td><span class="match"> </span>, <span class="match">	</span>, <span class="match">↵</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">\S</span></td>
+                    <td>NO es espacio</td>
+                    <td>[^ \t\n\r]</td>
+                    <td><span class="match">a</span>, <span class="match">1</span>, <span class="match">@</span></td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <h3>🎯 Ejemplo Práctico: Extraer Números de Teléfono</h3>
+                <div class="python-code">
+<span class="keyword">import</span> re
+
+texto = <span class="string">"Llama al 555-1234 o al 555-5678"</span>
+patron = <span class="string">r"\d{3}-\d{4}"</span>  <span class="comment"># 3 dígitos - 4 dígitos</span>
+telefonos = re.<span class="function">findall</span>(patron, texto)
+<span class="keyword">print</span>(telefonos)  <span class="comment"># ['555-1234', '555-5678']</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 5: Cuantificadores -->
+        <div class="section">
+            <h2 class="section-title">5. Cuantificadores {n,m}</h2>
+            
+            <table>
+                <tr>
+                    <th>Sintaxis</th>
+                    <th>Significado</th>
+                    <th>Ejemplo</th>
+                    <th>Coincide</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">{n}</span></td>
+                    <td>Exactamente n veces</td>
+                    <td><span class="regex-code">\d{3}</span></td>
+                    <td><span class="match">123</span>, <span class="match">999</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">{n,}</span></td>
+                    <td>n o más veces</td>
+                    <td><span class="regex-code">\d{2,}</span></td>
+                    <td><span class="match">12</span>, <span class="match">123</span>, <span class="match">1234</span></td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">{n,m}</span></td>
+                    <td>Entre n y m veces</td>
+                    <td><span class="regex-code">\d{2,4}</span></td>
+                    <td><span class="match">12</span>, <span class="match">123</span>, <span class="match">1234</span></td>
+                </tr>
+            </table>
+
+            <div class="visual-demo">
+                <h4>Ejemplo: Validar Códigos Postales</h4>
+                <div class="python-code">
+<span class="comment"># Código postal de 5 dígitos</span>
+patron = <span class="string">r"\d{5}"</span>
+
+textos = [<span class="string">"12345"</span>, <span class="string">"123"</span>, <span class="string">"123456"</span>]
+<span class="keyword">for</span> texto <span class="keyword">in</span> textos:
+    <span class="keyword">if</span> re.<span class="function">match</span>(patron, texto):
+        <span class="keyword">print</span>(<span class="string">f"✅ {texto} es válido"</span>)
+    <span class="keyword">else</span>:
+        <span class="keyword">print</span>(<span class="string">f"❌ {texto} no es válido"</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 6: Grupos y Conjuntos -->
+        <div class="section">
+            <h2 class="section-title">6. Grupos [ ] y ( )</h2>
+            
+            <div class="explanation">
+                <h3>Conjuntos [abc]</h3>
+                <p>Un conjunto busca <strong>uno</strong> de los caracteres listados</p>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Patrón</th>
+                    <th>Descripción</th>
+                    <th>Coincide</th>
+                    <th>NO coincide</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">[abc]</span></td>
+                    <td>a, b, o c</td>
+                    <td><span class="match">a</span>, <span class="match">b</span>, <span class="match">c</span></td>
+                    <td>d, e, f</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">[a-z]</span></td>
+                    <td>Cualquier minúscula</td>
+                    <td><span class="match">a</span>, <span class="match">m</span>, <span class="match">z</span></td>
+                    <td>A, Z, 1</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">[A-Z]</span></td>
+                    <td>Cualquier mayúscula</td>
+                    <td><span class="match">A</span>, <span class="match">M</span>, <span class="match">Z</span></td>
+                    <td>a, z, 1</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">[0-9]</span></td>
+                    <td>Cualquier dígito</td>
+                    <td><span class="match">0</span>, <span class="match">5</span>, <span class="match">9</span></td>
+                    <td>a, z</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">[^abc]</span></td>
+                    <td>Todo EXCEPTO a, b, c</td>
+                    <td><span class="match">d</span>, <span class="match">x</span>, <span class="match">1</span></td>
+                    <td>a, b, c</td>
+                </tr>
+            </table>
+
+            <div class="explanation" style="margin-top: 20px;">
+                <h3>Grupos de Captura (abc)</h3>
+                <p>Los paréntesis agrupan y capturan partes del patrón</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Extraer Fecha (día/mes/año)</h3>
+                <div class="python-code">
+<span class="keyword">import</span> re
+
+texto = <span class="string">"Fecha: 21/01/2026"</span>
+patron = <span class="string">r"(\d{2})/(\d{2})/(\d{4})"</span>
+
+resultado = re.<span class="function">search</span>(patron, texto)
+dia = resultado.<span class="function">group</span>(1)    <span class="comment"># '21'</span>
+mes = resultado.<span class="function">group</span>(2)    <span class="comment"># '01'</span>
+año = resultado.<span class="function">group</span>(3)    <span class="comment"># '2026'</span>
+
+<span class="keyword">print</span>(<span class="string">f"Día: {dia}, Mes: {mes}, Año: {año}"</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 7: Ejemplos Prácticos -->
+        <div class="section">
+            <h2 class="section-title">7. 🎯 Patrones Comunes en NLP</h2>
+            
+            <div class="cheatsheet">
+                <div class="cheat-item">
+                    <h4>📧 Email</h4>
+                    <code>\w+@\w+\.\w+</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        user@domain.com
+                    </p>
+                </div>
+
+                <div class="cheat-item">
+                    <h4>📱 Teléfono</h4>
+                    <code>\d{3}-\d{3}-\d{4}</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        555-123-4567
+                    </p>
+                </div>
+
+                <div class="cheat-item">
+                    <h4>🔗 URL</h4>
+                    <code>https?://\S+</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        http://ejemplo.com
+                    </p>
+                </div>
+
+                <div class="cheat-item">
+                    <h4>💰 Precio</h4>
+                    <code>\$\d+(\.\d{2})?</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        $19.99 o $100
+                    </p>
+                </div>
+
+                <div class="cheat-item">
+                    <h4>📅 Fecha</h4>
+                    <code>\d{2}/\d{2}/\d{4}</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        21/01/2026
+                    </p>
+                </div>
+
+                <div class="cheat-item">
+                    <h4>#️⃣ Hashtag</h4>
+                    <code>#\w+</code>
+                    <p style="margin-top: 10px; font-size: 0.9em;">
+                        #Python #NLP
+                    </p>
+                </div>
+            </div>
+
+            <div class="example-box" style="margin-top: 30px;">
+                <h3>Código Completo: Extraer Información de Texto</h3>
+                <div class="python-code">
+<span class="keyword">import</span> re
+
+texto = <span class="string">"""
+Contacto: juan@email.com
+Teléfono: 555-123-4567
+Web: https://ejemplo.com
+Precio: $49.99
+Fecha: 21/01/2026
+Hashtags: #Python #NLP #WebScraping
+"""</span>
+
+<span class="comment"># Patrones</span>
+patrones = {
+    <span class="string">'email'</span>: <span class="string">r'\w+@\w+\.\w+'</span>,
+    <span class="string">'telefono'</span>: <span class="string">r'\d{3}-\d{3}-\d{4}'</span>,
+    <span class="string">'url'</span>: <span class="string">r'https?://\S+'</span>,
+    <span class="string">'precio'</span>: <span class="string">r'\$\d+\.\d{2}'</span>,
+    <span class="string">'fecha'</span>: <span class="string">r'\d{2}/\d{2}/\d{4}'</span>,
+    <span class="string">'hashtags'</span>: <span class="string">r'#\w+'</span>
+}
+
+<span class="comment"># Extraer todo</span>
+<span class="keyword">for</span> nombre, patron <span class="keyword">in</span> patrones.<span class="function">items</span>():
+    coincidencias = re.<span class="function">findall</span>(patron, texto)
+    <span class="keyword">print</span>(<span class="string">f"{nombre}: {coincidencias}"</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 8: Funciones de Python -->
+        <div class="section">
+            <h2 class="section-title">8. 🐍 Funciones Regex en Python</h2>
+            
+            <table>
+                <tr>
+                    <th>Función</th>
+                    <th>Descripción</th>
+                    <th>Retorna</th>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">re.search()</span></td>
+                    <td>Busca la primera coincidencia</td>
+                    <td>Match object o None</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">re.findall()</span></td>
+                    <td>Busca todas las coincidencias</td>
+                    <td>Lista de strings</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">re.match()</span></td>
+                    <td>Busca al inicio del string</td>
+                    <td>Match object o None</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">re.sub()</span></td>
+                    <td>Reemplaza coincidencias</td>
+                    <td>String modificado</td>
+                </tr>
+                <tr>
+                    <td><span class="regex-code">re.split()</span></td>
+                    <td>Divide texto por patrón</td>
+                    <td>Lista de strings</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <h3>Ejemplos de Cada Función:</h3>
+                <div class="python-code">
+<span class="keyword">import</span> re
+
+texto = <span class="string">"Los emails son: juan@email.com y maria@email.com"</span>
+
+<span class="comment"># 1. search() - Primera coincidencia</span>
+resultado = re.<span class="function">search</span>(<span class="string">r'\w+@\w+\.\w+'</span>, texto)
+<span class="keyword">print</span>(resultado.<span class="function">group</span>())  <span class="comment"># juan@email.com</span>
+
+<span class="comment"># 2. findall() - Todas las coincidencias</span>
+emails = re.<span class="function">findall</span>(<span class="string">r'\w+@\w+\.\w+'</span>, texto)
+<span class="keyword">print</span>(emails)  <span class="comment"># ['juan@email.com', 'maria@email.com']</span>
+
+<span class="comment"># 3. sub() - Reemplazar</span>
+censurado = re.<span class="function">sub</span>(<span class="string">r'\w+@\w+\.\w+'</span>, <span class="string">'[EMAIL]'</span>, texto)
+<span class="keyword">print</span>(censurado)  <span class="comment"># Los emails son: [EMAIL] y [EMAIL]</span>
+
+<span class="comment"># 4. split() - Dividir</span>
+texto2 = <span class="string">"uno,dos;tres:cuatro"</span>
+partes = re.<span class="function">split</span>(<span class="string">r'[,;:]'</span>, texto2)
+<span class="keyword">print</span>(partes)  <span class="comment"># ['uno', 'dos', 'tres', 'cuatro']</span>
+                </div>
+            </div>
+        </div>
+
+  

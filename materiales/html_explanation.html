@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura HTML - Guía para Web Scraping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .code-display {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        
+        .code-display code {
+            display: block;
+            white-space: pre;
+        }
+        
+        .tag {
+            color: #ff79c6;
+        }
+        
+        .attribute {
+            color: #50fa7b;
+        }
+        
+        .value {
+            color: #f1fa8c;
+        }
+        
+        .content {
+            color: #8be9fd;
+        }
+        
+        .explanation {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+        }
+        
+        .example-article {
+            border: 2px dashed #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f9f9f9;
+        }
+        
+        .example-article h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .meta-info {
+            color: #666;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        
+        .tags {
+            margin: 15px 0;
+        }
+        
+        .tag-item {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        
+        .tree {
+            font-family: monospace;
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 3px solid #667eea;
+            margin: 15px 0;
+        }
+        
+        .tree-item {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .selector-example {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Estructura HTML para Web Scraping</h1>
+            <p>Guía completa para entender cómo extraer información de páginas web</p>
+        </header>
+
+        <!-- Sección 1: Estructura básica -->
+        <div class="section">
+            <h2 class="section-title">1. Estructura Básica de HTML hola </h2>
+            
+            <div class="code-display">
+<code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attribute">lang</span>=<span class="value">"es"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attribute">charset</span>=<span class="value">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="content">Título de la Página</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="content">Contenido visible aquí</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code>
+            </div>
+
+            <div class="explanation">
+                <strong>📌 Elementos clave:</strong>
+                <ul>
+                    <li><code>&lt;html&gt;</code> - Raíz del documento</li>
+                    <li><code>&lt;head&gt;</code> - Metadata (no visible en la página)</li>
+                    <li><code>&lt;body&gt;</code> - Contenido visible (aquí scrapeamos)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sección 2: Títulos y Jerarquía -->
+        <div class="section">
+            <h2 class="section-title">2. Títulos y Jerarquía (h1-h6)</h2>
+            
+            <div class="code-display">
+<code><span class="tag">&lt;h1&gt;</span><span class="content">Título Principal</span><span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span><span class="content">Subtítulo</span><span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span><span class="content">Sección</span><span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;p&gt;</span><span class="content">Párrafo de texto</span><span class="tag">&lt;/p&gt;</span></code>
+            </div>
+
+            <div class="explanation">
+                <strong>🎯 Para Web Scraping:</strong><br>
+                Los títulos nos ayudan a identificar secciones importantes. En BeautifulSoup:
+                <div class="selector-example">
+                    soup.find('h1')  # Encuentra el primer h1<br>
+                    soup.find_all('h2')  # Encuentra todos los h2
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 3: Divisiones (divs) -->
+        <div class="section">
+            <h2 class="section-title">3. Divisiones (div) - Los Contenedores</h2>
+            
+            <div class="code-display">
+<code><span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"article"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span><span class="content">Título del Artículo</span><span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attribute">class</span>=<span class="value">"author"</span><span class="tag">&gt;</span><span class="content">Por: Juan Pérez</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attribute">class</span>=<span class="value">"content"</span><span class="tag">&gt;</span><span class="content">Texto del artículo...</span><span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code>
+            </div>
+
+            <div class="explanation">
+                <strong>💡 Los <code>&lt;div&gt;</code> son contenedores:</strong>
+                <ul>
+                    <li>Agrupan elementos relacionados</li>
+                    <li>Usan <span class="highlight">class</span> para identificación</li>
+                    <li>Son el elemento más común en scraping</li>
+                </ul>
+                <div class="selector-example">
+                    soup.find('div', class_='article')  # Encuentra div con clase "article"
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 4: Atributos importantes -->
+        <div class="section">
+            <h2 class="section-title">4. Atributos Clave para Scraping</h2>
+            
+            <table>
+                <tr>
+                    <th>Atributo</th>
+                    <th>Uso</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><code>class</code></td>
+                    <td>Identifica tipo de elemento</td>
+                    <td><code>&lt;div class="post"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>Identificador único</td>
+                    <td><code>&lt;div id="main-content"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>href</code></td>
+                    <td>Enlaces (en &lt;a&gt;)</td>
+                    <td><code>&lt;a href="/articulo"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>src</code></td>
+                    <td>Imágenes/scripts</td>
+                    <td><code>&lt;img src="foto.jpg"&gt;</code></td>
+                </tr>
+            </table>
+
+            <div class="selector-example">
+                # Buscar por clase:<br>
+                soup.find('div', class_='post')<br><br>
+                # Buscar por ID:<br>
+                soup.find(id='main-content')<br><br>
+                # Extraer atributo:<br>
+                link = soup.find('a')<br>
+                url = link.get('href')
+            </div>
+        </div>
+
+        <!-- Sección 5: Ejemplo Práctico -->
+        <div class="section">
+            <h2 class="section-title">5. Ejemplo Práctico - Artículo de Blog</h2>
+            
+            <div class="code-display">
+<code><span class="tag">&lt;article</span> <span class="attribute">class</span>=<span class="value">"blog-post"</span> <span class="attribute">id</span>=<span class="value">"post-123"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;h1</span> <span class="attribute">class</span>=<span class="value">"post-title"</span><span class="tag">&gt;</span><span class="content">Web Scraping con Python</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"post-meta"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attribute">class</span>=<span class="value">"author"</span><span class="tag">&gt;</span><span class="content">María García</span><span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attribute">class</span>=<span class="value">"date"</span><span class="tag">&gt;</span><span class="content">21 Enero 2026</span><span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+  
+  <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"post-content"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="content">El web scraping es una técnica...</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="content">Permite extraer datos...</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+  
+  <span class="tag">&lt;footer</span> <span class="attribute">class</span>=<span class="value">"post-tags"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attribute">href</span>=<span class="value">"/tag/python"</span> <span class="attribute">class</span>=<span class="value">"tag"</span><span class="tag">&gt;</span><span class="content">Python</span><span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attribute">href</span>=<span class="value">"/tag/nlp"</span> <span class="attribute">class</span>=<span class="value">"tag"</span><span class="tag">&gt;</span><span class="content">NLP</span><span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/footer&gt;</span>
+<span class="tag">&lt;/article&gt;</span></code>
+            </div>
+
+            <h3 style="margin-top: 20px;">Visualización del resultado:</h3>
+            <div class="example-article">
+                <h2>Web Scraping con Python</h2>
+                <div class="meta-info">
+                    <span>👤 María García</span> | 
+                    <span>📅 21 Enero 2026</span>
+                </div>
+                <p>El web scraping es una técnica...</p>
+                <p>Permite extraer datos...</p>
+                <div class="tags">
+                    <span class="tag-item">Python</span>
+                    <span class="tag-item">NLP</span>
+                </div>
+            </div>
+
+            <h3>Código Python para extraer este artículo:</h3>
+            <div class="code-display">
+<code><span class="comment"># Encontrar el artículo</span>
+article = soup.find('article', class_='blog-post')
+
+<span class="comment"># Extraer título</span>
+titulo = article.find('h1', class_='post-title').get_text()
+
+<span class="comment"># Extraer autor y fecha</span>
+autor = article.find('span', class_='author').get_text()
+fecha = article.find('span', class_='date').get_text()
+
+<span class="comment"># Extraer contenido</span>
+contenido = article.find('div', class_='post-content').get_text()
+
+<span class="comment"># Extraer tags</span>
+tags = [tag.get_text() for tag in article.find_all('a', class_='tag')]</code>
+            </div>
+        </div>
+
+        <!-- Sección 6: Árbol DOM -->
+        <div class="section">
+            <h2 class="section-title">6. El Árbol DOM (Document Object Model)</h2>
+            
+            <div class="explanation">
+                <strong>El HTML es una estructura de árbol:</strong>
+            </div>
+            
+            <div class="tree">
+html<br>
+├── head<br>
+│   ├── title<br>
+│   └── meta<br>
+└── body<br>
+    ├── header<br>
+    │   └── h1<br>
+    ├── article<br>
+    │   ├── h2<br>
+    │   ├── div (class="meta")<br>
+    │   │   ├── span (class="author")<br>
+    │   │   └── span (class="date")<br>
+    │   └── div (class="content")<br>
+    │       ├── p<br>
+    │       └── p<br>
+    └── footer<br>
+            </div>
+
+            <div class="explanation">
+                <strong>🔍 Navegación en BeautifulSoup:</strong>
+                <div class="selector-example">
+                    # Navegar hacia abajo:<br>
+                    article.find('div')  # Primer div hijo<br>
+                    article.find_all('p')  # Todos los p hijos<br><br>
+                    # Navegar hacia arriba:<br>
+                    span.parent  # Elemento padre<br><br>
+                    # Navegar entre hermanos:<br>
+                    h2.find_next_sibling()  # Siguiente hermano
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 7: Selectores CSS -->
+        <div class="section">
+            <h2 class="section-title">7. Selectores CSS para Scraping</h2>
+            
+            <table>
+                <tr>
+                    <th>Selector</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo Python</th>
+                </tr>
+                <tr>
+                    <td><code>.classname</code></td>
+                    <td>Por clase</td>
+                    <td><code>soup.select('.post-title')</code></td>
+                </tr>
+                <tr>
+                    <td><code>#idname</code></td>
+                    <td>Por ID</td>
+                    <td><code>soup.select('#main-content')</code></td>
+                </tr>
+                <tr>
+                    <td><code>tag.class</code></td>
+                    <td>Tag con clase</td>
+                    <td><code>soup.select('div.article')</code></td>
+                </tr>
+                <tr>
+                    <td><code>parent > child</code></td>
+                    <td>Hijo directo</td>
+                    <td><code>soup.select('article > h1')</code></td>
+                </tr>
+                <tr>
+                    <td><code>ancestor descendant</code></td>
+                    <td>Descendiente</td>
+                    <td><code>soup.select('article p')</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Sección 8: Tips -->
+        <div class="section">
+            <h2 class="section-title">8. 💡 Tips para Web Scraping</h2>
+            
+            <div class="explanation">
+                <h3>✅ Mejores Prácticas:</h3>
+                <ul>
+                    <li>Inspecciona el HTML con DevTools del navegador (F12)</li>
+                    <li>Busca clases o IDs únicos y descriptivos</li>
+                    <li>Verifica que la estructura sea consistente entre páginas</li>
+                    <li>Usa <code>get_text()</code> para extraer solo el texto</li>
+                    <li>Usa <code>.strip()</code> para limpiar espacios en blanco</li>
+                </ul>
+
+                <h3 style="margin-top: 20px;">⚠️ Común Problemas:</h3>
+                <ul>
+                    <li>Contenido cargado dinámicamente con JavaScript (usar Selenium)</li>
+                    <li>Clases con nombres generados automáticamente</li>
+                    <li>Estructura inconsistente entre páginas</li>
+                    <li>Elementos que no existen (usar <code>try-except</code>)</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
