@@ -6,12 +6,30 @@ import os
 import re as re
 import nltk
 from nltk.corpus import stopwords
+import requests
+from bs4 import BeautifulSoup
 
-nltk.download('stopwords')  # Use predefined list of stopwords from nltk
-stop_words_en = set(stopwords.words('english'))
-stop_words_sp = set(stopwords.words('spanish'))
-nltk.download('punkt')
+#nltk.download('stopwords')  # Use predefined list of stopwords from nltk
+#stop_words_en = set(stopwords.words('english'))
+#stop_words_sp = set(stopwords.words('spanish'))
+#nltk.download('punkt')
 
+
+def extraer_citas(url):
+    """Extrae todas las citas de una URL"""
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'lxml')
+    quotes = soup.find_all('div', class_='quote')
+    
+    datos = []
+    for quote in quotes:
+        datos.append({
+            'texto': quote.find('span', class_='text').get_text(),
+            'autor': quote.find('small', class_='author').get_text(),
+            'tags': [tag.get_text() for tag in quote.find_all('a', class_='tag')]
+        })
+    
+    return datos
 
 # Función para eliminar caracteres no ASCII
 def quitar_nonascii(phrase):
