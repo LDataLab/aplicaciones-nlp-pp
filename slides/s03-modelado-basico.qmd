@@ -1,0 +1,310 @@
+---
+title: Modelado de texto básico
+subtitle: "Clase 03"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
+date: today
+
+execute:
+  freeze: auto
+
+bibliography: references.bib
+---
+
+
+# Instalación *bien* de Python  {background-color="#fdede8"}
+
+
+```
+python --version
+git pull
+rm -rf .venv
+uv python install 3.12
+direnv allow
+uv sync
+python --version
+```
+
+
+# Exploración para texto {background-color="#fdede8"}
+
+- Una vez que ya hice un preprocesamiento, ¿qué se hace?
+
+## Tamaño del corpus
+### ¿Cuánto texto tenemos realmente?
+
+- número de documentos
+- número total de tokens
+- número total de caracteres
+
+Esto nos permite:
+
+- dimensionar modelos
+- detectar pérdidas de información
+
+
+## Longitud promedio del texto
+### ¿Nuestros textos son cortos o largos?
+
+- tokens promedio por documento/renglón
+- mediana 
+- min
+- max
+
+Esto nos permite:
+
+- detectar textos vacíos
+- outliers
+
+## Tamaño del vocabulario
+### ¿Cuántas palabras únicas tenemos?
+
+- Medir ruido
+- Qué tipo de vocabulario tienes
+
+Esto nos permite: 
+
+- Comparar antes/después de limpieza
+- Dimensionar complejidad de análisis
+
+## Frecuencia de tokens
+### ¿Cuáles son los tokens más comunes?
+
+- Los top-k palabras más comunes
+- Asociar con otras variables (sí las hay)
+- Revisar los tokens raros (con frecuencias muy bajas)
+
+
+# Tareas y modelos básicos {background-color="#fdede8"}
+
+
+## Corrección de spelling
+
+- Detectar errores ortográficos
+- Propone una o más correcciones plausibles
+- Puedes crear diccionarios manuales o implementaciones con similitud
+- Traducción si viene en varios idiomas**
+
+### Ejemplo: 
+
+```
+“sentensia” → “sentencia”
+“Juam Pérez” → “Juan Pérez”
+```
+
+
+::: {.callout-warning}
+Corregir la ortografía no es entender significado
+:::
+
+## Corrección de spelling
+### SymSpell
+
+
+- Algoritmo muy rápido basado en:
+	- diccionarios	
+	- distancia de edición
+- No calcula Levenshtein en tiempo real
+- Usa un índice precomputado
+
+- *Ventajas*: Extremadamente rápido
+
+- *Limitaciones*: No usa contexto, depende del diccionario, riesgoso con nombres propios
+
+
+
+:::{.notes}
+- Métodos basados en distancia
+	- Buscas palabras cercanas en un diccionario
+- Diccionarios y vocabularios
+	- Se corrige al vecino más cercano
+
+- SÍ vale la pena si, los datos vienen de:
+	- OCR
+	- formularios
+	- texto tecleado a mano
+-  NO siempre vale la pena si:
+	- texto ya está limpio (PDFs bien formados)
+	- embeddings modernos (son robustos)
+	- riesgo de cambiar entidades (nombres propios)
+
+:::
+
+::: {.callout-warning}
+Spelling correction mal aplicada puede empeorar los datos.
+:::
+
+
+## Named Entity Recognition (NER)
+
+- Proceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.
+- Se asigna un rol semántico
+	- PERSON
+	- ORGANIZATION
+	- LOCATION / GPE
+	- DATE
+	- MONEY
+	- LAW / CASE (en dominio legal)
+
+
+## Named Entity Recognition (NER)
+
+### Ejemplo
+
+```
+“El juez Julián Pérez dictó sentencia en la Ciudad de México”
+```
+
+- Salida NER:
+	- Julián Pérez → PERSON
+	- Ciudad de México → LOCATION
+
+### Se usa para:
+
+
+- análisis de actores
+- gráficos (personas–organizaciones)
+- deduplicación
+- búsquedas avanzadas
+- análisis temporal
+
+
+
+## N-gramas
+
+
+Secuencia contingua de N elementos (tokens) de una secuencia más larga de texto o habla.
+
+- Análisis de frecuencias
+- Reconocimiento de patrones
+- N-gramas de caracteres
+
+
+```
+texto = "el gato come pescado"
+
+# Unigramas (N=1): tokens individuales
+unigramas = ["el", "gato", "come", "pescado"]
+
+# Bigramas (N=2): pares consecutivos
+bigramas = [("el", "gato"), ("gato", "come"), ("come", "pescado")]
+
+# Trigramas (N=3): tripletas consecutivas
+trigramas = [("el", "gato", "come"), ("gato", "come", "pescado")]
+
+# 4-gramas (N=4)
+cuatrigramas = [("el", "gato", "come", "pescado")]
+```
+
+## N-gramas
+### Aplicaciones
+
+- Probabilidades para bigramas
+- Corrección ortográfico y autocompletado
+- Detección de idioma
+
+
+|VENTAJAS:                              | DESVENTAJAS:                                |
+|---------------------------------------|---------------------------------------------|
+| Simple de implementar y entender      | Sparsity: muchas combinaciones nunca se ven |
+| Captura contexto local                | No captura dependencias largas              |
+| Eficiente computacionalmente          | Crece exponencialmente con N                |
+| No requiere entrenamiento complejo    | No entiende semántica                       | 
+| Funciona bien con datasets pequeños   | Sensible a data escasa                      |
+
+:::{.notes}
+
+Ejemplo del problema de sparsity:
+
+"""
+# Si tu corpus tiene 100,000 palabras únicas
+# Bigramas posibles: 100,000² = 10 mil millones
+# ¡La mayoría nunca aparecerán en tus datos!
+"""
+:::
+
+
+
+
+
+## Bags of Wods (BoW)
+
+
+- Representa un texto como conteo de palabras
+
+- Cada dimensión = una palabra del vocabulario
+
+- Genera vectores largos y dispersos
+
+- No considera contexto ni significado
+
+- Palabras muy frecuentes dominan la representación
+
+
+
+
+## Binary Bag of Words
+
+
+- Variante de Bag of Words
+
+- Solo indica presencia o ausencia de la palabra
+
+- Valores binarios: 0 / 1
+
+- Ignora la frecuencia de aparición
+
+- Reduce el impacto de palabras repetidas
+
+:::{.notes}
+## TF-IDF
+
+### TF (Term Frequency)
+
+- Frecuencia de la palabra en el documento
+
+### DF (Inverse Document Frequency)
+
+- Penaliza palabras comunes en el corpus
+
+
+
+
+## BM25
+
+
+- Evolución de TF-IDF
+
+- Usado en motores de búsqueda
+
+- Maneja mejor:
+
+	- documentos largos
+
+	- saturación de frecuencia
+
+Es el estándar clásico de IR (Information Retrieval)
+
+# Similitudes {background-color="#fdede8"}
+
+:::
+
+
+---
+
+
+![Tomado de [Ashik-Kumar](https://www.linkedin.com/pulse/stemming-lemmatization-ashik-kumar)](imgs/stem-lem.png)
+
+
+
+---
+

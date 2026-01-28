@@ -288,7 +288,10 @@ Ejemplos donde importan:
 
 - `nltk`
 - `spaCy`
-- lista manual que ustedes identifiquen en el contexto
+
+### Manual
+
+- Crear una lista de palabras que ustedes identifiquen y que sea importante para el contexto del proyecto.
 
 
 ::: {.callout-warning}
@@ -334,6 +337,42 @@ Ambos métodos buscan reducir palabras a una forma común, pero lo hacen de mane
 - Desventaja:
 	- más costosa computacionalmente
 
+
+## Codificación de texto
+
+- Las computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])
+- Necesitamos una forma estándar de convertir caracteres en números y viceversa
+- ASCII (60's, es de 7 bits, 128 caracteres) 
+	- Limitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis
+
+```
+ASCII: ¡ERROR! 'ascii' codec can't encode character '\xf1' in position 2: ordinal not in range(128)
+```
+
+
+## Unicode
+### Tabla de asignaciones
+
+- Un estándar universal de caracteres -code point único-
+- Formato, U+XXXX
+- Ejemplos:
+	- 'A' = U+0041
+	- 'ñ' = U+00F1
+	- '中' = U+4E2D
+	- '😀' = U+1F600
+
+
+## UTF-8
+
+- Forma más común de guardar Unicode
+- Es la implementación de cómo se almacena en la computadora (1 a 4 bytes)
+- Compatible con ASCII
+- Estándar en web, python, bd
+- UTF-8 es el default en NLP
+
+```
+México vs MÃ©xico
+```
 
 
 ## Tokenización
@@ -404,8 +443,8 @@ Evita preprocesar demasiado cuando:
 - el orden del texto importa
 
 Ejemplos de información que se puede perder:
-- negaciones
-- puntuación
+
+- negaciones, puntuación
 - estructura sintáctica
 
 # Importante {background-color="#fdede8"}
