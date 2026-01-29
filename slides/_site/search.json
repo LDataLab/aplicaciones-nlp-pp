@@ -1,0 +1,982 @@
+[
+  {
+    "objectID": "s01-introduccion.html#salón-fechas-y-horario-de-clase",
+    "href": "s01-introduccion.html#salón-fechas-y-horario-de-clase",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Salón, fechas y horario de clase:",
+    "text": "Salón, fechas y horario de clase:\n\nLa clase se impartirá de manera presencial en Mixcoac.\nEl horario es de 18:30 a 21:00.\n\nBreak de 19:40 a 19:50\nSalón 2.4\nLas clases se repartirán entre teóría, discusión y práctica"
+  },
+  {
+    "objectID": "s01-introduccion.html#toma-en-cuenta",
+    "href": "s01-introduccion.html#toma-en-cuenta",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Toma en cuenta",
+    "text": "Toma en cuenta\n\nTodo el contenido del curso se mostrará en el siguiente repositorio:\n\ngitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp\n\nNecesitas una computadora para la clase, no tablet.\nLas tareas se entregarán y calificarán en canvas pero se desarrollarán en repositorios.\nLos anuncios generales se hacen en canvas.\nSi tienen dudas o comentarios a mi correo: villalobos_elena@tec.mx"
+  },
+  {
+    "objectID": "s01-introduccion.html#evaluación",
+    "href": "s01-introduccion.html#evaluación",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Evaluación",
+    "text": "Evaluación\n\nTrabajo en pares\nDesarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.\n\nLos componentes de la calificación incluyen:\n\n\n\nConcepto\nResponsabilidad\nPorcentaje\n\n\n\n\nTareas\nPares\n50\n\n\nExposiciones\nPares\n20\n\n\nEvaluación intermedia\nIndividual\n15\n\n\nEvaluación final\nIndividual\n15"
+  },
+  {
+    "objectID": "s01-introduccion.html#políticas",
+    "href": "s01-introduccion.html#políticas",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Políticas",
+    "text": "Políticas\n\nEnfoque muy aplicado\nSupongo que quieres aprender\n\nAsistencia\nSi necesitas faltar avisar con anticipación\nNO se grabarán las clases\n\nNo teléfonos u otros dispositivos\n\nLaptop SÓLAMENTE para propósitos de la clase\n\nNO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS"
+  },
+  {
+    "objectID": "s01-introduccion.html#temario",
+    "href": "s01-introduccion.html#temario",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Temario",
+    "text": "Temario\n\nIntroducción al procesamiento del lenguaje natural (NLP).\n\n¿Qué es NLP?\nPrincipales aplicaciones de NLP\nBreve historia del NLP\nHeurísticas - ML - DL\nAlcances y limitaciones actuales del NLP\n\nAdquisición de datos y limpieza de texto\n\nFuentes de datos textuales:\n\ndocumentos\nbases de datos\nAPIs\nweb scraping\n\nFormatos comunes (TXT, CSV, JSON, PDF)\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos"
+  },
+  {
+    "objectID": "s01-introduccion.html#temario-1",
+    "href": "s01-introduccion.html#temario-1",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Temario",
+    "text": "Temario\n\nPreprocesamiento de texto\n\nNormalización de texto: minúsculas, eliminación de signos, manejo de acentos\nTokenización\nStopwords\nStemming y lematización\nConsideraciones lingüísticas y de dominio\nCuándo no preprocesar demasiado\n\nModelado de texto básico\n\nN-gramas\n\nBag of Words\nN-gramas de palabras y caracteres\nVentajas y limitaciones\nCasos de uso prácticos\n\nEmbeddings\n\n¿Qué son?\nWord embeddings vs document embeddings\nSimilitud semántica\nUso de embeddings preentrenados"
+  },
+  {
+    "objectID": "s01-introduccion.html#temario-2",
+    "href": "s01-introduccion.html#temario-2",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Temario",
+    "text": "Temario\n\nLinkage de entidades\n\n¿Qué es entity linkage y por qué es relevante?\nIdentificación y normalización de entidades\nBloqueo\nMétodos basados en reglas y similitud\nMétricas de evaluación\nAmbigüedad y duplicados en texto\n\nModelado de texto con Machine Learning\n\nCategorización de texto\n\nClasificación supervisada\n\nTopic Modeling\n\nModelado no supervisado\nLimitaciones, supuestos y validación\n\nOtros modelos\n\nClustering de documentos\nRecuperación de información\n\nCasos híbridos supervisado / no supervisado"
+  },
+  {
+    "objectID": "s01-introduccion.html#temario-3",
+    "href": "s01-introduccion.html#temario-3",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Temario",
+    "text": "Temario\n\nEvaluación, validación, implementación\n\nMétricas y limitaciones\nValidación humana y cualitativa\nAnálisis de errores\n\nTécnicas avanzadas: Deep Learning y LLMs enfoque práctico\n\nRedes neuronales para texto\nTransformers y self-attention\nModelos de lenguaje\nLLMs: capacidades y límites\nUso práctico de modelos preentrenados\n\nImplicaciones éticas y sociales del NLP\n\nSesgos en datos y modelos\nAlucinaciones y errores\nPrivacidad y uso responsable\nImpacto social y laboral"
+  },
+  {
+    "objectID": "s01-introduccion.html#distribución-para-clases",
+    "href": "s01-introduccion.html#distribución-para-clases",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Distribución para clases",
+    "text": "Distribución para clases\n\n\n\n\n\n\n\n\n\nClase\nTema\nFecha\nSede\n\n\n\n\n01\nIntroducción a NLP\n[2026-01-14 Wed]\nMixcoac\n\n\n02\nAdquisicion de datos y preprocesamiento\n[2026-01-21 Wed]\nMixcoac\n\n\n03\nModelado de texto básico y exploratorio\n[2026-01-28 Wed]\nMixcoac\n\n\n04\nLinkage de entidades\n[2026-02-04 Wed]\nMixcoac\n\n\n05\nCategorización de texto\n[2026-02-11 Wed]\nMixcoac\n\n\n06\nTopic modeling\n[2026-02-18 Wed]\nMixcoac\n\n\n07\nMidterm evaluation\n[2026-02-25 Wed]\nMixcoac\n\n\n08\nOtros modelos clásicos\n[2026-03-04 Wed]\nMixcoac\n\n\n09\nEvaluación, validación, implementación\n[2026-03-11 Wed]\nMixcoac\n\n\n10\nTécnicas avanzadas de NLP\n[2026-03-18 Wed]\nMixcoac\n\n\n11\nImplicaciones éticas\n[2026-03-25 Wed]\nMixcoac\n\n\n12\nEvaluación final\n[2026-04-08 Wed]\nMixcoac"
+  },
+  {
+    "objectID": "s01-introduccion.html#parada-técnica-antes-de-comenzar",
+    "href": "s01-introduccion.html#parada-técnica-antes-de-comenzar",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Parada técnica antes de comenzar",
+    "text": "Parada técnica antes de comenzar\nTarea\n\nPasarme su usuario para el repositorio\nHacer parejas\nCrear un su propio repositorio\nSu repositorio debe de tener:\n\n.envrc\n.secrets con credenciales\n\nNUNCA SE SUBE AL REPOSITORIO\n\nconexión a la base de datos se several_db\n\nEnviarme correo"
+  },
+  {
+    "objectID": "s01-introduccion.html#nuevos-elementos-en-infraestructura",
+    "href": "s01-introduccion.html#nuevos-elementos-en-infraestructura",
+    "title": "Generalidades de la clase e Introducción NLP",
+    "section": "Nuevos elementos en infraestructura",
+    "text": "Nuevos elementos en infraestructura\n\nUso de bucket\n\naws cli para almacenamiento de datos no estructurados\nuv para manejo de ambientes virtuales"
+  },
+  {
+    "objectID": "s01-introduccion.html#nlp",
+    "href": "s01-introduccion.html#nlp",
+    "title": "Introducción NLP",
+    "section": "NLP",
+    "text": "NLP\n\nSi las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones",
+    "href": "s01-introduccion.html#aplicaciones",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nTomado de Vajjala et al. (2020)"
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones-1",
+    "href": "s01-introduccion.html#aplicaciones-1",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nText classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos."
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones-2",
+    "href": "s01-introduccion.html#aplicaciones-2",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nMachine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda)."
+  },
+  {
+    "objectID": "s01-introduccion.html#un-poco-de-historia",
+    "href": "s01-introduccion.html#un-poco-de-historia",
+    "title": "Introducción NLP",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\n\n1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n\n\nTomado de Wikipedia 14 de enero del 2016"
+  },
+  {
+    "objectID": "s01-introduccion.html#puntos-de-inflexión",
+    "href": "s01-introduccion.html#puntos-de-inflexión",
+    "title": "Introducción NLP",
+    "section": "Puntos de inflexión",
+    "text": "Puntos de inflexión\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
+  },
+  {
+    "objectID": "s01-introduccion.html#por-qué-nlp-es-challenging",
+    "href": "s01-introduccion.html#por-qué-nlp-es-challenging",
+    "title": "Introducción NLP",
+    "section": "¿Por qué NLP es challenging?",
+    "text": "¿Por qué NLP es challenging?\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
+  },
+  {
+    "objectID": "s01-introduccion.html#aproximaciones-a-tareas-de-nlp",
+    "href": "s01-introduccion.html#aproximaciones-a-tareas-de-nlp",
+    "title": "Introducción NLP",
+    "section": "Aproximaciones a tareas de NLP",
+    "text": "Aproximaciones a tareas de NLP\n\nBasadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor."
+  },
+  {
+    "objectID": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "href": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "title": "Introducción NLP",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\nPrimera parte\n\nDependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas."
+  },
+  {
+    "objectID": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "href": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "title": "Introducción NLP",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\nSegunda parte\n\nSentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValidación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal."
+  },
+  {
+    "objectID": "s01-introduccion.html#nlp-pipeline",
+    "href": "s01-introduccion.html#nlp-pipeline",
+    "title": "Introducción NLP",
+    "section": "NLP Pipeline",
+    "text": "NLP Pipeline\nComo está implementado el temario del curso\n\nTomado de Vajjala et al. (2020)\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s00-generalidades.html#salón-fechas-y-horario-de-clase",
+    "href": "s00-generalidades.html#salón-fechas-y-horario-de-clase",
+    "title": "Generalidades de la clase",
+    "section": "Salón, fechas y horario de clase:",
+    "text": "Salón, fechas y horario de clase:\n\nLa clase se impartirá de manera presencial en Mixcoac.\nEl horario es de 18:30 a 21:00.\n\nBreak de 19:40 a 19:50\nSalón 2.4\nLas clases se repartirán entre teóría, discusión y práctica"
+  },
+  {
+    "objectID": "s00-generalidades.html#toma-en-cuenta",
+    "href": "s00-generalidades.html#toma-en-cuenta",
+    "title": "Generalidades de la clase",
+    "section": "Toma en cuenta",
+    "text": "Toma en cuenta\n\nTodo el contenido del curso se mostrará en el siguiente repositorio:\n\ngitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp\n\nNecesitas una computadora para la clase, no tablet.\nLas tareas se entregarán y calificarán en canvas pero se desarrollarán en repositorios.\nLos anuncios generales se hacen en canvas.\nSi tienen dudas o comentarios a mi correo: villalobos_elena@tec.mx"
+  },
+  {
+    "objectID": "s00-generalidades.html#evaluación",
+    "href": "s00-generalidades.html#evaluación",
+    "title": "Generalidades de la clase",
+    "section": "Evaluación",
+    "text": "Evaluación\n\nTrabajo en pares\nDesarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.\n\nLos componentes de la calificación incluyen:\n\n\n\nConcepto\nResponsabilidad\nPorcentaje\n\n\n\n\nTareas\nPares\n50\n\n\nExposiciones1\nPares\n20\n\n\nEvaluación intermedia\nIndividual\n15\n\n\nEvaluación final\nIndividual\n15\n\n\n\nAlgunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos."
+  },
+  {
+    "objectID": "s00-generalidades.html#políticas",
+    "href": "s00-generalidades.html#políticas",
+    "title": "Generalidades de la clase",
+    "section": "Políticas",
+    "text": "Políticas\n\nEnfoque muy aplicado\nSupongo que quieres aprender\n\nAsistencia\nSi necesitas faltar avisar con anticipación\nNO se grabarán las clases\n\nNo teléfonos u otros dispositivos\n\nLaptop SÓLAMENTE para propósitos de la clase\n\nNO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS"
+  },
+  {
+    "objectID": "s00-generalidades.html#temario",
+    "href": "s00-generalidades.html#temario",
+    "title": "Generalidades de la clase",
+    "section": "Temario",
+    "text": "Temario\nPrimera parte\n\n\n\nIntroducción al procesamiento del lenguaje natural (NLP).\n\n¿Qué es NLP?\nPrincipales aplicaciones de NLP\nBreve historia del NLP\nHeurísticas - ML - DL\nAlcances y limitaciones actuales del NLP\n\nAdquisición de datos y limpieza de texto\n\nFuentes de datos textuales:\n\ndocumentos\nbases de datos\nAPIs\nweb scraping\n\nFormatos comunes (TXT, CSV, JSON, PDF)\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos"
+  },
+  {
+    "objectID": "s00-generalidades.html#temario-1",
+    "href": "s00-generalidades.html#temario-1",
+    "title": "Generalidades de la clase",
+    "section": "Temario",
+    "text": "Temario\nSegunda parte\n\n\n\nPreprocesamiento de texto\n\nNormalización de texto: minúsculas, eliminación de signos, manejo de acentos\nTokenización\nStopwords\nStemming y lematización\nConsideraciones lingüísticas y de dominio\nCuándo no preprocesar demasiado\n\nModelado de texto básico\n\nN-gramas\n\nBag of Words\nN-gramas de palabras y caracteres\nVentajas y limitaciones\n\nEmbeddings\n\n¿Qué son?\nWord embeddings vs document embeddings\nSimilitud semántica\nUso de embeddings preentrenados"
+  },
+  {
+    "objectID": "s00-generalidades.html#temario-2",
+    "href": "s00-generalidades.html#temario-2",
+    "title": "Generalidades de la clase",
+    "section": "Temario",
+    "text": "Temario\nTercera parte\n\n\n\nLinkage de entidades\n\n¿Qué es entity linkage y por qué es relevante?\nIdentificación y normalización de entidades\nBloqueo\nMétodos basados en reglas y similitud\nMétricas de evaluación\nAmbigüedad y duplicados en texto\n\nModelado de texto con Machine Learning\n\nCategorización de texto\n\nClasificación supervisada\n\nTopic Modeling\n\nModelado no supervisado\nLimitaciones, supuestos y validación\n\nOtros modelos\n\nClustering de documentos\nRecuperación de información\n\nCasos híbridos supervisado / no supervisado"
+  },
+  {
+    "objectID": "s00-generalidades.html#temario-3",
+    "href": "s00-generalidades.html#temario-3",
+    "title": "Generalidades de la clase",
+    "section": "Temario",
+    "text": "Temario\nCuarta parte\n\n\n\nEvaluación, validación, implementación\n\nMétricas y limitaciones\nValidación humana y cualitativa\nAnálisis de errores\n\nTécnicas avanzadas: Deep Learning y LLMs enfoque práctico\n\nRedes neuronales para texto\nTransformers y self-attention\nModelos de lenguaje\nLLMs: capacidades y límites\nUso práctico de modelos preentrenados\n\nImplicaciones éticas y sociales del NLP\n\nSesgos en datos y modelos\nAlucinaciones y errores\nPrivacidad y uso responsable\nImpacto social y laboral"
+  },
+  {
+    "objectID": "s00-generalidades.html#distribución-para-clases",
+    "href": "s00-generalidades.html#distribución-para-clases",
+    "title": "Generalidades de la clase",
+    "section": "Distribución para clases",
+    "text": "Distribución para clases\nCalendario\n\n\n\n\n\n\n\n\n\n\n\nClase\nTema\nFecha\nSede\n\n\n\n\n01\nIntroducción a NLP\n2026-01-14 Wed\nMixcoac\n\n\n02\nAdquisicion de datos y preprocesamiento\n2026-01-21 Wed\nMixcoac\n\n\n03\nModelado de texto básico y exploratorio\n2026-01-28 Wed\nMixcoac\n\n\n04\nLinkage de entidades\n2026-02-04 Wed\nMixcoac\n\n\n05\nCategorización de texto\n2026-02-11 Wed\nMixcoac\n\n\n06\nTopic modeling\n2026-02-18 Wed\nMixcoac\n\n\n07\nMidterm evaluation\n2026-02-25 Wed\nMixcoac\n\n\n08\nOtros modelos clásicos\n2026-03-04 Wed\nMixcoac\n\n\n09\nEvaluación, validación, implementación\n2026-03-11 Wed\nMixcoac\n\n\n10\nTécnicas avanzadas de NLP\n2026-03-18 Wed\nMixcoac\n\n\n11\nImplicaciones éticas\n2026-03-25 Wed\nMixcoac\n\n\n12\nEvaluación final\n2026-04-08 Wed\nMixcoac"
+  },
+  {
+    "objectID": "s00-generalidades.html#parada-técnica-antes-de-comenzar",
+    "href": "s00-generalidades.html#parada-técnica-antes-de-comenzar",
+    "title": "Generalidades de la clase",
+    "section": "Parada técnica antes de comenzar",
+    "text": "Parada técnica antes de comenzar\nTarea 1 en canvas (todavía por actualizar):\n\nPasarme su usuario para el repositorio\nHacer pares\nCrear un su propio repositorio\nHacerme mantainer\nMandarme correo con los nombres de los integrantes (ASAP).\nSu repositorio debe de tener:\n\n.envrc\n.secrets con credenciales\n\nNUNCA SE SUBE AL REPOSITORIO\n\nconexión individual a la base de datos de several_db_"
+  },
+  {
+    "objectID": "s00-generalidades.html#nuevos-elementos-en-infraestructura",
+    "href": "s00-generalidades.html#nuevos-elementos-en-infraestructura",
+    "title": "Generalidades de la clase",
+    "section": "Nuevos elementos en infraestructura",
+    "text": "Nuevos elementos en infraestructura\n\nUso de bucket\n\naws cli para almacenamiento de datos no estructurados\nuv para manejo de ambientes virtuales"
+  },
+  {
+    "objectID": "s00-generalidades.html#nlp",
+    "href": "s00-generalidades.html#nlp",
+    "title": "Generalidades de la clase",
+    "section": "NLP",
+    "text": "NLP\n\nSi las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
+  },
+  {
+    "objectID": "s00-generalidades.html#aplicaciones",
+    "href": "s00-generalidades.html#aplicaciones",
+    "title": "Generalidades de la clase",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nText classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos."
+  },
+  {
+    "objectID": "s00-generalidades.html#aplicaciones-1",
+    "href": "s00-generalidades.html#aplicaciones-1",
+    "title": "Generalidades de la clase",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nMachine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda)."
+  },
+  {
+    "objectID": "s00-generalidades.html#aplicaciones-2",
+    "href": "s00-generalidades.html#aplicaciones-2",
+    "title": "Generalidades de la clase",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nChatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas.\n\n\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
+  },
+  {
+    "objectID": "s00-generalidades.html#un-poco-de-historia",
+    "href": "s00-generalidades.html#un-poco-de-historia",
+    "title": "Generalidades de la clase",
+    "section": "Un poco de historia",
+    "text": "Un poco de historia\n\n1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM)."
+  },
+  {
+    "objectID": "s00-generalidades.html#puntos-de-inflexión",
+    "href": "s00-generalidades.html#puntos-de-inflexión",
+    "title": "Generalidades de la clase",
+    "section": "Puntos de inflexión",
+    "text": "Puntos de inflexión\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
+  },
+  {
+    "objectID": "s00-generalidades.html#por-qué-nlp-es-challenging",
+    "href": "s00-generalidades.html#por-qué-nlp-es-challenging",
+    "title": "Generalidades de la clase",
+    "section": "¿Por qué NLP es challenging?",
+    "text": "¿Por qué NLP es challenging?\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común:Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
+  },
+  {
+    "objectID": "s00-generalidades.html#aproximaciones-a-tareas-de-nlp",
+    "href": "s00-generalidades.html#aproximaciones-a-tareas-de-nlp",
+    "title": "Generalidades de la clase",
+    "section": "Aproximaciones a tareas de NLP",
+    "text": "Aproximaciones a tareas de NLP\n\nBasadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor."
+  },
+  {
+    "objectID": "s00-generalidades.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "href": "s00-generalidades.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "title": "Generalidades de la clase",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\n\nDependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas."
+  },
+  {
+    "objectID": "s00-generalidades.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "href": "s00-generalidades.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "title": "Generalidades de la clase",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\n\nSentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos de deep learning para NLP es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValicación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal."
+  },
+  {
+    "objectID": "s00-generalidades.html#nlp-pipeline",
+    "href": "s00-generalidades.html#nlp-pipeline",
+    "title": "Generalidades de la clase",
+    "section": "NLP Pipeline",
+    "text": "NLP Pipeline\n\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones-3",
+    "href": "s01-introduccion.html#aplicaciones-3",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\nDificultad\n\nTomado de Vajjala et al. (2020)\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones-4",
+    "href": "s01-introduccion.html#aplicaciones-4",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\nDificultad\n\nTomado de Vajjala et al. (2020)\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
+  },
+  {
+    "objectID": "s01-introduccion.html#un-poco-de-historia-1",
+    "href": "s01-introduccion.html#un-poco-de-historia-1",
+    "title": "Introducción NLP",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\n\n1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM)."
+  },
+  {
+    "objectID": "s01-introduccion.html#por-qué-nlp-tiene-sus-dificultades",
+    "href": "s01-introduccion.html#por-qué-nlp-tiene-sus-dificultades",
+    "title": "Introducción NLP",
+    "section": "¿Por qué NLP tiene sus dificultades?",
+    "text": "¿Por qué NLP tiene sus dificultades?\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
+  },
+  {
+    "objectID": "s01-introduccion.html#aplicaciones1",
+    "href": "s01-introduccion.html#aplicaciones1",
+    "title": "Introducción NLP",
+    "section": "Aplicaciones1",
+    "text": "Aplicaciones1\n\nChatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas.\n\nTomado de Patel y Arasanipalai (2021)"
+  },
+  {
+    "objectID": "s01-introduccion.html#natural-language-processing",
+    "href": "s01-introduccion.html#natural-language-processing",
+    "title": "Introducción NLP",
+    "section": "Natural Language Processing",
+    "text": "Natural Language Processing\nNLP\n\nSi las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
+  },
+  {
+    "objectID": "s01-introduccion.html#un-poco-de-historia-2",
+    "href": "s01-introduccion.html#un-poco-de-historia-2",
+    "title": "Introducción NLP",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\nPuntos de inflexión\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#natural-language-processing",
+    "href": "s02-adquisicion-preprocesamiento.html#natural-language-processing",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Natural Language Processing",
+    "text": "Natural Language Processing\nNLP\n\nSi las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aplicaciones",
+    "href": "s02-adquisicion-preprocesamiento.html#aplicaciones",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nTomado de Vajjala et al. (2020)"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aplicaciones-1",
+    "href": "s02-adquisicion-preprocesamiento.html#aplicaciones-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nText classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aplicaciones-2",
+    "href": "s02-adquisicion-preprocesamiento.html#aplicaciones-2",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\n\nMachine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda)."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aplicaciones1",
+    "href": "s02-adquisicion-preprocesamiento.html#aplicaciones1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aplicaciones1",
+    "text": "Aplicaciones1\n\nChatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas.\n\nTomado de Patel y Arasanipalai (2021)"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aplicaciones-3",
+    "href": "s02-adquisicion-preprocesamiento.html#aplicaciones-3",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aplicaciones",
+    "text": "Aplicaciones\nDificultad\n\nTomado de Vajjala et al. (2020)\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia",
+    "href": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\n\n1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n\n\nTomado de Wikipedia 14 de enero del 2016"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia-1",
+    "href": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\n\n1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM)."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia-2",
+    "href": "s02-adquisicion-preprocesamiento.html#un-poco-de-historia-2",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Un poco de historia…",
+    "text": "Un poco de historia…\nPuntos de inflexión\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#por-qué-nlp-tiene-sus-dificultades",
+    "href": "s02-adquisicion-preprocesamiento.html#por-qué-nlp-tiene-sus-dificultades",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "¿Por qué NLP tiene sus dificultades?",
+    "text": "¿Por qué NLP tiene sus dificultades?\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#aproximaciones-a-tareas-de-nlp",
+    "href": "s02-adquisicion-preprocesamiento.html#aproximaciones-a-tareas-de-nlp",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Aproximaciones a tareas de NLP",
+    "text": "Aproximaciones a tareas de NLP\n\nBasadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "href": "s02-adquisicion-preprocesamiento.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\nPrimera parte\n\nDependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "href": "s02-adquisicion-preprocesamiento.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "¿Por qué DL no es la solución definitiva para NLP?",
+    "text": "¿Por qué DL no es la solución definitiva para NLP?\nSegunda parte\n\nSentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValidación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#nlp-pipeline",
+    "href": "s02-adquisicion-preprocesamiento.html#nlp-pipeline",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "NLP Pipeline",
+    "text": "NLP Pipeline\nComo está implementado el temario del curso\n\nTomado de Vajjala et al. (2020)\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nDocumentos\n\nLos documentos suelen ser una de las fuentes más comunes de texto, pero también de las más problemáticas para análisis automatizado. Generalmente están diseñados para lectura humana, no para procesamiento computacional.\nFormatos comunes\n\n.doc, .docx\n.pdf"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#formatos-comunes",
+    "href": "s02-adquisicion-preprocesamiento.html#formatos-comunes",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Formatos comunes",
+    "text": "Formatos comunes\nTXT, CSV, JSON, PDF\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#normalización-de-texto",
+    "href": "s02-adquisicion-preprocesamiento.html#normalización-de-texto",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Normalización de texto",
+    "text": "Normalización de texto\nLa normalización busca reducir variaciones superficiales del texto sin alterar su significado esencial.\nOperaciones comunes:\n\npasar a minúsculas\neliminar signos de puntuación\nnormalizar acentos\nEjemplo:\n\n“Árboles, niños y fútbol” → “arboles ninos y futbol”\n\n\n\n\n\n\n\n\nAdvertencia\n\n\n\nNormalizar puede borrar información relevante"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#tokenización",
+    "href": "s02-adquisicion-preprocesamiento.html#tokenización",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Tokenización",
+    "text": "Tokenización\n\nProceso de dividir el texto en unidades más pequeñas llamadas tokens.\nEs uno de los pasos más importantes del preprocesamiento, porque define qué es una unidad de análisis.\nTokens pueden ser:\n\npalabras\nsubpalabras\ncaracteres\noraciones"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#section",
+    "href": "s02-adquisicion-preprocesamiento.html#section",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "",
+    "text": "Área de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)\n\n\nTomado de Vajjala et al. (2020)\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#expresiones-regulares",
+    "href": "s02-adquisicion-preprocesamiento.html#expresiones-regulares",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Expresiones regulares",
+    "text": "Expresiones regulares\nRegex\nLas expresiones regulares son patrones que permiten buscar, identificar o modificar texto de forma flexible.\nSirven para:\n\nencontrar palabras o patrones específicos\n\nlimpiar texto (ruido, símbolos, formatos)\nvalidar estructuras (fechas, correos, números)\nAprende Regex de manera simple: RegexOne"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#stopwords",
+    "href": "s02-adquisicion-preprocesamiento.html#stopwords",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Stopwords",
+    "text": "Stopwords\nSon palabras muy frecuentes en un idioma que, en ciertos contextos, aportan poco contenido semántico por sí mismas.\n\nEjemplos en español:\n\nartículos: el, la, los, las\npreposiciones: de, con, sin\npronombres: él, ella, nosotros\n\nSi no las controlas dominan frecuencias y pueden sesgar modelos\n\n\na acá ahí al algo algún/a/o/s allá/í ambos ante antes aquel aquella/o/s aquí arriba así atrás aun aunque bien cada casi como con cual cuales cualquier/a/s cuan cuando cuanto/a/s de del demás desde donde dos el él ella/o/s en eres esa/e/o/s esta/s este/o/s etc ha hasta la/o/s me mi/s mía/s mientras muy ni nosotras/ nosotros nuestra/ nuestro/ nuestras / nuestros os otra/o/s para pero pues que qué si sí siempre siendo sin sino so sobre sr sra sres sta su/s te tu tus un/a/o/s usted/ ustedes vosotras/ vosotros vuestra/ vuestro/ vuestras / vuestros y ya yo\nEjemplos donde importan: - análisis de estilo - análisis legal - modelos de lenguaje - embeddings modernos"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#stemming-y-lematización",
+    "href": "s02-adquisicion-preprocesamiento.html#stemming-y-lematización",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Stemming y lematización",
+    "text": "Stemming y lematización\nAmbos métodos buscan reducir palabras a una forma común, pero lo hacen de maneras distintas.\n\nTomado de Ashik-Kumar"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#consideraciones-lingüísticas-y-de-dominio",
+    "href": "s02-adquisicion-preprocesamiento.html#consideraciones-lingüísticas-y-de-dominio",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Consideraciones lingüísticas y de dominio",
+    "text": "Consideraciones lingüísticas y de dominio\nLas decisiones de preprocesamiento dependen del idioma y del dominio del texto.\nEjemplos:\n\nIdiomas como chino, japonés o tailandés no usan espacios entre palabras.\nLo más actualizado usualmente es para el inglés\nAlgunos idiomas usan morfología compleja.\nEl mismo símbolo puede tener significados distintos.\n\nEl preprocesamiento no es neutral:\n\nrefleja supuestos lingüísticos y culturales."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#cuándo-no-preprocesar-demasiado",
+    "href": "s02-adquisicion-preprocesamiento.html#cuándo-no-preprocesar-demasiado",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Cuándo no preprocesar demasiado",
+    "text": "Cuándo no preprocesar demasiado\nNo siempre más limpieza produce mejores resultados.\nEvita preprocesar demasiado cuando:\n\nusas embeddings\nusas modelos de lenguaje\nanalizas estilo, tono o discurso\nel orden del texto importa\n\nEjemplos de información que se puede perder:\n\nnegaciones, puntuación\nestructura sintáctica"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#ejemplo",
+    "href": "s02-adquisicion-preprocesamiento.html#ejemplo",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "ejemplo",
+    "text": "ejemplo\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)\n\n\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-1",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nDocumentos\n\nHerramientas en Python\n\n# Word\nuv add python-docx\n\n# PDF (texto digital, no escaneado)\nuv add pdfminer.six \nConsideraciones importantes\n\nLos PDFs pueden ser:\n\ntexto digital (extraíble)\nEl orden del texto puede perderse\nEncabezados y pies de página suelen repetirse\n\n\n\nExtraer texto de un PDF no significa que ya tengamos un texto ‘limpio’."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-2",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-2",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nBases de datos\nLas bases de datos suelen ser la fuente más estable y estructurada para trabajar con texto, aunque el texto no siempre esté limpio.\n\nFormatos comunes\n\ncsv\njson\nsql\nparquet\n\nEstructura clara\nMetadatos asociados (fechas, ids, categorías)\nFácil integración con pipelines de análisis\n\n\nLos archivos Parquet son un formato de almacenamiento de datos de código abierto, optimizado para el análisis de grandes volúmenes de datos (Big Data), que organiza la información de forma columnar en lugar de por filas, lo que permite una compresión y lectura más eficientes de datos específicos para consultas analíticas en sistemas como Hadoop y Spark. Son binarios, auto-descriptivos (incluyen metadatos) y ofrecen un alto rendimiento para cargas de trabajo analíticas, siendo muy usados en Data Lakes y almacenes de datos."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-3",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-3",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nAPIs\nLas APIs permiten acceder a datos actualizados y reproducibles, pero requieren entender límites técnicos y de uso.\n\nCaracterísticas típicas\n\nRequieren un token personal\nUso de variables de entorno (.secrets)\nPaginación y límites de descarga"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#problemas-frecuentes-en-datos-textuales",
+    "href": "s02-adquisicion-preprocesamiento.html#problemas-frecuentes-en-datos-textuales",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Problemas frecuentes en datos textuales:",
+    "text": "Problemas frecuentes en datos textuales:\nEl principal reto en NLP es la calidad y consistencia del texto.\nProblemas comunes\n\nRuido: encabezados, firmas, caracteres extraños\nCodificación: acentos mal interpretados, símbolos rotos\nDuplicados: documentos repetidos o versiones similares\nTextos incompletos: cortes, OCR parcial, campos truncados\nEstos problemas impactan directamente en la tokenización, los conteos de frecuencia, embeddings, modelos de clasificación\nUn modelo muy sofisticado no arregla un texto mal extraído."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-4",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-4",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nAPIs\n\nBuenas prácticas\n\nNunca hardcodear tokens\nDescargar solo las variables necesarias\nUsar APIs para actualizaciones, no históricos completos\n\n\ncurl -L \\\n  \"https://data.cityofnewyork.us/api/v3/views/43nn-pn8j/query.csv?pageNumber=1&pageSize=2000&app_token=${APITOKEN}\" \\\n    -o data/restaurant_inspections.csv"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-5",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-5",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nWeb scraping\nEl web scraping permite obtener texto directamente de páginas web cuando no existe una API disponible.\n\nRequiere entender\n\nLa estructura HTML de la página\nSelectores (tags, clases, ids)\nPaginación y enlaces internos\n\nHerramientas comunes\n\nrequests\nBeautifulSoup\nlxml"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-6",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-textuales-6",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos textuales",
+    "text": "Fuentes de datos textuales\nWeb scraping\n\nConsideraciones éticas y técnicas\n\nRevisar robots.txt\nNo sobrecargar servidores\nRespetar términos de uso"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#ojo",
+    "href": "s02-adquisicion-preprocesamiento.html#ojo",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "OJO",
+    "text": "OJO\nAntes de modelar texto, es fundamental entender:\n\nde dónde viene\ncómo fue creado\nel contexto de esa información\nqué se perdió en el proceso de extracción"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#preprocesamiento",
+    "href": "s02-adquisicion-preprocesamiento.html#preprocesamiento",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Preprocesamiento",
+    "text": "Preprocesamiento\n\nEl preprocesamiento transforma texto crudo en una representación más manejable para análisis computacional.\nNo existe un preprocesamiento “correcto” universal:\n\ndepende del idioma, del dominio y del objetivo analítico.\n\nPrecedente para determinar qué es señal y qué es ruido en el texto.\n\n\nTomado de fastercapital.com"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#expresiones-regulares-1",
+    "href": "s02-adquisicion-preprocesamiento.html#expresiones-regulares-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Expresiones regulares",
+    "text": "Expresiones regulares\nFunciones básicas\n\n\n\nPatrón\nSignificado\nEjemplo\n\n\n\n\n.\nCualquier carácter\na.c → abc, a_c\n\n\n*\n0 o más repeticiones\nlo* → l, lo, loo\n\n\n+\n1 o más repeticiones\nlo+ → lo, loo\n\n\n?\n0 o 1\ncolou?r\n\n\n[]\nConjunto de caracteres\n[eE]l\n\n\n\\d\nDígito\n\\d+\n\n\n\\w\nCarácter alfanumérico\n\\w+\n\n\n\\s\nEspacio en blanco\n\\s+\n\n\n^\nInicio de línea\n^Hola\n\n\n$\nFin de línea\nmundo$\n\n\n\\b\nLímite de palabra\n\\bel\\b\n\n\n\nver: materiales/regex_tutorial.html\n\nEjercicio\n\nOcurrencias del artículo de el: /el/\nNo capturará cuando empieza la oración, entonces especificamos con mayúscula: /eEl/\nTomará palabras como “piel” o “fidelidad”, entonces colocamos límites para cada lado: /\\b[eE]l\\b/\nPero esto eliminará nombres como “el_mexa” porque olamente considera espacios. Necesitamos entonces especificar que queremos caracteres no-alfanuméricos de cada lado de la palabra: /[^a-zА-Z][еЕ]1[^a-zA—z]/\nPero no lo va a encontrar si empieza una línea, porque está forzando que exista un caracter no-AN antes. La expresión final es: / (^ |[^a-zA-Z]) [eE]1([^a-zA-Z] |$)/"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nDocumentos\n\nLos documentos suelen ser una de las fuentes más comunes de texto, pero también de las más problemáticas para análisis automatizado.\nGeneralmente están diseñados para lectura humana, no para procesamiento computacional.\nFormatos comunes:\n\n.doc, .docx\n.pdf\n\nUsualmente lo tienen organizaciones con poca madurez en sus datos.\nReconocimiento Óptico de Caracteres:\n\nTecnología (OCR) que convierte imagenes de texto en texto digital.\n\n\n\nEs una tecnología que convierte imágenes de texto (escaneadas, fotos, documentos impresos) en texto digital editable y buscable, permitiendo automatizar la extracción de datos y mejorar la eficiencia al eliminar la entrada manual de información. Básicamente, transforma una imagen estática en un archivo de texto que una computadora puede entender, buscar y modificar."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-1",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nDocumentos\n\nHerramientas en Python\n\n# Word\nuv add python-docx\n\n# PDF (texto digital, no escaneado)\nuv add pdfminer.six \nConsideraciones importantes\n\nLos PDFs pueden ser:\n\ntexto digital (extraíble)\nEl orden del texto puede perderse\nEncabezados y pies de página suelen repetirse\nSi tienen suerte se puede extraer información estructurada\n\n\n\nExtraer texto de un PDF no significa que ya tengamos un texto ‘limpio’."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-2",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-2",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nBases de datos\nLas bases de datos suelen ser la fuente más estable y estructurada para trabajar con texto (no implica limpieza).\n\nFormatos comunes\n\ncsv\nsql\njson\nparquet\n\nEstructura clara y metadatos asociados (fechas, ids, categorías).\nFácil integración con pipelines de análisis.\n\n\n\nLos archivos Parquet son un formato de almacenamiento de datos de código abierto, optimizado para el análisis de grandes volúmenes de datos (Big Data), que organiza la información de forma columnar en lugar de por filas, lo que permite una compresión y lectura más eficientes de datos específicos para consultas analíticas en sistemas como Hadoop y Spark. Son binarios, auto-descriptivos (incluyen metadatos) y ofrecen un alto rendimiento para cargas de trabajo analíticas, siendo muy usados en Data Lakes y almacenes de datos.\nUn archivo JSON (JavaScript Object Notation) es un formato de texto ligero y legible para humanos que se usa para almacenar y transportar datos estructurados, sirviendo como un formato simple para el intercambio de información entre servidores y aplicaciones web, especialmente popular por su eficiencia y facilidad de uso en APIs, configuraciones y bases de datos NoSQL, basándose en una estructura de pares clave-valor { “clave”: “valor” } y arreglo"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-3",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-3",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nAPIs\nPuntos de conexión que permiten acceder a datos.\n\nCaracterísticas:\n\nendpoint\nToken personal\nLímites de descarga\nEjemplo: data.cityofnewyork\n\n\n\n\n\n\n\n\nAdvertencia\n\n\nLos tokens son información personal NUNCA subir para acceso público (colocar en .secrets)\n\n\n\n\n\nEndpoint: url donde hacemos las peticiones."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-4",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-4",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nAPIs\n\nBuenas prácticas:\n\nNunca hardcodear tokens.\nDescargar solo las variables necesarias.\nUsar APIs para actualizaciones, no históricos completos.\n\n\n#!/bin/bash\n\ncurl -L \\\n  \"https://data.cityofnewyork.us/api/v3/views/43nn-pn8j/query.csv?pageNumber=1&pageSize=2000&app_token=${APITOKEN}\" \\\n    -o data/restaurant_inspections.csv"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-5",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-5",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nWeb Scraping\nPermite obtener texto directamente de páginas web cuando no existe una API disponible.\n\nRequiere entender\n\nLa estructura HTML de la página\nSelectores (tags, clases, ids)\nPaginación y enlaces internos\n\nHerramientas en Python\n\nrequests\nBeautifulSoup\nlxml"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-6",
+    "href": "s02-adquisicion-preprocesamiento.html#fuentes-de-datos-de-texto-6",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Fuentes de datos de texto",
+    "text": "Fuentes de datos de texto\nWeb Scraping\nConsideraciones éticas y técnicas:\n\nRevisar robots.txt: Instrucciones para los bots para determinar que partes pueden o no ver de una Página web.\nNo sobrecargar servidores.\nRespetar y buscar los términos de uso."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#problemas-frecuentes-en-datos-de-texto",
+    "href": "s02-adquisicion-preprocesamiento.html#problemas-frecuentes-en-datos-de-texto",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Problemas frecuentes en datos de texto",
+    "text": "Problemas frecuentes en datos de texto\nEl principal reto en NLP es la calidad y consistencia del texto\nProblemas comunes\n\nRuido: encabezados, firmas, caracteres extraños\nCodificación: acentos mal interpretados, símbolos rotos\nDuplicados: documentos repetidos o versiones similares\nTextos incompletos: cortes, OCR parcial, campos truncados\nEstos problemas impactan directamente en la tokenización, los conteos de frecuencia, embeddings, modelos de clasificación\nUn modelo muy sofisticado no arregla un texto mal extraído o registrado."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#muy-importante",
+    "href": "s02-adquisicion-preprocesamiento.html#muy-importante",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "MUY IMPORTANTE",
+    "text": "MUY IMPORTANTE\nAntes de modelar texto, es fundamental entender:\n\nde dónde viene\ncómo fue creado\nel contexto de esa información\nqué se perdió en el proceso de extracción"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#expresiones-regulares-2",
+    "href": "s02-adquisicion-preprocesamiento.html#expresiones-regulares-2",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Expresiones regulares",
+    "text": "Expresiones regulares\nEjercicio\n\nOcurrencias del artículo de el: /el/\nNo capturará cuando empieza la oración, entonces especificamos con mayúscula: /eEl/\nTomará palabras como “piel” o “fidelidad”, entonces colocamos límites para cada lado: /\\b[eE]l\\b/\nPero esto eliminará nombres como “el_mexa” porque olamente considera espacios. Necesitamos entonces especificar que queremos caracteres no-alfanuméricos de cada lado de la palabra: /[^a-zА-Z][еЕ]1[^a-zA—z]/\nPero no lo va a encontrar si empieza una línea, porque está forzando que exista un caracter no-AN antes. La expresión final es: / (^ |[^a-zA-Z]) [eE]1([^a-zA-Z] |$)/"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#stopwords-1",
+    "href": "s02-adquisicion-preprocesamiento.html#stopwords-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Stopwords",
+    "text": "Stopwords\nEn Python\n\nnltk\nspaCy\n\nManual\n\nCrear una lista de palabras que ustedes identifiquen y que sea importante para el contexto del proyecto.\n\n\n\n\n\n\n\nAdvertencia\n\n\nEliminar stopwords es una decisión analítica, no un paso automático de limpieza."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#tokenización-1",
+    "href": "s02-adquisicion-preprocesamiento.html#tokenización-1",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Tokenización",
+    "text": "Tokenización\n\n¿Cuáles son los tokens en la siguiente oración?\n\n\nAyer pagué $12,543.25 por una televisión, me pareció barata. Hoy voy a estrenarla viendo el béisbol.\n\n\nNo existe una tokenización “correcta” universal.\n\nDepende del objetivo del análisis."
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#tokenización-de-oraciones",
+    "href": "s02-adquisicion-preprocesamiento.html#tokenización-de-oraciones",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Tokenización de oraciones",
+    "text": "Tokenización de oraciones\n\nDetectar límites de oración no es trivial.\nLos algoritmos deben decidir si un punto:\n\nes parte de una abreviatura\no marca el final de una oración\n\nEjemplos problemáticos:\n\nSr.\netc.\nU.S.A.\n3.14"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#codificación-de-texto",
+    "href": "s02-adquisicion-preprocesamiento.html#codificación-de-texto",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Codificación de texto",
+    "text": "Codificación de texto\n\nLas computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])\nNecesitamos una forma estándar de convertir caracteres en números y viceversa\nASCII (60’s, es de 7 bits, 128 caracteres)\n\nLimitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis\n\n\nASCII: ¡ERROR! 'ascii' codec can't encode character '\\xf1' in position 2: ordinal not in range(128)"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#unicode",
+    "href": "s02-adquisicion-preprocesamiento.html#unicode",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "Unicode",
+    "text": "Unicode\nTabla de asignaciones\n\nUn estándar universal de caracteres -code point único-\nFormato, U+XXXX\nEjemplos:\n\n‘A’ = U+0041\n‘ñ’ = U+00F1\n‘中’ = U+4E2D\n‘😀’ = U+1F600"
+  },
+  {
+    "objectID": "s02-adquisicion-preprocesamiento.html#utf-8",
+    "href": "s02-adquisicion-preprocesamiento.html#utf-8",
+    "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
+    "section": "UTF-8",
+    "text": "UTF-8\n\nForma más común de guardar Unicode\nEs la implementación de cómo se almacena en la computadora (1 a 4 bytes)\nCompatible con ASCII\nEstándar en web, python, bd\nUTF-8 es el default en NLP\n\nMéxico vs MÃ©xico"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#named-entity-recognition-ner",
+    "href": "s03-modelado-basico.html#named-entity-recognition-ner",
+    "title": "Modelado de texto básico",
+    "section": "Named Entity Recognition (NER)",
+    "text": "Named Entity Recognition (NER)\n\nProceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.\nSe asigna un rol semántico\n\nPERSON\nORGANIZATION\nLOCATION / GPE\nDATE\nMONEY\nLAW / CASE (en dominio legal)"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#named-entity-recognition-ner-1",
+    "href": "s03-modelado-basico.html#named-entity-recognition-ner-1",
+    "title": "Modelado de texto básico",
+    "section": "Named Entity Recognition (NER)",
+    "text": "Named Entity Recognition (NER)\nEjemplo\n“El juez Julián Pérez dictó sentencia en la Ciudad de México”\n\nSalida NER:\n\nJulián Pérez → PERSON\nCiudad de México → LOCATION\n\n\nSe usa para:\n\nanálisis de actores\ngráficos (personas–organizaciones)\ndeduplicación\nbúsquedas avanzadas\nanálisis temporal"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#corrección-de-spelling",
+    "href": "s03-modelado-basico.html#corrección-de-spelling",
+    "title": "Modelado de texto básico",
+    "section": "Corrección de spelling",
+    "text": "Corrección de spelling\n\nDetectar errores ortográficos\nPropone una o más correcciones plausibles\nPuedes crear diccionarios manuales o implementaciones con similitud\nTraducción si viene en varios idiomas**\n\nEjemplo:\n“sentensia” → “sentencia”\n“Juam Pérez” → “Juan Pérez”\n\n\n\n\n\n\nAdvertencia\n\n\nCorregir la ortografía no es entender significado"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#corrección-de-spelling-1",
+    "href": "s03-modelado-basico.html#corrección-de-spelling-1",
+    "title": "Modelado de texto básico",
+    "section": "Corrección de spelling",
+    "text": "Corrección de spelling\nSymSpell\n\nAlgoritmo muy rápido basado en:\n\ndiccionarios\n\ndistancia de edición\n\nNo calcula Levenshtein en tiempo real\nUsa un índice precomputado\nVentajas: Extremadamente rápido\nLimitaciones: No usa contexto, depende del diccionario, riesgoso con nombres propios\n\n\n\nMétodos basados en distancia\n\nBuscas palabras cercanas en un diccionario\n\nDiccionarios y vocabularios\n\nSe corrige al vecino más cercano\n\nSÍ vale la pena si, los datos vienen de:\n\nOCR\nformularios\ntexto tecleado a mano\n\nNO siempre vale la pena si:\n\ntexto ya está limpio (PDFs bien formados)\nembeddings modernos (son robustos)\nriesgo de cambiar entidades (nombres propios)\n\n\n\n\n\n\n\n\n\nAdvertencia\n\n\nSpelling correction mal aplicada puede empeorar los datos."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#corrección-de-spelling-2",
+    "href": "s03-modelado-basico.html#corrección-de-spelling-2",
+    "title": "Modelado de texto básico",
+    "section": "Corrección de spelling",
+    "text": "Corrección de spelling"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#traducción",
+    "href": "s03-modelado-basico.html#traducción",
+    "title": "Modelado de texto básico",
+    "section": "Traducción",
+    "text": "Traducción"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#n-gramas",
+    "href": "s03-modelado-basico.html#n-gramas",
+    "title": "Modelado de texto básico",
+    "section": "N-gramas",
+    "text": "N-gramas\nSecuencia contingua de N elementos (tokens) de una secuencia más larga de texto o habla.\n\nAnálisis de frecuencias\nReconocimiento de patrones\nN-gramas de caracteres\n\ntexto = \"el gato come pescado\"\n\n# Unigramas (N=1): tokens individuales\nunigramas = [\"el\", \"gato\", \"come\", \"pescado\"]\n\n# Bigramas (N=2): pares consecutivos\nbigramas = [(\"el\", \"gato\"), (\"gato\", \"come\"), (\"come\", \"pescado\")]\n\n# Trigramas (N=3): tripletas consecutivas\ntrigramas = [(\"el\", \"gato\", \"come\"), (\"gato\", \"come\", \"pescado\")]\n\n# 4-gramas (N=4)\ncuatrigramas = [(\"el\", \"gato\", \"come\", \"pescado\")]"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#n-gramas-1",
+    "href": "s03-modelado-basico.html#n-gramas-1",
+    "title": "Modelado de texto básico",
+    "section": "N-gramas",
+    "text": "N-gramas\nAplicaciones\n\nProbabilidades para bigramas\nCorrección ortográfico y autocompletado\nDetección de idioma\n\n\n\n\n\n\n\n\nVENTAJAS:\nDESVENTAJAS:\n\n\n\n\nSimple de implementar y entender\nSparsity: muchas combinaciones nunca se ven\n\n\nCaptura contexto local\nNo captura dependencias largas\n\n\nEficiente computacionalmente\nCrece exponencialmente con N\n\n\nNo requiere entrenamiento complejo\nNo entiende semántica\n\n\nFunciona bien con datasets pequeños\nSensible a data escasa\n\n\n\n\nEjemplo del problema de sparsity:\n““” # Si tu corpus tiene 100,000 palabras únicas # Bigramas posibles: 100,000² = 10 mil millones # ¡La mayoría nunca aparecerán en tus datos! ““”"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-idf",
+    "href": "s03-modelado-basico.html#tf-idf",
+    "title": "Modelado de texto básico",
+    "section": "TF-IDF",
+    "text": "TF-IDF\nTF (Term Frequency)\n\nFrecuencia de la palabra en el documento\n\nDF (Inverse Document Frequency)\n\nPenaliza palabras comunes en el corpus"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-wods",
+    "href": "s03-modelado-basico.html#bags-of-wods",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Wods",
+    "text": "Bags of Wods\n\nCuenta cuantas veces aparece cada palabra\nVector largo y disperso\nNo considera importancia global\nMuy sensible a palabras frecuentes"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#binary-bag-of-words",
+    "href": "s03-modelado-basico.html#binary-bag-of-words",
+    "title": "Modelado de texto básico",
+    "section": "Binary Bag of Words",
+    "text": "Binary Bag of Words\n\nVariante de Bag of Words\nSolo indica presencia o ausencia de la palabra\nValores binarios: 0 / 1\nIgnora la frecuencia de aparición\nReduce el impacto de palabras repetidas"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-term-frequency",
+    "href": "s03-modelado-basico.html#tf-term-frequency",
+    "title": "Modelado de texto básico",
+    "section": "TF (Term Frequency)",
+    "text": "TF (Term Frequency)\n\nFrecuencia de la palabra en el documento"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bm25",
+    "href": "s03-modelado-basico.html#bm25",
+    "title": "Modelado de texto básico",
+    "section": "BM25",
+    "text": "BM25\n\nEvolución de TF-IDF\nUsado en motores de búsqueda\nManeja mejor:\n\ndocumentos largos\nsaturación de frecuencia\n\n\nEs el estándar clásico de IR (Information Retrieval)"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#similitud-de-jaccard",
+    "href": "s03-modelado-basico.html#similitud-de-jaccard",
+    "title": "Modelado de texto básico",
+    "section": "Similitud de Jaccard",
+    "text": "Similitud de Jaccard\n\nTokens"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#similitudes-de-levenshtein",
+    "href": "s03-modelado-basico.html#similitudes-de-levenshtein",
+    "title": "Modelado de texto básico",
+    "section": "Similitudes de Levenshtein",
+    "text": "Similitudes de Levenshtein\n\nLevenshtein"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#trigramas",
+    "href": "s03-modelado-basico.html#trigramas",
+    "title": "Modelado de texto básico",
+    "section": "Trigramas",
+    "text": "Trigramas"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#hamming",
+    "href": "s03-modelado-basico.html#hamming",
+    "title": "Modelado de texto básico",
+    "section": "Hamming",
+    "text": "Hamming\n\nPosiciones distintas\nRequiere strings del mismo tamaño"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#jaro-winkler",
+    "href": "s03-modelado-basico.html#jaro-winkler",
+    "title": "Modelado de texto básico",
+    "section": "Jaro-Winkler",
+    "text": "Jaro-Winkler\n\nPensada para nombres propios"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#containment-similarity",
+    "href": "s03-modelado-basico.html#containment-similarity",
+    "title": "Modelado de texto básico",
+    "section": "Containment similarity",
+    "text": "Containment similarity\n\nMide qué tanto un texto está contenido en otro\n\nÚtil para:\n\nplagio\ntextos cortos vs largos"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#embeddings",
+    "href": "s03-modelado-basico.html#embeddings",
+    "title": "Modelado de texto básico",
+    "section": "Embeddings",
+    "text": "Embeddings\n\n¿qué son?\nWord embeddins vs documents embeddings\nUso de embeddings preentrenados"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#similitud-semántica",
+    "href": "s03-modelado-basico.html#similitud-semántica",
+    "title": "Modelado de texto básico",
+    "section": "Similitud semántica",
+    "text": "Similitud semántica"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#preprocesamiento",
+    "href": "s03-modelado-basico.html#preprocesamiento",
+    "title": "Modelado de texto básico",
+    "section": "Preprocesamiento",
+    "text": "Preprocesamiento\n\nEl preprocesamiento transforma texto crudo en una representación más manejable para análisis computacional.\nNo existe un preprocesamiento “correcto” universal:\n\ndepende del idioma, del dominio y del objetivo analítico.\n\nPrecedente para determinar qué es señal y qué es ruido en el texto.\n\n\nTomado de fastercapital.com"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#expresiones-regulares",
+    "href": "s03-modelado-basico.html#expresiones-regulares",
+    "title": "Modelado de texto básico",
+    "section": "Expresiones regulares",
+    "text": "Expresiones regulares\nRegex\nLas expresiones regulares son patrones que permiten buscar, identificar o modificar texto de forma flexible.\nSirven para:\n\nencontrar palabras o patrones específicos\n\nlimpiar texto (ruido, símbolos, formatos)\nvalidar estructuras (fechas, correos, números)\nAprende Regex de manera simple: RegexOne"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#expresiones-regulares-1",
+    "href": "s03-modelado-basico.html#expresiones-regulares-1",
+    "title": "Modelado de texto básico",
+    "section": "Expresiones regulares",
+    "text": "Expresiones regulares\nFunciones básicas\n\n\n\nPatrón\nSignificado\nEjemplo\n\n\n\n\n.\nCualquier carácter\na.c → abc, a_c\n\n\n*\n0 o más repeticiones\nlo* → l, lo, loo\n\n\n+\n1 o más repeticiones\nlo+ → lo, loo\n\n\n?\n0 o 1\ncolou?r\n\n\n[]\nConjunto de caracteres\n[eE]l\n\n\n\\d\nDígito\n\\d+\n\n\n\\w\nCarácter alfanumérico\n\\w+\n\n\n\\s\nEspacio en blanco\n\\s+\n\n\n^\nInicio de línea\n^Hola\n\n\n$\nFin de línea\nmundo$\n\n\n\\b\nLímite de palabra\n\\bel\\b\n\n\n\nver: materiales/regex_tutorial.html\n\nEjercicio\n\nOcurrencias del artículo de el: /el/\nNo capturará cuando empieza la oración, entonces especificamos con mayúscula: /eEl/\nTomará palabras como “piel” o “fidelidad”, entonces colocamos límites para cada lado: /\\b[eE]l\\b/\nPero esto eliminará nombres como “el_mexa” porque olamente considera espacios. Necesitamos entonces especificar que queremos caracteres no-alfanuméricos de cada lado de la palabra: /[^a-zА-Z][еЕ]1[^a-zA—z]/\nPero no lo va a encontrar si empieza una línea, porque está forzando que exista un caracter no-AN antes. La expresión final es: / (^ |[^a-zA-Z]) [eE]1([^a-zA-Z] |$)/"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#normalización-de-texto",
+    "href": "s03-modelado-basico.html#normalización-de-texto",
+    "title": "Modelado de texto básico",
+    "section": "Normalización de texto",
+    "text": "Normalización de texto\nLa normalización busca reducir variaciones superficiales del texto sin alterar su significado esencial.\nOperaciones comunes:\n\npasar a minúsculas\neliminar signos de puntuación\nnormalizar acentos\nEjemplo:\n\n“Árboles, niños y fútbol” → “arboles ninos y futbol”\n\n\n\n\n\n\n\n\nAdvertencia\n\n\n\nNormalizar puede borrar información relevante"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#stopwords",
+    "href": "s03-modelado-basico.html#stopwords",
+    "title": "Modelado de texto básico",
+    "section": "Stopwords",
+    "text": "Stopwords\nSon palabras muy frecuentes en un idioma que, en ciertos contextos, aportan poco contenido semántico por sí mismas.\n\nEjemplos en español:\n\nartículos: el, la, los, las\npreposiciones: de, con, sin\npronombres: él, ella, nosotros\n\nSi no las controlas dominan frecuencias y pueden sesgar modelos\n\n\na acá ahí al algo algún/a/o/s allá/í ambos ante antes aquel aquella/o/s aquí arriba así atrás aun aunque bien cada casi como con cual cuales cualquier/a/s cuan cuando cuanto/a/s de del demás desde donde dos el él ella/o/s en eres esa/e/o/s esta/s este/o/s etc ha hasta la/o/s me mi/s mía/s mientras muy ni nosotras/ nosotros nuestra/ nuestro/ nuestras / nuestros os otra/o/s para pero pues que qué si sí siempre siendo sin sino so sobre sr sra sres sta su/s te tu tus un/a/o/s usted/ ustedes vosotras/ vosotros vuestra/ vuestro/ vuestras / vuestros y ya yo\nEjemplos donde importan: - análisis de estilo - análisis legal - modelos de lenguaje - embeddings modernos"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#stopwords-1",
+    "href": "s03-modelado-basico.html#stopwords-1",
+    "title": "Modelado de texto básico",
+    "section": "Stopwords",
+    "text": "Stopwords\nEn Python\n\nnltk\nspaCy\nlista manual que ustedes identifiquen en el contexto"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tokenización",
+    "href": "s03-modelado-basico.html#tokenización",
+    "title": "Modelado de texto básico",
+    "section": "Tokenización",
+    "text": "Tokenización\n\nProceso de dividir el texto en unidades más pequeñas llamadas tokens.\nEs uno de los pasos más importantes del preprocesamiento, porque define qué es una unidad de análisis.\nTokens pueden ser:\n\npalabras\nsubpalabras\ncaracteres\noraciones"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tokenización-1",
+    "href": "s03-modelado-basico.html#tokenización-1",
+    "title": "Modelado de texto básico",
+    "section": "Tokenización",
+    "text": "Tokenización\n\n¿Cuáles son los tokens en la siguiente oración?\n\n\nAyer pagué $12,543.25 por una televisión, me pareció barata. Hoy voy a estrenarla viendo el béisbol.\n\n\nNo existe una tokenización “correcta” universal.\n\nDepende del objetivo del análisis."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tokenización-de-oraciones",
+    "href": "s03-modelado-basico.html#tokenización-de-oraciones",
+    "title": "Modelado de texto básico",
+    "section": "Tokenización de oraciones",
+    "text": "Tokenización de oraciones\n\nDetectar límites de oración no es trivial.\nLos algoritmos deben decidir si un punto:\n\nes parte de una abreviatura\no marca el final de una oración\n\nEjemplos problemáticos:\n\nSr.\netc.\nU.S.A.\n3.14"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#consideraciones-lingüísticas-y-de-dominio",
+    "href": "s03-modelado-basico.html#consideraciones-lingüísticas-y-de-dominio",
+    "title": "Modelado de texto básico",
+    "section": "Consideraciones lingüísticas y de dominio",
+    "text": "Consideraciones lingüísticas y de dominio\nLas decisiones de preprocesamiento dependen del idioma y del dominio del texto.\nEjemplos:\n\nIdiomas como chino, japonés o tailandés no usan espacios entre palabras.\nLo más actualizado usualmente es para el inglés\nAlgunos idiomas usan morfología compleja.\nEl mismo símbolo puede tener significados distintos.\n\nEl preprocesamiento no es neutral:\n\nrefleja supuestos lingüísticos y culturales."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#cuándo-no-preprocesar-demasiado",
+    "href": "s03-modelado-basico.html#cuándo-no-preprocesar-demasiado",
+    "title": "Modelado de texto básico",
+    "section": "Cuándo no preprocesar demasiado",
+    "text": "Cuándo no preprocesar demasiado\nNo siempre más limpieza produce mejores resultados.\nEvita preprocesar demasiado cuando:\n\nusas embeddings\nusas modelos de lenguaje\nanalizas estilo, tono o discurso\nel orden del texto importa\n\nEjemplos de información que se puede perder: - negaciones - puntuación - estructura sintáctica"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tamaño-del-corpus",
+    "href": "s03-modelado-basico.html#tamaño-del-corpus",
+    "title": "Modelado de texto básico",
+    "section": "Tamaño del corpus",
+    "text": "Tamaño del corpus\n¿Cuánto texto tenemos realmente?\n\nnúmero de documentos\nnúmero total de tokens\nnúmero total de caracteres\n\nEsto nos permite:\n\ndimensionar modelos\ndetectar pérdidas de información"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#longitud-promedio-del-texto",
+    "href": "s03-modelado-basico.html#longitud-promedio-del-texto",
+    "title": "Modelado de texto básico",
+    "section": "Longitud promedio del texto",
+    "text": "Longitud promedio del texto\n¿Nuestros textos son cortos o largos?\n\ntokens promedio por documento/renglón\nmediana\nmin\nmax\n\nEsto nos permite:\n\ndetectar textos vacíos\noutliers"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tamaño-del-vocabulario",
+    "href": "s03-modelado-basico.html#tamaño-del-vocabulario",
+    "title": "Modelado de texto básico",
+    "section": "Tamaño del vocabulario",
+    "text": "Tamaño del vocabulario\n¿Cuántas palabras únicas tenemos?\n\nMedir ruido\nQué tipo de vocabulario tienes\n\nEsto nos permite:\n\nComparar antes/después de limpieza\nDimensionar complejidad de análisis"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#frecuencia-de-tokens",
+    "href": "s03-modelado-basico.html#frecuencia-de-tokens",
+    "title": "Modelado de texto básico",
+    "section": "Frecuencia de tokens",
+    "text": "Frecuencia de tokens\n¿Cuáles son los tokens más comunes?\n\nLos top-k palabras más comunes\nAsociar con otras variables (sí las hay)\nRevisar los tokens raros (con frecuencias muy bajas)"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#corrección-de-spelling-3",
+    "href": "s03-modelado-basico.html#corrección-de-spelling-3",
+    "title": "Modelado de texto básico",
+    "section": "Corrección de spelling",
+    "text": "Corrección de spelling"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-wods-bow",
+    "href": "s03-modelado-basico.html#bags-of-wods-bow",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Wods (BoW)",
+    "text": "Bags of Wods (BoW)\n\nRepresenta un texto como conteo de palabras\nCada dimensión = una palabra del vocabulario\nGenera vectores largos y dispersos\nNo considera contexto ni significado\nPalabras muy frecuentes dominan la representación"
+  }
+]
