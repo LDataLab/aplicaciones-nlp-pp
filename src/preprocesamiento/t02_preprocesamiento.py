@@ -10,8 +10,8 @@ import requests
 from bs4 import BeautifulSoup
 
 #nltk.download('stopwords')  # Use predefined list of stopwords from nltk
-#stop_words_en = set(stopwords.words('english'))
-#stop_words_sp = set(stopwords.words('spanish'))
+stop_words_en = set(stopwords.words('english'))
+stop_words_sp = set(stopwords.words('spanish'))
 #nltk.download('punkt')
 
 
