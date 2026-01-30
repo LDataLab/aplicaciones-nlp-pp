@@ -4,7 +4,6 @@ site_libs/*
 _manuscript/*
 index.pdf
 *.tex
-*.html
 *_files
 data/**
 matrices/**

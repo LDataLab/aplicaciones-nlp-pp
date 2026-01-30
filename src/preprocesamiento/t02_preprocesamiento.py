@@ -35,67 +35,88 @@ def extraer_citas(url):
 def quitar_nonascii(phrase):
     """
     Elimina los caracteres no ASCII de una cadena.
-    
     :param phrase: Cadena de texto
     :return: Cadena de texto sin caracteres no ASCII
     """
+    if not isinstance(phrase, str):
+        return phrase
     return phrase.encode('ascii', errors='ignore').decode('utf-8')
 
 # Función para eliminar stopwords
 def remove_stopwords(phrase):
     """
     Elimina las stopwords en inglés y español de una cadena de texto.
-    
     :param phrase: Cadena de texto
     :return: Cadena de texto sin stopwords
     """
-    return ' '.join(word.lower() for word in phrase.split() if word.lower() not in stop_words_en and word.lower() not in stop_words_sp)
+    if not isinstance(phrase, str):
+        return phrase
+    return ' '.join(word.lower() for word in phrase.split() 
+                    if word.lower() not in stop_words_en and word.lower() not in stop_words_sp)
+
 
 # Función para eliminar palabras sin significado
 def remove_extra_words(phrase, meaningless_list):
     """
     Elimina las palabras sin significado de una cadena de texto.
-    
     :param phrase: Cadena de texto
     :param meaningless_list: Lista de palabras sin significado elegidas manualmente
     :return: Cadena de texto sin palabras sin significado
     """
-    return ' '.join(word.lower() for word in phrase.split() if word.lower() not in meaningless_list)
+    if not isinstance(phrase, str):
+        return phrase
+    return ' '.join(word.lower() for word in phrase.split() 
+                    if word.lower() not in meaningless_list)
+
 
 # Función para limpiar texto
 def limpieza_texto(datos, variable, meaningless_list):
     """
     Aplica una serie de pasos de limpieza de texto a una columna de un DataFrame.
-    
     :param datos: DataFrame
     :param variable: Nombre de la columna que contiene texto
-    :return: Columna de texto limpia
+    :param meaningless_list: Lista de palabras sin significado
+    :return: Serie con la columna limpia (para asignar a una nueva columna)
     """
-    # Minsculas
-    datos[variable] = datos[variable].apply(lambda s: s.lower() if isinstance(s, str) else s)
-    # Remueve stopwords
-    datos[variable] = datos[variable].map(lambda s: remove_stopwords(str(s)))
-    # Remueve palabras de dos caracteres
-    datos[variable] = datos[variable].map(lambda s: re.sub(r'\b\w{1,2}\b', '', str(s)))
-    # Quitando espacios adicionales
-    datos[variable] = datos[variable].map(lambda s: re.sub(' +', ' ', str(s)))
-    # Quitando caracteres especiales
-    datos[variable] = datos[variable].map(lambda s: re.sub('[^A-Za-z0-9]+', ' ', str(s)))
-    # Codificacion utf8
-    datos[variable] = datos[variable].map(quitar_nonascii)
-    # Quitar lista de palabras sin sentido para el analisis
-    datos[variable] = datos[variable].map(lambda s: remove_extra_words(s, meaningless_list))
+    # Trabajar sobre una copia de la columna
+    texto = datos[variable].copy()
     
-    return datos[variable]
+    # Minúsculas - usar .str para operaciones vectorizadas
+    texto = texto.str.lower()
+    
+    # Remueve stopwords
+    texto = texto.apply(remove_stopwords)
+    
+    # Remueve palabras de dos caracteres - usar .str para regex
+    texto = texto.str.replace(r'\b\w{1,2}\b', '', regex=True)
+    
+    # Quitando espacios adicionales
+    texto = texto.str.replace(r' +', ' ', regex=True)
+    
+    # Quitando caracteres especiales
+    texto = texto.str.replace(r'[^A-Za-z0-9]+', ' ', regex=True)
+    
+    # Codificacion utf8
+    texto = texto.apply(quitar_nonascii)
+    
+    # Quitar lista de palabras sin sentido para el análisis
+    texto = texto.apply(lambda s: remove_extra_words(s, meaningless_list))
+    
+    # Limpiar espacios al inicio y final
+    texto = texto.str.strip()
+    
+    return texto
 
 # Limpia repeticiones sin sentido menos la rr y la ll
 def clean_meaningless_repetitions(text):
-    # Define a regular expression pattern to match repeated characters (2 or more repetitions)
-    pattern = re.compile(r'(\w)(?!(?:r{2}|l{2}))\1{1,}')
-
-    # Replace repeated characters with a single instance
+    """
+    Limpia repeticiones de caracteres excepto 'rr' y 'll'.
+    """
+    if not isinstance(text, str):
+        return text
+    # Patrón más simple y claro
+    pattern = r'(\w)(?!r|l)\1+'
     cleaned_text = re.sub(pattern, r'\1', text)
-
     return cleaned_text
 
 
@@ -103,63 +124,98 @@ def clean_meaningless_repetitions(text):
 def traduccion(texto_var):
     """
     Traduce ciertas palabras en español a inglés en una columna de un DataFrame.
-    
     :param texto_var: Columna de texto a traducir (pandas Series)
     :return: Columna de texto con traducción aplicada
     """
     translation_dict = {
-        'papel': 'paper', 'car': 'cars', 
-        'automotive': 'vehicle motor', 'automobile': 'vehicle motor', 'vehiculos': 'vehicle motor', 
-        'crysler': 'vehicle motor', 'volvo': 'vehicle motor', 'chasis': 'vehicle motor',
-        'omnibus': 'vehicle motor', 'piezas': 'vehicle motor', 'mtqautomotive': 'vehicle motor',
-        'automovil': 'vehicle motor', 'auto': 'vehicle motor', 'spare': 'vehicle motor', 'autopart': 'vehicle motor',
-        'glicerina': 'glycerin', 'repuestos': 'vehicle motor', 'chrysler': 'vehicle motor', 'wastepaper': 'paper',
-        'madera': 'wood', 'pinus': 'wood', 'pine': 'wood', 'elliotti': 'wood', 
-        'pino': 'wood', 'elliotis': 'wood',
-        'neumaticos': 'pneumatic tyre', 'neumatico': 'pneumatic tyre', 'arroz': 'rice',
-        'sales': 'salt', 'aluminio': 'aluminium', 'modelo': 'model',
-        'vino': 'wine', 'acero': 'steel', 'vidrio': 'glass',
-        'llantas': 'tyres', 'cacao': 'cocoa', 'fertilizante': 'fertilizer',
-        'bobina': 'coil', 'bobinas': 'coil', 'oliva': 'coil', 'olive': 'coil', 
-        'maquina': 'machine', 'fiber': 'fibre', 'fibra': 'fibre', 'vehiculo': 'vehicle motor', 
-        'queso': 'cheese', 'leche': 'milk', 'descremada': 'milk',
-        'whisky': 'whiskies', 'scotch': 'wine', 'newsprint': 'paper',
-        'resina': 'resin', 'etileno': 'ethylene', 'dove': 'soap'
+        'papel': 'paper',
+        'car': 'cars',
+        'automotive': 'vehicle motor',
+        'automobile': 'vehicle motor',
+        'vehiculos': 'vehicle motor',
+        'crysler': 'vehicle motor',
+        'volvo': 'vehicle motor',
+        'chasis': 'vehicle motor',
+        'omnibus': 'vehicle motor',
+        'piezas': 'vehicle motor',
+        'mtqautomotive': 'vehicle motor',
+        'automovil': 'vehicle motor',
+        'auto': 'vehicle motor',
+        'spare': 'vehicle motor',
+        'autopart': 'vehicle motor',
+        'glicerina': 'glycerin',
+        'repuestos': 'vehicle motor',
+        'chrysler': 'vehicle motor',
+        'wastepaper': 'paper',
+        'madera': 'wood',
+        'pinus': 'wood',
+        'pine': 'wood',
+        'elliotti': 'wood',
+        'pino': 'wood',
+        'elliotis': 'wood',
+        'neumaticos': 'pneumatic tyre',
+        'neumatico': 'pneumatic tyre',
+        'arroz': 'rice',
+        'sales': 'salt',
+        'aluminio': 'aluminium',
+        'modelo': 'model',
+        'vino': 'wine',
+        'acero': 'steel',
+        'vidrio': 'glass',
+        'llantas': 'tyres',
+        'cacao': 'cocoa',
+        'fertilizante': 'fertilizer',
+        'bobina': 'coil',
+        'bobinas': 'coil',
+        'oliva': 'coil',
+        'olive': 'coil',
+        'maquina': 'machine',
+        'fiber': 'fibre',
+        'fibra': 'fibre',
+        'vehiculo': 'vehicle motor',
+        'queso': 'cheese',
+        'leche': 'milk',
+        'descremada': 'milk',
+        'whisky': 'whiskies',
+        'scotch': 'wine',
+        'newsprint': 'paper',
+        'resina': 'resin',
+        'etileno': 'ethylene',
+        'dove': 'soap'
     }
-
-    for key, value in translation_dict.items():
-        texto_var = texto_var.str.replace(rf'\b{key}\b', value, regex=True)
-    texto_var = texto_var.str.replace('code', '', regex=False)
     
-    return texto_var
+    # Crear un patrón regex único para mayor eficiencia
+    pattern = r'\b(' + '|'.join(map(re.escape, translation_dict.keys())) + r')\b'
+    
+    resultado = texto_var.str.replace(pattern, lambda m: translation_dict[m.group(0)], regex=True)
+    resultado = resultado.str.replace('code', '', regex=False)
+        
+    return resultado
 
 
-# Funciones para obtener capítulo y sección manualmente
+# Funciones para obtener capítulo 
 def obtener_capitulo_manual(base, variable):
     """
-    Funcion para obtener el capitulo buscando
-    dos dígitos después de la palabra code
-
-    :asig: df['capitulo'] = obtener_capitulo_manual(df,'descripcion_mercancia')
+    Función para obtener el capítulo buscando dos dígitos después de la palabra code
     :param base: database
     :param variable: text_variable_name
-    :return: columna de capitulos en enteros
+    :return: columna de capítulos en enteros
     """
-    capitulo_rgx = base[variable].map(lambda s: re.findall(r'code\D*(\d{2})?', str(s)))
-    capitulo_rgx = capitulo_rgx.str[0]
-    capitulo_rgx = pd.to_numeric(capitulo_rgx)
-    return capitulo_rgx
+    # Usar .str.extract es más eficiente que map + findall
+    capitulo_rgx = base[variable].str.extract(r'code\D*(\d{2})?', expand=False)
+    capitulo_rgx = pd.to_numeric(capitulo_rgx, errors='coerce')
+
 
 
 # Función para lista de tokens
 def lista_tokens(tokens, vocab_palabras):
     """
     Filtra una lista de tokens por aquellos que están presentes en un vocabulario dado.
-    
     :param tokens: Lista de tokens
     :param vocab_palabras: Vocabulario de palabras
     :return: Lista de tokens filtrada
     """
-    return [token for token in tokens if token in vocab_palabras]
-
+    # Convertir vocab a set para búsquedas O(1)
+    vocab_set = set(vocab_palabras) if not isinstance(vocab_palabras, set) else vocab_palabras
+    return [token for token in tokens if token in vocab_set]
 
