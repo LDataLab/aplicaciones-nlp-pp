@@ -9,8 +9,8 @@ s3://egobiernoytp-nlp/
 
 ### Datos: 
 
-- Alimentos: carpeta `alimentos/` (2 archivos .csv)
-- Restaurantes: carpeta `restaurantes/` (1 archivo .csv)
+- Alimentos: carpeta `alimentos/` (2 archivos .csv) [Contexto de la base](https://ensanut.insp.mx/encuestas/ensanutcontinua2022/descargas.php)
+- Restaurantes: carpeta `restaurantes/` (1 archivo .csv) [Contexto de la base](https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data)
 	
 	- Revisen con: `aws s3 ls`
 
