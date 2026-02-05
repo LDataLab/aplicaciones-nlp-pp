@@ -1,0 +1,157 @@
+---
+title: Similitud y embeddings
+subtitle: "Clase 03"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
+date: today
+
+execute:
+  freeze: auto
+
+bibliography: references.bib
+---
+
+
+## LSA (Latent Semantic Analysis)
+### Análisis Semántico Latente
+
+- Aplica **SVD (Singular Value Decomposition)** sobre la matriz TF-IDF
+- **Reduce dimensionalidad**: de miles de palabras a cientos de conceptos latentes
+- **Captura relaciones semánticas** entre palabras y documentos
+
+**Ventajas:**
+- Encuentra sinónimos y términos relacionados
+- Agrupa documentos similares aunque usen palabras diferentes
+- Reduce ruido y captura el "significado" subyacente
+
+**Limitaciones:**
+- Difícil de interpretar las dimensiones latentes
+- Computacionalmente costoso para corpus grandes
+- No maneja bien polisemia (múltiples significados)
+
+$$\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T$$
+
+donde se retienen solo los $k$ valores singulares más grandes.
+
+:::{.notes}
+LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.
+:::
+
+## De TF-IDF a Embeddings Modernos
+### Evolución de Representaciones de Texto
+
+| Método | Año | Ventaja Principal | Limitación |
+|--------|-----|-------------------|------------|
+| **TF-IDF** | 1972 | Simple, interpretable | No captura semántica |
+| **BM25** | 1994 | Mejor ranking | Sigue siendo basado en coincidencia exacta |
+| **LSA** | 1988 | Primera aproximación semántica | Lineal, no contextual |
+| **Word2Vec** | 2013 | Embeddings densos, captura analogías | Una representación por palabra |
+| **BERT/Transformers** | 2018+ | Contextual, estado del arte | Computacionalmente intensivo |
+
+**Tendencia:** De representaciones *sparse* y basadas en frecuencia → representaciones *densas* y contextuales
+
+
+Cosine similarity sobre n-gramas
+
+Representas texto con:
+
+character n-grams
+
+word n-grams
+
+Luego coseno
+
+Más robusto que Levenshtein
+Menos semántico que embeddings
+
+
+Jaccard sobre n-gramas
+
+Muy común en:
+
+near-duplicate detection
+
+fuzzy matching
+
+
+
+## 
+
+| Familia    | Métrica      | Nivel     | Uso típico  |
+| ---------- | ------------ | --------- | ----------- |
+| Caracteres | Levenshtein  | char      | typos       |
+| Caracteres | Jaro-Winkler | char      | nombres     |
+| Tokens     | Jaccard      | tokens    | duplicados  |
+| Tokens     | Dice         | tokens    | fuzzy       |
+| N-gramas   | Cosine       | char/word | matching    |
+| Frecuencia | TF-IDF       | palabras  | búsqueda    |
+| Semántica  | Embeddings   | texto     | significado |
+
+
+
+
+# Embeddings  {background-color="#fdede8"}
+
+Antes comparábamos texto por cómo se escribe.
+Hoy lo comparamos por lo que significa.
+
+
+
+
+
+
+
+## Modelos clásicos de embeddings
+
+
+- Word2Vec
+- GloVe
+- FastText
+
+- Embeddings por palabra
+- No capturan bien contexto
+
+
+## Embedding modernos 
+
+- Más utilizados para similitud semántica
+
+- Sentence-BERT (SBERT)
+
+- Basado en BERT
+
+- Embeddings a nivel frase/documento
+
+Muy usado en:
+
+- similitud
+- clustering
+- búsqueda semántica
+
+- Los embeddings son vectores densos
+- Dimensiones aprendidas 
+- Capturar contexto y significado
+
+
+## Similitud semántica
+
+
+## Regresando
+
+- Tokeniza
+- Genera embeddings
+- Modelo de secuencia (NN)
+- Predice etiquetas NER
+
+
+
+
