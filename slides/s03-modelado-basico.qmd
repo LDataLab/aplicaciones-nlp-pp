@@ -147,13 +147,14 @@ Spelling correction mal aplicada puede empeorar los datos.
 ## Named Entity Recognition (NER)
 
 - Proceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.
-- Se asigna un rol semántico
+- Se asigna un rol semántico o extracción de entidades como: 
 	- PERSON
 	- ORGANIZATION
 	- LOCATION / GPE
 	- DATE
 	- MONEY
 	- LAW / CASE (en dominio legal)
+- Más adelante veremos cómo funciona
 
 
 ## Named Entity Recognition (NER)
@@ -176,7 +177,6 @@ Spelling correction mal aplicada puede empeorar los datos.
 - deduplicación
 - búsquedas avanzadas
 - análisis temporal
-
 
 
 ## N-gramas
@@ -234,77 +234,461 @@ Ejemplo del problema de sparsity:
 
 
 
+## Bags of Words (BoW)
+
+- Representa un texto como una colección de palabras.
 
 
-## Bags of Wods (BoW)
+### Ejemplo
+
+- Original
+```
+documents = ["Perro muerde persona.", # D1
+             "Persona muerde perro.", # D2
+			 "Perro come carne.",     # D3
+			 "Persona come comida."]  # D4
+```
+
+- Corpus limpio
 
 
-- Representa un texto como conteo de palabras
+```
+['perro muerde persona',
+ 'persona muerde perro',
+ 'perro come carne',
+ 'persona come comida']
+```
 
-- Cada dimensión = una palabra del vocabulario
+- Vocabulario
 
-- Genera vectores largos y dispersos
+```
+{'perro': 4, 'muerde': 3, 'persona': 5, 'come': 1, 'carne': 0, 'comida': 2}
+```
 
-- No considera contexto ni significado
+## Bags of Words (BoW)
 
-- Palabras muy frecuentes dominan la representación
-
-
-
-
-## Binary Bag of Words
+### Ejemplo
 
 
-- Variante de Bag of Words
+- Representación BoW
 
-- Solo indica presencia o ausencia de la palabra
 
-- Valores binarios: 0 / 1
-
-- Ignora la frecuencia de aparición
-
-- Reduce el impacto de palabras repetidas
-
-:::{.notes}
-## TF-IDF
-
-### TF (Term Frequency)
-
-- Frecuencia de la palabra en el documento
-
-### DF (Inverse Document Frequency)
-
-- Penaliza palabras comunes en el corpus
+| Doc | Texto preprocesado    | carne | come | comida | muerde | perro | persona |
+| --- | --------------------- | ----- | ---- | ------ | ------ | ----- | ------- |
+| D1  | perro muerde persona  | 0     | 0    | 0      | 1      | 1     | 1       |
+| D2  | persona muerde perro  | 0     | 0    | 0      | 1      | 1     | 1       |
+| D3  | perro come carne      | 1     | 1    | 0      | 0      | 1     | 0       |
+| D4  | persona come comida   | 0     | 1    | 1      | 0      | 0     | 1       |
 
 
 
+## Bags of Words (BoW)
 
-## BM25
+### Ejemplo
 
 
-- Evolución de TF-IDF
+- Representación BoW
 
-- Usado en motores de búsqueda
 
-- Maneja mejor:
+| Doc | Texto preprocesado    | carne | come | comida | muerde | perro | persona |
+| --- | --------------------- | ----- | ---- | ------ | ------ | ----- | ------- |
+| D1  | perro muerde persona  | 0     | 0    | 0      | 1      | 1     | 1       |
+| D2  | persona muerde perro  | 0     | 0    | 0      | 1      | 1     | 1       |
+| D3  | perro come carne      | 1     | 1    | 0      | 0      | 1     | 0       |
+| D4  | persona come comida   | 0     | 1    | 1      | 0      | 0     | 1       |
+|**D5**| perro y perro son amigos | 0   | 0    | 0      | 0      | 2     | 0       |
 
-	- documentos largos
 
-	- saturación de frecuencia
+## Bags of Words (BoW)
 
-Es el estándar clásico de IR (Information Retrieval)
+:::: {.columns}
 
-# Similitudes {background-color="#fdede8"}
+::: {.column style="width:50%; font-size: 0.7em;"}
+
+### Ventajas
+
+- Número de veces que cada palabra ocurre en el documento.
+- Es simple de entender e implementar
+- Si documentos tienen vocabulario similar estarán más cerca.
+- Si dos fragmentos de texto tienen palabras prácticamente idénticas, pertenecen a la misma clase.
 
 :::
 
+::: {.column style="width:50%; font-size: 0.7em;"}
+
+### Desventajas
+
+- El tamaño del vector incrementa con el vocabulario
+    - Genera vectores largos y dispersos
+	    - **Matriz rala**
+- Cada dimensión = una palabra del vocabulario
+	- Se puede limitar el vocabulario
+- No captura nuevas palabras al momento de vectorizar 
+	- Problema OOV: Out Of Vocabulary
+- No captura similitud entre palabras que se refieren a lo mismo
+- Ignora el orden y el contexto.
+- Palabras muy frecuentes dominan la representación
+
+:::
+
+::::
+
+
+## Variantes de BoW
+
+:::: {.columns}
+
+::: {.column style="width:50%; font-size: 0.9em;"}
+
+
+### Binary Bag of Words
+
+- Indica presencia o ausencia de la palabra
+- Valores binarios
+- Ignora frecuencia de aparición y reduce el impacto de palabras repetidad
+
+:::
+
+::: {.column style="width:50%; font-size: 0.9em;"}
+
+
+### Bag of N-Grams
+
+- Captura información de contexto y orden de palabras en forma de n-gramas.
+- El espacio vectorial puede capturar cierta similitud semántica.
+- A medida que n aumenta, la dimensionalidad solo aumenta rápidamente.
+- Todavía sigue el problema de OOV.
+
+
+
+```
+{'perro muerde': 5, 'muerde persona': 3, 'persona muerde': 7, 'muerde perro': 2, 'perro come': 4, 'come carne': 0, 'persona come': 6, 'come comida': 1}
+```
+
+:::
+
+::::
+
+
+## TF-IDF
+###  Term Frequency–Inverse Document Frequency
+- *¿Las palabras son igual de importantes en un texto?*
+- Es muy utilizado en **Information-retrieval** systems:
+    - Búsqueda de información relevante (documentos, consulta, métrica de relevancia)
+- Expresa cuán relevante es una palabra para una colección de documentos, y basa su cuantificación en la frecuencia de ocurrencia de esa misma palabra.
+
+:::{.notes}
+It's a commonly used representation
+scheme for information-retrieval systems, for extracting relevant documents from a
+corpus for a given text query.
+:::
+
+## TF-IDF
+### Idea:
+- Si una palabra aparece varias veces en un documento pero no ocurre frecuentemente en la colección de documentos, entonces la palabra debe ser de gran importancia en el documento.
+- La importancia de la palabra incrementa conforme su frecuencia en el documento.
+- Pero si esa misma palabra es frecuente en la colección de documentos, reduce su relevancia.
+
+## TF-IDF
+### TF (Term Frequency)
+- Mide qué tanto una palabra ocurre en un documento
+
+$$\text{TF}(t,d) = \frac{\text{Número de ocurrencias del término } t \text{ en el documento } d}{\text{Total de términos en el documento } d}$$
+
+## TF-IDF
+### IDF (Inverse Document Frequency)
+- Mide qué tan importante es la palabra a lo largo de la colección de documentos
+- *Stopwords* ocurren frecuentemente pero no son relevantes.
+- Penaliza palabras que son muy comunes a lo largo de la colección de documentos, y le da peso a términos raros.
+
+$$\text{IDF}(t) = \log_e \left(\frac{\text{Número total de documentos en el corpus}}{\text{Número de documentos con el término } t}\right)$$
+
+## TF-IDF
+### Score Final
+
+$$\text{TF-IDF}(t,d) = \text{TF}(t,d) \times \text{IDF}(t)$$
+
+### Características
+
+- Compara palabras exactas
+- Representación *sparse* (vectores largos y llenos de ceros)
+- Cada dimensión es una palabra del vocabulario
+- No entiende significado, solo **frecuencia y rareza**
+
+
+## BM25
+### Best Matching 25
+
+- **Evolución de TF-IDF** diseñada para motores de búsqueda modernos
+- Usado ampliamente en sistemas de recuperación de información
+
+### Mejoras sobre TF-IDF
+
+- Maneja mejor **documentos largos** (normaliza por longitud del documento)
+- **Saturación de frecuencia**: límite superior para palabras muy repetidas
+- Introduce parámetros ajustables ($k_1$, $b$) para controlar el comportamiento
+
+## BM25
+### Best Matching 25
+
+
+
+$$\text{BM25}(t,d) = \text{IDF}(t) \cdot \frac{f(t,d) \cdot (k_1 + 1)}{f(t,d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}$$
+
+donde:
+
+- $f(t,d)$ es la frecuencia del término, 
+- $|d|$ es la longitud del documento, y 
+- $\text{avgdl}$ es la longitud promedio de documentos.
+
+:::{.notes}
+BM25 es considerado el estándar de facto para ranking de documentos. Los parámetros típicos son k1=1.5 y b=0.75.
+:::
+
+# Similitudes  {background-color="#fdede8"}
+
+- Medir qué tan parecidas son cadenas de texto
+- No capturan significado semántico, solo estructura superficial
+
+## Similitud de Jaccard
+### Comparación de Conjuntos
+
+Compara conjuntos de elementos (tokens, palabras, caracteres):
+
+$$J(A,B) = \frac{|A \cap B|}{|A \cup B|}$$
+
+donde $|A \cap B|$ es la intersección y $|A \cup B|$ es la unión.
+
+## Similitud de Jaccard
+.
+
+### Ejemplo
+
+```
+A = "los gatos negros"        → {los, gatos, negros}
+B = "los perros negros"       → {los, perros, negros}
+
+Intersección: {los, negros}   → 2 elementos
+Unión: {los, gatos, negros, perros} → 4 elementos
+
+J(A,B) = 2/4 = 0.5
+
+```
+.
+
+### Características
+
+- Rango: 0 (completamente diferentes) a 1 (idénticos)
+- No entiende sinónimos y muy sensible a variaciones
+
+
+
+## Distancia de Levenshtein
+### Edit Distance
+
+El número mínimo de operaciones necesarias para transformar `cadena1` en `cadena2`.
+
+.
+
+### Operaciones permitidas
+
+- Insertar un carácter
+- Borrar un carácter
+- Sustituir un carácter
+
+## Distancia de Levenshtein
+### Ejemplos
+
+```
+"casa" → "caso"     = 1 cambio (sustituir 'a' por 'o')
+"gato" → "gatos"    = 1 cambio (insertar 's')
+"perro" → "pero"    = 1 cambio (borrar 'r')
+"maria" → "mario"   = 1 cambio (sustituir 'a' por 'o')
+"hola" → "adios"    = 5 cambios (completamente diferente)
+```
+
+.
+
+### Normalización
+
+$$\text{Similitud} = 1 - \frac{\text{distancia}}{\max(\text{len}(s_1), \text{len}(s_2))}$$
+
+```
+"casa" → "caso"
+distancia = 1 
+max_len = 4 (longitud de cadena más larga para normalizar) 
+similitud = 1 - (1/4) = 0.75
+```
+
+## Distancia de Levenshtein
+
+### Casos de uso
+
+- Corrección de errores tipográficos
+- Matching de nombres propios con variantes
+- Sugerencias de búsqueda ("¿Quisiste decir...?")
+
+## Trigramas
+### N-gramas de Caracteres
+
+Divide las cadenas en **secuencias de 3 caracteres consecutivos** (con padding).
+
+$$\text{Similitud} = \frac{|\text{trigramas}(A) \cap \text{trigramas}(B)|}{|\text{trigramas}(A) \cup \text{trigramas}(B)|}$$
+
+## Trigramas
+### Ejemplo
+
+```
+Cadena: "gato"
+
+1. Agregar padding: "  gato  "
+2. Extraer trigramas:
+   "  g", " ga", "gat", "ato", "to ", "o  "
+   
+Trigramas = {"  g", " ga", "gat", "ato", "to ", "o  "}
+```
+.
+
+### Comparación completa
+
+```
+A = "gato"  → {"  g", " ga", "gat", "ato", "to ", "o  "}
+B = "gatos" → {"  g", " ga", "gat", "ato", "tos", "os ", "s  "}
+
+Intersección: {"  g", " ga", "gat", "ato"} → 4 trigramas
+Unión: 9 trigramas únicos
+
+Similitud = 4/9 ≈ 0.44
+```
+
+## Trigramas
+### Ventajas
+
+- Captura similitud incluso con caracteres en diferente orden
+- Robusto ante errores tipográficos
+- Útil para nombres con variaciones ortográficas
+
+### Ejemplo
+
+```
+"martinez" vs "martines"
+
+Muchos trigramas en común: "mar", "art", "rti", "tin"
+```
+
+
+## Jaro-Winkler
+### Diseñada para nombres propios
+
+
+Métrica de similitud que:
+
+- compara caracteres coincidentes
+- penaliza cambios de orden (transposiciones)
+- y da un bono si el inicio de las cadenas coincide
+	- aumenta la similitud cuando comparten prefijo.
+
+
+- Idea: los errores suelen ocurrir al final, no al inicio
+
+	```
+	MARTHA
+	MARHTA
+	```
+
+
+
+- Valore entre 0 y 1
+- Más robusta que Leveshtein para nombres
+- Tolera errores de dedo
+
+## Comparación de Métodos
+
+| Método | Mejor para | Limitación | Ejemplo de uso |
+|--------|------------|------------|----------------|
+| **Jaccard** | Tokens/palabras, deduplicación rápida | Ignora orden, sensible a stopwords | Detectar artículos duplicados |
+| **Levenshtein** | Errores tipográficos, nombres propios | Lento en cadenas largas | Matching de nombres: "María" ≈ "Maria" |
+| **Trigramas** | Variaciones ortográficas, diferentes idiomas | Requiere más memoria | "González" ≈ "Gonzalez" ≈ "Gonsalez" |
+| **Jaro-Winkler** | Nombres propios, prefijos importantes | Menos útil si errores están al inicio | Matching de clientes: "DWAYNE" ≈ "DUANE" |
+
+:::{.notes}
+Estas métricas son complementarias. En sistemas reales se suelen combinar: primero Jaccard para filtrado rápido, luego Levenshtein o trigramas para casos ambiguos. Jaro-Winkler es especialmente efectiva en registros de nombres donde el inicio suele ser más confiable.
+:::
+
+## Ejemplo Integrado
+### Comparando "Rodríguez López" vs "Rodriguez Lopes"
+
+
+:::: {.columns}
+
+::: {.column style="width:60%; font-size: 0.9em;"}
+
+
+```python
+# Jaccard (por tokens)
+A = {"Rodríguez", "López"}
+B = {"Rodriguez", "Lopes"}
+Jaccard = 0/4 = 0.00  # no hay match 
+
+# Levenshtein
+distancia("Rodríguez López", "Rodriguez Lopes") = 2
+similitud = 1 - 2/15 = 0.87
+
+# Trigramas (primer apellido)
+"Rodríguez": {"Rod","odr","drí","ríg","ígu","gue","uez"}
+"Rodriguez": {"Rod","odr","dri","rig","igu","gue","uez"}
+Intersección: 4, Unión: 10
+Similitud ≈ 0.40
+
+# Jaro-Winkler (primer apellido)
+"Rodríguez" vs "Rodriguez"
+- Prefijo común largo: "Rodrig"
+- Diferencia solo en acento
+Jaro-Winkler ≈ 0.97
+
+
+```
+:::
+
+::: {.column style="width:40%; font-size: 0.7em;"}
+
+**Observaciones:**
+
+- Jaccard falla por acentos y variantes ortográficas
+
+- Levenshtein detecta alta similitud con pocos cambios
+
+- Trigramas captura estructura parcial
+
+- Jaro-Winkler destaca por prefijo correcto y orden similar
+
+:::
+::::
+
 
 ---
 
+## ¿Cuándo usar cada una?
 
-![Tomado de [Ashik-Kumar](https://www.linkedin.com/pulse/stemming-lemmatization-ashik-kumar)](imgs/stem-lem.png)
+```python
+# Escenario 1: Deduplicación de títulos de artículos
+"El impacto del cambio climático" vs "Impacto del cambio climático"
+→ Usar Jaccard (tokens en común)
 
+# Escenario 2: Corrección de nombres con typos
+"Fernández" vs "Fernandes" vs "Hernández"
+→ Usar Jaro-Winkler (prioriza inicio correcto)
 
+# Escenario 3: Matching multilingüe
+"São Paulo" vs "Sao Paulo" vs "San Paolo"
+→ Usar trigramas (robusto a caracteres especiales)
 
----
+# Escenario 4: Búsqueda aproximada
+"inteligencia artificial" vs "inteligenca artifical"
+→ Usar Levenshtein (errores dispersos)
+```
+
+:::{.notes}
+En la práctica, los sistemas de entity resolution usan múltiples métricas en pipeline: filtrado con Jaccard, ranking con Jaro-Winkler o Levenshtein, y validación final con reglas de negocio.
+:::
 

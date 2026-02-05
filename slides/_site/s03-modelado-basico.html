@@ -29,6 +29,71 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -343,7 +408,7 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">29 de enero de 2026</p>
+  <p class="date">4 de febrero de 2026</p>
 </section>
 <section id="instalación-bien-de-python" class="title-slide slide level1 center" data-background-color="#fdede8">
 <h1>Instalación <em>bien</em> de Python</h1>
@@ -511,7 +576,7 @@ python --version</code></pre>
 <h2>Named Entity Recognition (NER)</h2>
 <ul>
 <li>Proceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.</li>
-<li>Se asigna un rol semántico
+<li>Se asigna un rol semántico o extracción de entidades como:
 <ul>
 <li>PERSON</li>
 <li>ORGANIZATION</li>
@@ -520,6 +585,7 @@ python --version</code></pre>
 <li>MONEY</li>
 <li>LAW / CASE (en dominio legal)</li>
 </ul></li>
+<li>Más adelante veremos cómo funciona</li>
 </ul>
 </section>
 <section id="named-entity-recognition-ner-1" class="slide level2">
@@ -621,56 +687,256 @@ cuatrigramas = [("el", "gato", "come", "pescado")]</code></pre>
           display:block!important;
       }</style></aside>
 </section>
-<section id="bags-of-wods-bow" class="slide level2">
-<h2>Bags of Wods (BoW)</h2>
+<section id="bags-of-words-bow" class="slide level2">
+<h2>Bags of Words (BoW)</h2>
 <ul>
-<li><p>Representa un texto como conteo de palabras</p></li>
-<li><p>Cada dimensión = una palabra del vocabulario</p></li>
-<li><p>Genera vectores largos y dispersos</p></li>
-<li><p>No considera contexto ni significado</p></li>
-<li><p>Palabras muy frecuentes dominan la representación</p></li>
+<li>Representa un texto como una colección de palabras.</li>
 </ul>
-</section>
-<section id="binary-bag-of-words" class="slide level2">
-<h2>Binary Bag of Words</h2>
+<h3 id="ejemplo-2">Ejemplo</h3>
 <ul>
-<li><p>Variante de Bag of Words</p></li>
-<li><p>Solo indica presencia o ausencia de la palabra</p></li>
-<li><p>Valores binarios: 0 / 1</p></li>
-<li><p>Ignora la frecuencia de aparición</p></li>
-<li><p>Reduce el impacto de palabras repetidas</p></li>
+<li>Original</li>
 </ul>
+<pre><code>documents = ["Perro muerde persona.", # D1
+             "Persona muerde perro.", # D2
+             "Perro come carne.",     # D3
+             "Persona come comida."]  # D4</code></pre>
+<ul>
+<li>Corpus limpio</li>
+</ul>
+<pre><code>['perro muerde persona',
+ 'persona muerde perro',
+ 'perro come carne',
+ 'persona come comida']</code></pre>
+<ul>
+<li>Vocabulario</li>
+</ul>
+<pre><code>{'perro': 4, 'muerde': 3, 'persona': 5, 'come': 1, 'carne': 0, 'comida': 2}</code></pre>
 </section>
-<aside class="notes">
+<section id="bags-of-words-bow-1" class="slide level2">
+<h2>Bags of Words (BoW)</h2>
+<h3 id="ejemplo-3">Ejemplo</h3>
+<ul>
+<li>Representación BoW</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 36%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 8%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Doc</th>
+<th>Texto preprocesado</th>
+<th>carne</th>
+<th>come</th>
+<th>comida</th>
+<th>muerde</th>
+<th>perro</th>
+<th>persona</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>perro muerde persona</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>persona muerde perro</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>perro come carne</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>persona come comida</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bags-of-words-bow-2" class="slide level2">
+<h2>Bags of Words (BoW)</h2>
+<h3 id="ejemplo-4">Ejemplo</h3>
+<ul>
+<li>Representación BoW</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 36%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 8%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Doc</th>
+<th>Texto preprocesado</th>
+<th>carne</th>
+<th>come</th>
+<th>comida</th>
+<th>muerde</th>
+<th>perro</th>
+<th>persona</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>perro muerde persona</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>persona muerde perro</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>perro come carne</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>persona come comida</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>D5</strong></td>
+<td>perro y perro son amigos</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bags-of-words-bow-3" class="slide level2">
+<h2>Bags of Words (BoW)</h2>
+<div class="columns">
+<div class="column" style="width:50%; font-size: 0.7em;">
+<h3 id="ventajas">Ventajas</h3>
+<ul>
+<li>Número de veces que cada palabra ocurre en el documento.</li>
+<li>Es simple de entender e implementar</li>
+<li>Si documentos tienen vocabulario similar estarán más cerca.</li>
+<li>Si dos fragmentos de texto tienen palabras prácticamente idénticas, pertenecen a la misma clase.</li>
+</ul>
+</div><div class="column" style="width:50%; font-size: 0.7em;">
+<h3 id="desventajas">Desventajas</h3>
+<ul>
+<li>El tamaño del vector incrementa con el vocabulario
+<ul>
+<li>Genera vectores largos y dispersos
+<ul>
+<li><strong>Matriz rala</strong></li>
+</ul></li>
+</ul></li>
+<li>Cada dimensión = una palabra del vocabulario
+<ul>
+<li>Se puede limitar el vocabulario</li>
+</ul></li>
+<li>No captura nuevas palabras al momento de vectorizar
+<ul>
+<li>Problema OOV: Out Of Vocabulary</li>
+</ul></li>
+<li>No captura similitud entre palabras que se refieren a lo mismo</li>
+<li>Ignora el orden y el contexto.</li>
+<li>Palabras muy frecuentes dominan la representación</li>
+</ul>
+</div></div>
+</section>
+<section id="variantes-de-bow" class="slide level2">
+<h2>Variantes de BoW</h2>
+<div class="columns">
+<div class="column" style="width:50%; font-size: 0.9em;">
+<h3 id="binary-bag-of-words">Binary Bag of Words</h3>
+<ul>
+<li>Indica presencia o ausencia de la palabra</li>
+<li>Valores binarios</li>
+<li>Ignora frecuencia de aparición y reduce el impacto de palabras repetidad</li>
+</ul>
+</div><div class="column" style="width:50%; font-size: 0.9em;">
+<h3 id="bag-of-n-grams">Bag of N-Grams</h3>
+<ul>
+<li>Captura información de contexto y orden de palabras en forma de n-gramas.</li>
+<li>El espacio vectorial puede capturar cierta similitud semántica.</li>
+<li>A medida que n aumenta, la dimensionalidad solo aumenta rápidamente.</li>
+<li>Todavía sigue el problema de OOV.</li>
+</ul>
+<pre><code>{'perro muerde': 5, 'muerde persona': 3, 'persona muerde': 7, 'muerde perro': 2, 'perro come': 4, 'come carne': 0, 'persona come': 6, 'come comida': 1}</code></pre>
+</div></div>
+</section>
 <section id="tf-idf" class="slide level2">
 <h2>TF-IDF</h2>
-<h3 id="tf-term-frequency">TF (Term Frequency)</h3>
+<h3 id="term-frequencyinverse-document-frequency">Term Frequency–Inverse Document Frequency</h3>
 <ul>
-<li>Frecuencia de la palabra en el documento</li>
-</ul>
-<h3 id="df-inverse-document-frequency">DF (Inverse Document Frequency)</h3>
+<li><em>¿Las palabras son igual de importantes en un texto?</em></li>
+<li>Es muy utilizado en <strong>Information-retrieval</strong> systems:
 <ul>
-<li>Penaliza palabras comunes en el corpus</li>
-</ul>
-</section>
-<section id="bm25" class="slide level2">
-<h2>BM25</h2>
-<ul>
-<li><p>Evolución de TF-IDF</p></li>
-<li><p>Usado en motores de búsqueda</p></li>
-<li><p>Maneja mejor:</p>
-<ul>
-<li><p>documentos largos</p></li>
-<li><p>saturación de frecuencia</p></li>
+<li>Búsqueda de información relevante (documentos, consulta, métrica de relevancia)</li>
 </ul></li>
+<li>Expresa cuán relevante es una palabra para una colección de documentos, y basa su cuantificación en la frecuencia de ocurrencia de esa misma palabra.</li>
 </ul>
-<p>Es el estándar clásico de IR (Information Retrieval)</p>
-</section>
-<section id="similitudes" class="title-slide slide level1 center" data-background-color="#fdede8">
-<h1>Similitudes</h1>
-
-</section>
-
+<aside class="notes">
+<p>It’s a commonly used representation scheme for information-retrieval systems, for extracting relevant documents from a corpus for a given text query.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -682,12 +948,337 @@ cuatrigramas = [("el", "gato", "come", "pescado")]</code></pre>
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-<section class="slide level2">
+</section>
+<section id="tf-idf-1" class="slide level2">
+<h2>TF-IDF</h2>
+<h3 id="idea">Idea:</h3>
+<ul>
+<li>Si una palabra aparece varias veces en un documento pero no ocurre frecuentemente en la colección de documentos, entonces la palabra debe ser de gran importancia en el documento.</li>
+<li>La importancia de la palabra incrementa conforme su frecuencia en el documento.</li>
+<li>Pero si esa misma palabra es frecuente en la colección de documentos, reduce su relevancia.</li>
+</ul>
+</section>
+<section id="tf-idf-2" class="slide level2">
+<h2>TF-IDF</h2>
+<h3 id="tf-term-frequency">TF (Term Frequency)</h3>
+<ul>
+<li>Mide qué tanto una palabra ocurre en un documento</li>
+</ul>
+<p><span class="math display">\[\text{TF}(t,d) = \frac{\text{Número de ocurrencias del término } t \text{ en el documento } d}{\text{Total de términos en el documento } d}\]</span></p>
+</section>
+<section id="tf-idf-3" class="slide level2">
+<h2>TF-IDF</h2>
+<h3 id="idf-inverse-document-frequency">IDF (Inverse Document Frequency)</h3>
+<ul>
+<li>Mide qué tan importante es la palabra a lo largo de la colección de documentos</li>
+<li><em>Stopwords</em> ocurren frecuentemente pero no son relevantes.</li>
+<li>Penaliza palabras que son muy comunes a lo largo de la colección de documentos, y le da peso a términos raros.</li>
+</ul>
+<p><span class="math display">\[\text{IDF}(t) = \log_e \left(\frac{\text{Número total de documentos en el corpus}}{\text{Número de documentos con el término } t}\right)\]</span></p>
+</section>
+<section id="tf-idf-4" class="slide level2">
+<h2>TF-IDF</h2>
+<h3 id="score-final">Score Final</h3>
+<p><span class="math display">\[\text{TF-IDF}(t,d) = \text{TF}(t,d) \times \text{IDF}(t)\]</span></p>
+<h3 id="características">Características</h3>
+<ul>
+<li>Compara palabras exactas</li>
+<li>Representación <em>sparse</em> (vectores largos y llenos de ceros)</li>
+<li>Cada dimensión es una palabra del vocabulario</li>
+<li>No entiende significado, solo <strong>frecuencia y rareza</strong></li>
+</ul>
+</section>
+<section id="bm25" class="slide level2">
+<h2>BM25</h2>
+<h3 id="best-matching-25">Best Matching 25</h3>
+<ul>
+<li><strong>Evolución de TF-IDF</strong> diseñada para motores de búsqueda modernos</li>
+<li>Usado ampliamente en sistemas de recuperación de información</li>
+</ul>
+<h3 id="mejoras-sobre-tf-idf">Mejoras sobre TF-IDF</h3>
+<ul>
+<li>Maneja mejor <strong>documentos largos</strong> (normaliza por longitud del documento)</li>
+<li><strong>Saturación de frecuencia</strong>: límite superior para palabras muy repetidas</li>
+<li>Introduce parámetros ajustables (<span class="math inline">\(k_1\)</span>, <span class="math inline">\(b\)</span>) para controlar el comportamiento</li>
+</ul>
+</section>
+<section id="bm25-1" class="slide level2">
+<h2>BM25</h2>
+<h3 id="best-matching-25-1">Best Matching 25</h3>
+<p><span class="math display">\[\text{BM25}(t,d) = \text{IDF}(t) \cdot \frac{f(t,d) \cdot (k_1 + 1)}{f(t,d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}\]</span></p>
+<p>donde:</p>
+<ul>
+<li><span class="math inline">\(f(t,d)\)</span> es la frecuencia del término,</li>
+<li><span class="math inline">\(|d|\)</span> es la longitud del documento, y</li>
+<li><span class="math inline">\(\text{avgdl}\)</span> es la longitud promedio de documentos.</li>
+</ul>
+<aside class="notes">
+<p>BM25 es considerado el estándar de facto para ranking de documentos. Los parámetros típicos son k1=1.5 y b=0.75.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="similitudes" class="title-slide slide level1 center" data-background-color="#fdede8">
+<h1>Similitudes</h1>
+<ul>
+<li>Medir qué tan parecidas son cadenas de texto</li>
+<li>No capturan significado semántico, solo estructura superficial</li>
+</ul>
+</section>
+<section id="similitud-de-jaccard" class="slide level2">
+<h2>Similitud de Jaccard</h2>
+<h3 id="comparación-de-conjuntos">Comparación de Conjuntos</h3>
+<p>Compara conjuntos de elementos (tokens, palabras, caracteres):</p>
+<p><span class="math display">\[J(A,B) = \frac{|A \cap B|}{|A \cup B|}\]</span></p>
+<p>donde <span class="math inline">\(|A \cap B|\)</span> es la intersección y <span class="math inline">\(|A \cup B|\)</span> es la unión.</p>
+</section>
+<section id="similitud-de-jaccard-1" class="slide level2">
+<h2>Similitud de Jaccard</h2>
+<p>.</p>
+<h3 id="ejemplo-5">Ejemplo</h3>
+<pre><code>A = "los gatos negros"        → {los, gatos, negros}
+B = "los perros negros"       → {los, perros, negros}
 
+Intersección: {los, negros}   → 2 elementos
+Unión: {los, gatos, negros, perros} → 4 elementos
 
-<img data-src="imgs/stem-lem.png" class="r-stretch quarto-figure-center"><p class="caption">Tomado de <a href="https://www.linkedin.com/pulse/stemming-lemmatization-ashik-kumar">Ashik-Kumar</a></p></section>
-<section class="slide level2">
+J(A,B) = 2/4 = 0.5
+</code></pre>
+<p>.</p>
+<h3 id="características-1">Características</h3>
+<ul>
+<li>Rango: 0 (completamente diferentes) a 1 (idénticos)</li>
+<li>No entiende sinónimos y muy sensible a variaciones</li>
+</ul>
+</section>
+<section id="distancia-de-levenshtein" class="slide level2">
+<h2>Distancia de Levenshtein</h2>
+<h3 id="edit-distance">Edit Distance</h3>
+<p>El número mínimo de operaciones necesarias para transformar <code>cadena1</code> en <code>cadena2</code>.</p>
+<p>.</p>
+<h3 id="operaciones-permitidas">Operaciones permitidas</h3>
+<ul>
+<li>Insertar un carácter</li>
+<li>Borrar un carácter</li>
+<li>Sustituir un carácter</li>
+</ul>
+</section>
+<section id="distancia-de-levenshtein-1" class="slide level2">
+<h2>Distancia de Levenshtein</h2>
+<h3 id="ejemplos">Ejemplos</h3>
+<pre><code>"casa" → "caso"     = 1 cambio (sustituir 'a' por 'o')
+"gato" → "gatos"    = 1 cambio (insertar 's')
+"perro" → "pero"    = 1 cambio (borrar 'r')
+"maria" → "mario"   = 1 cambio (sustituir 'a' por 'o')
+"hola" → "adios"    = 5 cambios (completamente diferente)</code></pre>
+<p>.</p>
+<h3 id="normalización">Normalización</h3>
+<p><span class="math display">\[\text{Similitud} = 1 - \frac{\text{distancia}}{\max(\text{len}(s_1), \text{len}(s_2))}\]</span></p>
+<pre><code>"casa" → "caso"
+distancia = 1 
+max_len = 4 (longitud de cadena más larga para normalizar) 
+similitud = 1 - (1/4) = 0.75</code></pre>
+</section>
+<section id="distancia-de-levenshtein-2" class="slide level2">
+<h2>Distancia de Levenshtein</h2>
+<h3 id="casos-de-uso">Casos de uso</h3>
+<ul>
+<li>Corrección de errores tipográficos</li>
+<li>Matching de nombres propios con variantes</li>
+<li>Sugerencias de búsqueda (“¿Quisiste decir…?”)</li>
+</ul>
+</section>
+<section id="trigramas" class="slide level2">
+<h2>Trigramas</h2>
+<h3 id="n-gramas-de-caracteres">N-gramas de Caracteres</h3>
+<p>Divide las cadenas en <strong>secuencias de 3 caracteres consecutivos</strong> (con padding).</p>
+<p><span class="math display">\[\text{Similitud} = \frac{|\text{trigramas}(A) \cap \text{trigramas}(B)|}{|\text{trigramas}(A) \cup \text{trigramas}(B)|}\]</span></p>
+</section>
+<section id="trigramas-1" class="slide level2">
+<h2>Trigramas</h2>
+<h3 id="ejemplo-6">Ejemplo</h3>
+<pre><code>Cadena: "gato"
 
+1. Agregar padding: "  gato  "
+2. Extraer trigramas:
+   "  g", " ga", "gat", "ato", "to ", "o  "
+   
+Trigramas = {"  g", " ga", "gat", "ato", "to ", "o  "}</code></pre>
+<p>.</p>
+<h3 id="comparación-completa">Comparación completa</h3>
+<pre><code>A = "gato"  → {"  g", " ga", "gat", "ato", "to ", "o  "}
+B = "gatos" → {"  g", " ga", "gat", "ato", "tos", "os ", "s  "}
+
+Intersección: {"  g", " ga", "gat", "ato"} → 4 trigramas
+Unión: 9 trigramas únicos
+
+Similitud = 4/9 ≈ 0.44</code></pre>
+</section>
+<section id="trigramas-2" class="slide level2">
+<h2>Trigramas</h2>
+<h3 id="ventajas-1">Ventajas</h3>
+<ul>
+<li>Captura similitud incluso con caracteres en diferente orden</li>
+<li>Robusto ante errores tipográficos</li>
+<li>Útil para nombres con variaciones ortográficas</li>
+</ul>
+<h3 id="ejemplo-7">Ejemplo</h3>
+<pre><code>"martinez" vs "martines"
+
+Muchos trigramas en común: "mar", "art", "rti", "tin"</code></pre>
+</section>
+<section id="jaro-winkler" class="slide level2">
+<h2>Jaro-Winkler</h2>
+<h3 id="diseñada-para-nombres-propios">Diseñada para nombres propios</h3>
+<p>Métrica de similitud que:</p>
+<ul>
+<li><p>compara caracteres coincidentes</p></li>
+<li><p>penaliza cambios de orden (transposiciones)</p></li>
+<li><p>y da un bono si el inicio de las cadenas coincide</p>
+<ul>
+<li>aumenta la similitud cuando comparten prefijo.</li>
+</ul></li>
+<li><p>Idea: los errores suelen ocurrir al final, no al inicio</p>
+<pre><code>MARTHA
+MARHTA</code></pre></li>
+<li><p>Valore entre 0 y 1</p></li>
+<li><p>Más robusta que Leveshtein para nombres</p></li>
+<li><p>Tolera errores de dedo</p></li>
+</ul>
+</section>
+<section id="comparación-de-métodos" class="slide level2">
+<h2>Comparación de Métodos</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Mejor para</th>
+<th>Limitación</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Jaccard</strong></td>
+<td>Tokens/palabras, deduplicación rápida</td>
+<td>Ignora orden, sensible a stopwords</td>
+<td>Detectar artículos duplicados</td>
+</tr>
+<tr class="even">
+<td><strong>Levenshtein</strong></td>
+<td>Errores tipográficos, nombres propios</td>
+<td>Lento en cadenas largas</td>
+<td>Matching de nombres: “María” ≈ “Maria”</td>
+</tr>
+<tr class="odd">
+<td><strong>Trigramas</strong></td>
+<td>Variaciones ortográficas, diferentes idiomas</td>
+<td>Requiere más memoria</td>
+<td>“González” ≈ “Gonzalez” ≈ “Gonsalez”</td>
+</tr>
+<tr class="even">
+<td><strong>Jaro-Winkler</strong></td>
+<td>Nombres propios, prefijos importantes</td>
+<td>Menos útil si errores están al inicio</td>
+<td>Matching de clientes: “DWAYNE” ≈ “DUANE”</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Estas métricas son complementarias. En sistemas reales se suelen combinar: primero Jaccard para filtrado rápido, luego Levenshtein o trigramas para casos ambiguos. Jaro-Winkler es especialmente efectiva en registros de nombres donde el inicio suele ser más confiable.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ejemplo-integrado" class="slide level2">
+<h2>Ejemplo Integrado</h2>
+<h3 id="comparando-rodríguez-lópez-vs-rodriguez-lopes">Comparando “Rodríguez López” vs “Rodriguez Lopes”</h3>
+<div class="columns">
+<div class="column" style="width:60%; font-size: 0.9em;">
+<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a></a><span class="co"># Jaccard (por tokens)</span></span>
+<span id="cb16-2"><a></a>A <span class="op">=</span> {<span class="st">"Rodríguez"</span>, <span class="st">"López"</span>}</span>
+<span id="cb16-3"><a></a>B <span class="op">=</span> {<span class="st">"Rodriguez"</span>, <span class="st">"Lopes"</span>}</span>
+<span id="cb16-4"><a></a>Jaccard <span class="op">=</span> <span class="dv">0</span><span class="op">/</span><span class="dv">4</span> <span class="op">=</span> <span class="fl">0.00</span>  <span class="co"># no hay match </span></span>
+<span id="cb16-5"><a></a></span>
+<span id="cb16-6"><a></a><span class="co"># Levenshtein</span></span>
+<span id="cb16-7"><a></a>distancia(<span class="st">"Rodríguez López"</span>, <span class="st">"Rodriguez Lopes"</span>) <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb16-8"><a></a>similitud <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span><span class="op">/</span><span class="dv">15</span> <span class="op">=</span> <span class="fl">0.87</span></span>
+<span id="cb16-9"><a></a></span>
+<span id="cb16-10"><a></a><span class="co"># Trigramas (primer apellido)</span></span>
+<span id="cb16-11"><a></a><span class="co">"Rodríguez"</span>: {<span class="st">"Rod"</span>,<span class="st">"odr"</span>,<span class="st">"drí"</span>,<span class="st">"ríg"</span>,<span class="st">"ígu"</span>,<span class="st">"gue"</span>,<span class="st">"uez"</span>}</span>
+<span id="cb16-12"><a></a><span class="co">"Rodriguez"</span>: {<span class="st">"Rod"</span>,<span class="st">"odr"</span>,<span class="st">"dri"</span>,<span class="st">"rig"</span>,<span class="st">"igu"</span>,<span class="st">"gue"</span>,<span class="st">"uez"</span>}</span>
+<span id="cb16-13"><a></a>Intersección: <span class="dv">4</span>, Unión: <span class="dv">10</span></span>
+<span id="cb16-14"><a></a>Similitud ≈ <span class="fl">0.40</span></span>
+<span id="cb16-15"><a></a></span>
+<span id="cb16-16"><a></a><span class="co"># Jaro-Winkler (primer apellido)</span></span>
+<span id="cb16-17"><a></a><span class="co">"Rodríguez"</span> vs <span class="st">"Rodriguez"</span></span>
+<span id="cb16-18"><a></a><span class="op">-</span> Prefijo común largo: <span class="st">"Rodrig"</span></span>
+<span id="cb16-19"><a></a><span class="op">-</span> Diferencia solo en acento</span>
+<span id="cb16-20"><a></a>Jaro<span class="op">-</span>Winkler ≈ <span class="fl">0.97</span></span>
+<span id="cb16-21"><a></a></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:40%; font-size: 0.7em;">
+<p><strong>Observaciones:</strong></p>
+<ul>
+<li><p>Jaccard falla por acentos y variantes ortográficas</p></li>
+<li><p>Levenshtein detecta alta similitud con pocos cambios</p></li>
+<li><p>Trigramas captura estructura parcial</p></li>
+<li><p>Jaro-Winkler destaca por prefijo correcto y orden similar</p></li>
+</ul>
+</div></div>
+</section>
+<section id="cuándo-usar-cada-una" class="slide level2">
+<h2>¿Cuándo usar cada una?</h2>
+<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a></a><span class="co"># Escenario 1: Deduplicación de títulos de artículos</span></span>
+<span id="cb17-2"><a></a><span class="co">"El impacto del cambio climático"</span> vs <span class="st">"Impacto del cambio climático"</span></span>
+<span id="cb17-3"><a></a>→ Usar Jaccard (tokens en común)</span>
+<span id="cb17-4"><a></a></span>
+<span id="cb17-5"><a></a><span class="co"># Escenario 2: Corrección de nombres con typos</span></span>
+<span id="cb17-6"><a></a><span class="co">"Fernández"</span> vs <span class="st">"Fernandes"</span> vs <span class="st">"Hernández"</span></span>
+<span id="cb17-7"><a></a>→ Usar Jaro<span class="op">-</span>Winkler (prioriza inicio correcto)</span>
+<span id="cb17-8"><a></a></span>
+<span id="cb17-9"><a></a><span class="co"># Escenario 3: Matching multilingüe</span></span>
+<span id="cb17-10"><a></a><span class="co">"São Paulo"</span> vs <span class="st">"Sao Paulo"</span> vs <span class="st">"San Paolo"</span></span>
+<span id="cb17-11"><a></a>→ Usar trigramas (robusto a caracteres especiales)</span>
+<span id="cb17-12"><a></a></span>
+<span id="cb17-13"><a></a><span class="co"># Escenario 4: Búsqueda aproximada</span></span>
+<span id="cb17-14"><a></a><span class="co">"inteligencia artificial"</span> vs <span class="st">"inteligenca artifical"</span></span>
+<span id="cb17-15"><a></a>→ Usar Levenshtein (errores dispersos)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<aside class="notes">
+<p>En la práctica, los sistemas de entity resolution usan múltiples métricas en pipeline: filtrado con Jaccard, ranking con Jaro-Winkler o Levenshtein, y validación final con reglas de negocio.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 <div class="quarto-auto-generated-content">
 <div class="footer footer-default">

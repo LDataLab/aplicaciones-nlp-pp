@@ -718,7 +718,7 @@
     "href": "s03-modelado-basico.html#named-entity-recognition-ner",
     "title": "Modelado de texto básico",
     "section": "Named Entity Recognition (NER)",
-    "text": "Named Entity Recognition (NER)\n\nProceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.\nSe asigna un rol semántico\n\nPERSON\nORGANIZATION\nLOCATION / GPE\nDATE\nMONEY\nLAW / CASE (en dominio legal)"
+    "text": "Named Entity Recognition (NER)\n\nProceso de identificar y clasificar fragmentos de texto que representan entidades del mundo real.\nSe asigna un rol semántico o extracción de entidades como:\n\nPERSON\nORGANIZATION\nLOCATION / GPE\nDATE\nMONEY\nLAW / CASE (en dominio legal)\n\nMás adelante veremos cómo funciona"
   },
   {
     "objectID": "s03-modelado-basico.html#named-entity-recognition-ner-1",
@@ -774,7 +774,7 @@
     "href": "s03-modelado-basico.html#tf-idf",
     "title": "Modelado de texto básico",
     "section": "TF-IDF",
-    "text": "TF-IDF\nTF (Term Frequency)\n\nFrecuencia de la palabra en el documento\n\nDF (Inverse Document Frequency)\n\nPenaliza palabras comunes en el corpus"
+    "text": "TF-IDF\nTerm Frequency–Inverse Document Frequency\n\n¿Las palabras son igual de importantes en un texto?\nEs muy utilizado en Information-retrieval systems:\n\nBúsqueda de información relevante (documentos, consulta, métrica de relevancia)\n\nExpresa cuán relevante es una palabra para una colección de documentos, y basa su cuantificación en la frecuencia de ocurrencia de esa misma palabra.\n\n\nIt’s a commonly used representation scheme for information-retrieval systems, for extracting relevant documents from a corpus for a given text query."
   },
   {
     "objectID": "s03-modelado-basico.html#bags-of-wods",
@@ -802,14 +802,14 @@
     "href": "s03-modelado-basico.html#bm25",
     "title": "Modelado de texto básico",
     "section": "BM25",
-    "text": "BM25\n\nEvolución de TF-IDF\nUsado en motores de búsqueda\nManeja mejor:\n\ndocumentos largos\nsaturación de frecuencia\n\n\nEs el estándar clásico de IR (Information Retrieval)"
+    "text": "BM25\nBest Matching 25\n\nEvolución de TF-IDF diseñada para motores de búsqueda modernos\nUsado ampliamente en sistemas de recuperación de información\n\nMejoras sobre TF-IDF\n\nManeja mejor documentos largos (normaliza por longitud del documento)\nSaturación de frecuencia: límite superior para palabras muy repetidas\nIntroduce parámetros ajustables (\\(k_1\\), \\(b\\)) para controlar el comportamiento"
   },
   {
     "objectID": "s03-modelado-basico.html#similitud-de-jaccard",
     "href": "s03-modelado-basico.html#similitud-de-jaccard",
     "title": "Modelado de texto básico",
     "section": "Similitud de Jaccard",
-    "text": "Similitud de Jaccard\n\nTokens"
+    "text": "Similitud de Jaccard\nComparación de Conjuntos\nCompara conjuntos de elementos (tokens, palabras, caracteres):\n\\[J(A,B) = \\frac{|A \\cap B|}{|A \\cup B|}\\]\ndonde \\(|A \\cap B|\\) es la intersección y \\(|A \\cup B|\\) es la unión."
   },
   {
     "objectID": "s03-modelado-basico.html#similitudes-de-levenshtein",
@@ -823,7 +823,7 @@
     "href": "s03-modelado-basico.html#trigramas",
     "title": "Modelado de texto básico",
     "section": "Trigramas",
-    "text": "Trigramas"
+    "text": "Trigramas\nN-gramas de Caracteres\nDivide las cadenas en secuencias de 3 caracteres consecutivos (con padding).\n\\[\\text{Similitud} = \\frac{|\\text{trigramas}(A) \\cap \\text{trigramas}(B)|}{|\\text{trigramas}(A) \\cup \\text{trigramas}(B)|}\\]"
   },
   {
     "objectID": "s03-modelado-basico.html#hamming",
@@ -837,7 +837,7 @@
     "href": "s03-modelado-basico.html#jaro-winkler",
     "title": "Modelado de texto básico",
     "section": "Jaro-Winkler",
-    "text": "Jaro-Winkler\n\nPensada para nombres propios"
+    "text": "Jaro-Winkler\nDiseñada para nombres propios\nMétrica de similitud que:\n\ncompara caracteres coincidentes\npenaliza cambios de orden (transposiciones)\ny da un bono si el inicio de las cadenas coincide\n\naumenta la similitud cuando comparten prefijo.\n\nIdea: los errores suelen ocurrir al final, no al inicio\nMARTHA\nMARHTA\nValore entre 0 y 1\nMás robusta que Leveshtein para nombres\nTolera errores de dedo"
   },
   {
     "objectID": "s03-modelado-basico.html#containment-similarity",
@@ -977,6 +977,195 @@
     "href": "s03-modelado-basico.html#bags-of-wods-bow",
     "title": "Modelado de texto básico",
     "section": "Bags of Wods (BoW)",
-    "text": "Bags of Wods (BoW)\n\nRepresenta un texto como conteo de palabras\nCada dimensión = una palabra del vocabulario\nGenera vectores largos y dispersos\nNo considera contexto ni significado\nPalabras muy frecuentes dominan la representación"
+    "text": "Bags of Wods (BoW)\n\nRepresenta un texto como una colección de palabras, ignorando el orden y el contexto.\nSi dos fragmentos de texto tienen palabras prácticamente idénticas, pertenecen a la misma clase.\nEl número de veces que cada palabra ocurre en el documento.\nSi documentos tienen vocabulario similar estarán más cerca."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#lsa-latent-semantic-analysis",
+    "href": "s03-modelado-basico.html#lsa-latent-semantic-analysis",
+    "title": "Modelado de texto básico",
+    "section": "LSA (Latent Semantic Analysis)",
+    "text": "LSA (Latent Semantic Analysis)\nAnálisis Semántico Latente\n\nAplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF\nReduce dimensionalidad: de miles de palabras a cientos de conceptos latentes\nCaptura relaciones semánticas entre palabras y documentos\n\nVentajas: - Encuentra sinónimos y términos relacionados - Agrupa documentos similares aunque usen palabras diferentes - Reduce ruido y captura el “significado” subyacente\nLimitaciones: - Difícil de interpretar las dimensiones latentes - Computacionalmente costoso para corpus grandes - No maneja bien polisemia (múltiples significados)\n\\[\\mathbf{M} = \\mathbf{U} \\mathbf{\\Sigma} \\mathbf{V}^T\\]\ndonde se retienen solo los \\(k\\) valores singulares más grandes.\n\nLSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-words-bow",
+    "href": "s03-modelado-basico.html#bags-of-words-bow",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Words (BoW)",
+    "text": "Bags of Words (BoW)\n\nRepresenta un texto como una colección de palabras.\n\nEjemplo\n\nOriginal\n\ndocuments = [\"Perro muerde persona.\", # D1\n             \"Persona muerde perro.\", # D2\n             \"Perro come carne.\",     # D3\n             \"Persona come comida.\"]  # D4\n\nCorpus limpio\n\n['perro muerde persona',\n 'persona muerde perro',\n 'perro come carne',\n 'persona come comida']\n\nVocabulario\n\n{'perro': 4, 'muerde': 3, 'persona': 5, 'come': 1, 'carne': 0, 'comida': 2}"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-wods-bow-1",
+    "href": "s03-modelado-basico.html#bags-of-wods-bow-1",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Wods (BoW)",
+    "text": "Bags of Wods (BoW)\nEjemplo\n\nOriginal\n\ndocuments = [\"Perro muerde persona.\", # D1\n             \"Persona muerde perro.\", # D2\n             \"Perro come carne.\",     # D3\n             \"Persona come comida.\"]  # D4\n\nCorpus limpio\n\n['perro muerde persona',\n 'persona muerde perro',\n 'perro come carne',\n 'persona come comida']\n\nVocabulario\n\n{'perro': 4, 'muerde': 3, 'persona': 5, 'come': 1, 'carne': 0, 'comida': 2}"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-wods-bow-2",
+    "href": "s03-modelado-basico.html#bags-of-wods-bow-2",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Wods (BoW)",
+    "text": "Bags of Wods (BoW)\nEjemplo\n\nRepresentación BoW\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoc\nTexto preprocesado\ncarne\ncome\ncomida\nmuerde\nperro\npersona\n\n\n\n\nD1\nperro muerde persona\n0\n0\n0\n1\n1\n1\n\n\nD2\npersona muerde perro\n0\n0\n0\n1\n1\n1\n\n\nD3\nperro come carne\n1\n1\n0\n0\n1\n0\n\n\nD4\npersona come comida\n0\n1\n1\n0\n0\n1"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-wods-bow-3",
+    "href": "s03-modelado-basico.html#bags-of-wods-bow-3",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Wods (BoW)",
+    "text": "Bags of Wods (BoW)\nEjemplo\n\nRepresentación BoW\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoc\nTexto preprocesado\ncarne\ncome\ncomida\nmuerde\nperro\npersona\n\n\n\n\nD1\nperro muerde persona\n0\n0\n0\n1\n1\n1\n\n\nD2\npersona muerde perro\n0\n0\n0\n1\n1\n1\n\n\nD3\nperro come carne\n1\n1\n0\n0\n1\n0\n\n\nD4\npersona come comida\n0\n1\n1\n0\n0\n1\n\n\nD5\nperro y perro son amigos\n0\n0\n0\n0\n2\n0"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-words-bow-1",
+    "href": "s03-modelado-basico.html#bags-of-words-bow-1",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Words (BoW)",
+    "text": "Bags of Words (BoW)\nEjemplo\n\nRepresentación BoW\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoc\nTexto preprocesado\ncarne\ncome\ncomida\nmuerde\nperro\npersona\n\n\n\n\nD1\nperro muerde persona\n0\n0\n0\n1\n1\n1\n\n\nD2\npersona muerde perro\n0\n0\n0\n1\n1\n1\n\n\nD3\nperro come carne\n1\n1\n0\n0\n1\n0\n\n\nD4\npersona come comida\n0\n1\n1\n0\n0\n1"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-words-bow-2",
+    "href": "s03-modelado-basico.html#bags-of-words-bow-2",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Words (BoW)",
+    "text": "Bags of Words (BoW)\nEjemplo\n\nRepresentación BoW\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDoc\nTexto preprocesado\ncarne\ncome\ncomida\nmuerde\nperro\npersona\n\n\n\n\nD1\nperro muerde persona\n0\n0\n0\n1\n1\n1\n\n\nD2\npersona muerde perro\n0\n0\n0\n1\n1\n1\n\n\nD3\nperro come carne\n1\n1\n0\n0\n1\n0\n\n\nD4\npersona come comida\n0\n1\n1\n0\n0\n1\n\n\nD5\nperro y perro son amigos\n0\n0\n0\n0\n2\n0"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bags-of-words-bow-3",
+    "href": "s03-modelado-basico.html#bags-of-words-bow-3",
+    "title": "Modelado de texto básico",
+    "section": "Bags of Words (BoW)",
+    "text": "Bags of Words (BoW)\n\n\nVentajas\n\nNúmero de veces que cada palabra ocurre en el documento.\nEs simple de entender e implementar\nSi documentos tienen vocabulario similar estarán más cerca.\nSi dos fragmentos de texto tienen palabras prácticamente idénticas, pertenecen a la misma clase.\n\n\nDesventajas\n\nEl tamaño del vector incrementa con el vocabulario\n\nGenera vectores largos y dispersos\n\nMatriz rala\n\n\nCada dimensión = una palabra del vocabulario\n\nSe puede limitar el vocabulario\n\nNo captura nuevas palabras al momento de vectorizar\n\nProblema OOV: Out Of Vocabulary\n\nNo captura similitud entre palabras que se refieren a lo mismo\nIgnora el orden y el contexto.\nPalabras muy frecuentes dominan la representación"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#variantes-de-bow",
+    "href": "s03-modelado-basico.html#variantes-de-bow",
+    "title": "Modelado de texto básico",
+    "section": "Variantes de BoW",
+    "text": "Variantes de BoW\n\n\nBinary Bag of Words\n\nIndica presencia o ausencia de la palabra\nValores binarios\nIgnora frecuencia de aparición y reduce el impacto de palabras repetidad\n\n\nBag of N-Grams\n\nCaptura información de contexto y orden de palabras en forma de n-gramas.\nEl espacio vectorial puede capturar cierta similitud semántica.\nA medida que n aumenta, la dimensionalidad solo aumenta rápidamente.\nTodavía sigue el problema de OOV.\n\n{'perro muerde': 5, 'muerde persona': 3, 'persona muerde': 7, 'muerde perro': 2, 'perro come': 4, 'come carne': 0, 'persona come': 6, 'come comida': 1}"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#distancia-de-levenshtein",
+    "href": "s03-modelado-basico.html#distancia-de-levenshtein",
+    "title": "Modelado de texto básico",
+    "section": "Distancia de Levenshtein",
+    "text": "Distancia de Levenshtein\nEdit Distance\nEl número mínimo de operaciones necesarias para transformar cadena1 en cadena2.\n.\nOperaciones permitidas\n\nInsertar un carácter\nBorrar un carácter\nSustituir un carácter"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#jaro-jaro-winkle",
+    "href": "s03-modelado-basico.html#jaro-jaro-winkle",
+    "title": "Modelado de texto básico",
+    "section": "Jaro / Jaro Winkle",
+    "text": "Jaro / Jaro Winkle\n\nPensada para nombres propios\nDa más peso al prefijo común\n\n“MARTHA” vs “MARHTA”\n🔸 Cosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#section",
+    "href": "s03-modelado-basico.html#section",
+    "title": "Modelado de texto básico",
+    "section": "",
+    "text": "Familia\nMétrica\nNivel\nUso típico\n\n\n\n\nCaracteres\nLevenshtein\nchar\ntypos\n\n\nCaracteres\nJaro-Winkler\nchar\nnombres\n\n\nTokens\nJaccard\ntokens\nduplicados\n\n\nTokens\nDice\ntokens\nfuzzy\n\n\nN-gramas\nCosine\nchar/word\nmatching\n\n\nFrecuencia\nTF-IDF\npalabras\nbúsqueda\n\n\nSemántica\nEmbeddings\ntexto\nsignificado"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-idf-1",
+    "href": "s03-modelado-basico.html#tf-idf-1",
+    "title": "Modelado de texto básico",
+    "section": "TF-IDF",
+    "text": "TF-IDF\nIdea:\n\nSi una palabra aparece varias veces en un documento pero no ocurre frecuentemente en la colección de documentos, entonces la palabra debe ser de gran importancia en el documento.\nLa importancia de la palabra incrementa conforme su frecuencia en el documento.\nPero si esa misma palabra es frecuente en la colección de documentos, reduce su relevancia."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-idf-2",
+    "href": "s03-modelado-basico.html#tf-idf-2",
+    "title": "Modelado de texto básico",
+    "section": "TF-IDF",
+    "text": "TF-IDF\nTF (Term Frequency)\n\nMide qué tanto una palabra ocurre en un documento\n\n\\[\\text{TF}(t,d) = \\frac{\\text{Número de ocurrencias del término } t \\text{ en el documento } d}{\\text{Total de términos en el documento } d}\\]"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-idf-3",
+    "href": "s03-modelado-basico.html#tf-idf-3",
+    "title": "Modelado de texto básico",
+    "section": "TF-IDF",
+    "text": "TF-IDF\nIDF (Inverse Document Frequency)\n\nMide qué tan importante es la palabra a lo largo de la colección de documentos\nStopwords ocurren frecuentemente pero no son relevantes.\nPenaliza palabras que son muy comunes a lo largo de la colección de documentos, y le da peso a términos raros.\n\n\\[\\text{IDF}(t) = \\log_e \\left(\\frac{\\text{Número total de documentos en el corpus}}{\\text{Número de documentos con el término } t}\\right)\\]"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#tf-idf-4",
+    "href": "s03-modelado-basico.html#tf-idf-4",
+    "title": "Modelado de texto básico",
+    "section": "TF-IDF",
+    "text": "TF-IDF\nScore Final\n\\[\\text{TF-IDF}(t,d) = \\text{TF}(t,d) \\times \\text{IDF}(t)\\]\nCaracterísticas\n\nCompara palabras exactas\nRepresentación sparse (vectores largos y llenos de ceros)\nCada dimensión es una palabra del vocabulario\nNo entiende significado, solo frecuencia y rareza"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#de-tf-idf-a-embeddings-modernos",
+    "href": "s03-modelado-basico.html#de-tf-idf-a-embeddings-modernos",
+    "title": "Modelado de texto básico",
+    "section": "De TF-IDF a Embeddings Modernos",
+    "text": "De TF-IDF a Embeddings Modernos\nEvolución de Representaciones de Texto\n\n\n\n\n\n\n\n\n\nMétodo\nAño\nVentaja Principal\nLimitación\n\n\n\n\nTF-IDF\n1972\nSimple, interpretable\nNo captura semántica\n\n\nBM25\n1994\nMejor ranking\nSigue siendo basado en coincidencia exacta\n\n\nLSA\n1988\nPrimera aproximación semántica\nLineal, no contextual\n\n\nWord2Vec\n2013\nEmbeddings densos, captura analogías\nUna representación por palabra\n\n\nBERT/Transformers\n2018+\nContextual, estado del arte\nComputacionalmente intensivo\n\n\n\nTendencia: De representaciones sparse y basadas en frecuencia → representaciones densas y contextuales"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#bm25-1",
+    "href": "s03-modelado-basico.html#bm25-1",
+    "title": "Modelado de texto básico",
+    "section": "BM25",
+    "text": "BM25\nBest Matching 25\n\\[\\text{BM25}(t,d) = \\text{IDF}(t) \\cdot \\frac{f(t,d) \\cdot (k_1 + 1)}{f(t,d) + k_1 \\cdot \\left(1 - b + b \\cdot \\frac{|d|}{\\text{avgdl}}\\right)}\\]\ndonde:\n\n\\(f(t,d)\\) es la frecuencia del término,\n\\(|d|\\) es la longitud del documento, y\n\\(\\text{avgdl}\\) es la longitud promedio de documentos.\n\n\nBM25 es considerado el estándar de facto para ranking de documentos. Los parámetros típicos son k1=1.5 y b=0.75."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#similitud-de-jaccard-1",
+    "href": "s03-modelado-basico.html#similitud-de-jaccard-1",
+    "title": "Modelado de texto básico",
+    "section": "Similitud de Jaccard",
+    "text": "Similitud de Jaccard\n.\nEjemplo\nA = \"los gatos negros\"        → {los, gatos, negros}\nB = \"los perros negros\"       → {los, perros, negros}\n\nIntersección: {los, negros}   → 2 elementos\nUnión: {los, gatos, negros, perros} → 4 elementos\n\nJ(A,B) = 2/4 = 0.5\n\n.\nCaracterísticas\n\nRango: 0 (completamente diferentes) a 1 (idénticos)\nNo entiende sinónimos y muy sensible a variaciones"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#distancia-de-levenshtein-1",
+    "href": "s03-modelado-basico.html#distancia-de-levenshtein-1",
+    "title": "Modelado de texto básico",
+    "section": "Distancia de Levenshtein",
+    "text": "Distancia de Levenshtein\nEjemplos\n\"casa\" → \"caso\"     = 1 cambio (sustituir 'a' por 'o')\n\"gato\" → \"gatos\"    = 1 cambio (insertar 's')\n\"perro\" → \"pero\"    = 1 cambio (borrar 'r')\n\"maria\" → \"mario\"   = 1 cambio (sustituir 'a' por 'o')\n\"hola\" → \"adios\"    = 5 cambios (completamente diferente)\n.\nNormalización\n\\[\\text{Similitud} = 1 - \\frac{\\text{distancia}}{\\max(\\text{len}(s_1), \\text{len}(s_2))}\\]\n\"casa\" → \"caso\"\ndistancia = 1 \nmax_len = 4 (longitud de cadena más larga para normalizar) \nsimilitud = 1 - (1/4) = 0.75"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#distancia-de-levenshtein-2",
+    "href": "s03-modelado-basico.html#distancia-de-levenshtein-2",
+    "title": "Modelado de texto básico",
+    "section": "Distancia de Levenshtein",
+    "text": "Distancia de Levenshtein\nCasos de uso\n\nCorrección de errores tipográficos\nMatching de nombres propios con variantes\nSugerencias de búsqueda (“¿Quisiste decir…?”)"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#comparación-de-métodos",
+    "href": "s03-modelado-basico.html#comparación-de-métodos",
+    "title": "Modelado de texto básico",
+    "section": "Comparación de Métodos",
+    "text": "Comparación de Métodos\n\n\n\n\n\n\n\n\n\nMétodo\nMejor para\nLimitación\nEjemplo de uso\n\n\n\n\nJaccard\nTokens/palabras, deduplicación rápida\nIgnora orden, sensible a stopwords\nDetectar artículos duplicados\n\n\nLevenshtein\nErrores tipográficos, nombres propios\nLento en cadenas largas\nMatching de nombres: “María” ≈ “Maria”\n\n\nTrigramas\nVariaciones ortográficas, diferentes idiomas\nRequiere más memoria\n“González” ≈ “Gonzalez” ≈ “Gonsalez”\n\n\nJaro-Winkler\nNombres propios, prefijos importantes\nMenos útil si errores están al inicio\nMatching de clientes: “DWAYNE” ≈ “DUANE”\n\n\n\n\nEstas métricas son complementarias. En sistemas reales se suelen combinar: primero Jaccard para filtrado rápido, luego Levenshtein o trigramas para casos ambiguos. Jaro-Winkler es especialmente efectiva en registros de nombres donde el inicio suele ser más confiable."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#ejemplo-integrado",
+    "href": "s03-modelado-basico.html#ejemplo-integrado",
+    "title": "Modelado de texto básico",
+    "section": "Ejemplo Integrado",
+    "text": "Ejemplo Integrado\nComparando “Rodríguez López” vs “Rodriguez Lopes”\n\n\n# Jaccard (por tokens)\nA = {\"Rodríguez\", \"López\"}\nB = {\"Rodriguez\", \"Lopes\"}\nJaccard = 0/4 = 0.00  # no hay match \n\n# Levenshtein\ndistancia(\"Rodríguez López\", \"Rodriguez Lopes\") = 2\nsimilitud = 1 - 2/15 = 0.87\n\n# Trigramas (primer apellido)\n\"Rodríguez\": {\"Rod\",\"odr\",\"drí\",\"ríg\",\"ígu\",\"gue\",\"uez\"}\n\"Rodriguez\": {\"Rod\",\"odr\",\"dri\",\"rig\",\"igu\",\"gue\",\"uez\"}\nIntersección: 4, Unión: 10\nSimilitud ≈ 0.40\n\n# Jaro-Winkler (primer apellido)\n\"Rodríguez\" vs \"Rodriguez\"\n- Prefijo común largo: \"Rodrig\"\n- Diferencia solo en acento\nJaro-Winkler ≈ 0.97\n\n\nObservaciones:\n\nJaccard falla por acentos y variantes ortográficas\nLevenshtein detecta alta similitud con pocos cambios\nTrigramas captura estructura parcial\nJaro-Winkler destaca por prefijo correcto y orden similar"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#trigramas-1",
+    "href": "s03-modelado-basico.html#trigramas-1",
+    "title": "Modelado de texto básico",
+    "section": "Trigramas",
+    "text": "Trigramas\nEjemplo\nCadena: \"gato\"\n\n1. Agregar padding: \"  gato  \"\n2. Extraer trigramas:\n   \"  g\", \" ga\", \"gat\", \"ato\", \"to \", \"o  \"\n   \nTrigramas = {\"  g\", \" ga\", \"gat\", \"ato\", \"to \", \"o  \"}\n.\nComparación completa\nA = \"gato\"  → {\"  g\", \" ga\", \"gat\", \"ato\", \"to \", \"o  \"}\nB = \"gatos\" → {\"  g\", \" ga\", \"gat\", \"ato\", \"tos\", \"os \", \"s  \"}\n\nIntersección: {\"  g\", \" ga\", \"gat\", \"ato\"} → 4 trigramas\nUnión: 9 trigramas únicos\n\nSimilitud = 4/9 ≈ 0.44"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#trigramas-2",
+    "href": "s03-modelado-basico.html#trigramas-2",
+    "title": "Modelado de texto básico",
+    "section": "Trigramas",
+    "text": "Trigramas\nVentajas\n\nCaptura similitud incluso con caracteres en diferente orden\nRobusto ante errores tipográficos\nÚtil para nombres con variaciones ortográficas\n\nEjemplo\n\"martinez\" vs \"martines\"\n\nMuchos trigramas en común: \"mar\", \"art\", \"rti\", \"tin\""
+  },
+  {
+    "objectID": "s03-modelado-basico.html#cuándo-usar-cada-una",
+    "href": "s03-modelado-basico.html#cuándo-usar-cada-una",
+    "title": "Modelado de texto básico",
+    "section": "¿Cuándo usar cada una?",
+    "text": "¿Cuándo usar cada una?\n# Escenario 1: Deduplicación de títulos de artículos\n\"El impacto del cambio climático\" vs \"Impacto del cambio climático\"\n→ Usar Jaccard (tokens en común)\n\n# Escenario 2: Corrección de nombres con typos\n\"Fernández\" vs \"Fernandes\" vs \"Hernández\"\n→ Usar Jaro-Winkler (prioriza inicio correcto)\n\n# Escenario 3: Matching multilingüe\n\"São Paulo\" vs \"Sao Paulo\" vs \"San Paolo\"\n→ Usar trigramas (robusto a caracteres especiales)\n\n# Escenario 4: Búsqueda aproximada\n\"inteligencia artificial\" vs \"inteligenca artifical\"\n→ Usar Levenshtein (errores dispersos)\n\nEn la práctica, los sistemas de entity resolution usan múltiples métricas en pipeline: filtrado con Jaccard, ranking con Jaro-Winkler o Levenshtein, y validación final con reglas de negocio."
+  },
+  {
+    "objectID": "s03-modelado-basico.html#jaro-winkler-1",
+    "href": "s03-modelado-basico.html#jaro-winkler-1",
+    "title": "Modelado de texto básico",
+    "section": "Jaro-Winkler",
+    "text": "Jaro-Winkler\nEjemplo clásico\n\"MARTHA\" vs \"MARHTA\"\n\n1. Caracteres coincidentes: M, A, R, T, H, A (6 caracteres)\n2. Transposiciones: TH ↔ HT (1 transposición)\n3. Prefijo común: \"MAR\" (longitud = 3)\n\nJaro = 1/3 × (6/6 + 6/6 + (6-1)/6) = 0.944\nJaro-Winkler = 0.944 + (3 × 0.1 × (1 - 0.944)) = 0.961\nCaracterísticas: - Rango: 0 (completamente diferentes) a 1 (idénticos) - Muy efectiva para nombres con errores de escritura o transposiciones - El bonus de prefijo refleja que errores al inicio son menos comunes\nCasos de uso: - Matching de nombres de personas: “Rodríguez” ≈ “Rodriguez” - Deduplicación de bases de datos de clientes - Sistemas de registro donde los primeros caracteres son más confiables"
   }
 ]
