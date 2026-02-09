@@ -186,18 +186,23 @@ Antes de modelar texto, es fundamental entender:
 
 # Preprocesamiento de texto {background-color="#fdede8"}
 
-## Preprocesamiento 
+- Limpieza
+- Normalización
+- Preprocesamiento (variaciones)
 
-- El preprocesamiento **transforma texto crudo** en una representación
-más manejable para análisis computacional.
+## Limpieza
+### Quita ruido y errores evidentes del texto
 
-- No existe un preprocesamiento “correcto” universal:
-	- depende del idioma, del dominio y del objetivo analítico.
+Elimina cosas que claramento no aportan significado lingüístico útil para etapas posteriores.
 
-- Precedente para determinar qué es señal y qué es ruido en el texto.
-
-
-![Tomado de fastercapital.com](imgs/preprocesing.png)
+- Si es una página web, quitar especificaciones de html
+- Eliminar caracteres raros
+- Quitar urls
+- Quitar emojis (si así se requiere)
+- Quitar duplicados de espacios
+- Quitar saltos de línea innecesarios
+- Eliminar registros vacíos o corruptos
+- Corregir codificación (UTF-8, acentos rotos)
 
 ## Expresiones regulares
 ### Regex
@@ -243,24 +248,75 @@ Ejercicio
 :::
 
 
+## Codificación de texto
+
+- Las computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])
+- Necesitamos una forma estándar de convertir caracteres en números y viceversa
+- ASCII (60's, es de 7 bits, 128 caracteres) 
+	- Limitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis
+
+```
+ASCII: ¡ERROR! 'ascii' codec can't encode character '\xf1' in position 2: ordinal not in range(128)
+```
+
+
+## Unicode
+### Tabla de asignaciones
+
+- Un estándar universal de caracteres -code point único-
+- Formato, U+XXXX
+- Ejemplos:
+	- 'A' = U+0041
+	- 'ñ' = U+00F1
+	- '中' = U+4E2D
+	- '😀' = U+1F600
+
+
+## UTF-8
+
+- Forma más común de guardar Unicode
+- Es la implementación de cómo se almacena en la computadora (1 a 4 bytes)
+- Compatible con ASCII
+- Estándar en web, python, bd
+- UTF-8 es el default en NLP
+
+```
+México vs MÃ©xico
+```
+
 
 ## Normalización de texto
 
-La normalización busca reducir **variaciones superficiales** del texto sin alterar su significado esencial.
+Reduce **variaciones superficiales** del texto sin alterar su significado esencial. Transforma el texto para reducir variabilidad innecesaria.
 
-
-Operaciones comunes:
 
 - pasar a minúsculas
-- eliminar signos de puntuación
-- normalizar acentos
-- Ejemplo:
-	- "Árboles, niños y fútbol" → "arboles ninos y futbol"
+- quitar signos de puntuación
+- normalizar acentos, números o variantes de palabras
+- Ejemplo: 
+
+		 "Árboles, niños y fútbol" → "arboles ninos y futbol"
+
 
 
 ::: {.callout-warning}
 - Normalizar puede borrar información relevante
 :::
+
+
+
+## Preprocesamiento 
+
+- El preprocesamiento **transforma texto crudo** en una representación
+más manejable para análisis computacional.
+
+- No existe un preprocesamiento “correcto” universal:
+	- depende del idioma, del dominio y del objetivo analítico.
+
+- Precedente para determinar qué es señal y qué es ruido en el texto.
+
+
+![Tomado de fastercapital.com](imgs/preprocesing.png)
 
 ## Stopwords
 
@@ -297,6 +353,7 @@ Ejemplos donde importan:
 ::: {.callout-warning}
 Eliminar stopwords es una decisión analítica, no un paso automático de limpieza.
 :::
+
 
 
 ---
@@ -338,42 +395,6 @@ Ambos métodos buscan reducir palabras a una forma común, pero lo hacen de mane
 	- más costosa computacionalmente
 
 
-## Codificación de texto
-
-- Las computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])
-- Necesitamos una forma estándar de convertir caracteres en números y viceversa
-- ASCII (60's, es de 7 bits, 128 caracteres) 
-	- Limitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis
-
-```
-ASCII: ¡ERROR! 'ascii' codec can't encode character '\xf1' in position 2: ordinal not in range(128)
-```
-
-
-## Unicode
-### Tabla de asignaciones
-
-- Un estándar universal de caracteres -code point único-
-- Formato, U+XXXX
-- Ejemplos:
-	- 'A' = U+0041
-	- 'ñ' = U+00F1
-	- '中' = U+4E2D
-	- '😀' = U+1F600
-
-
-## UTF-8
-
-- Forma más común de guardar Unicode
-- Es la implementación de cómo se almacena en la computadora (1 a 4 bytes)
-- Compatible con ASCII
-- Estándar en web, python, bd
-- UTF-8 es el default en NLP
-
-```
-México vs MÃ©xico
-```
-
 
 ## Tokenización
 
@@ -412,6 +433,20 @@ porque define **qué es una unidad de análisis**.
 	- etc.
 	- U.S.A.
 	- 3.14
+
+
+
+
+## Preprocesamiento
+### Ejemplo
+
+| Etapa              | Resultado                                      |
+|--------------------|-----------------------------------------------|
+| Original           | `"¡¡¡El camión llegóoo a las 10:30pm!!! 🚛🚛"` |
+| Limpieza           | `"El camión llegóoo a las 10:30pm"`            |
+| Normalización      | `"el camion llego a las 10 30 pm"`             |
+| Preprocesamiento   | `["camion", "llegar", "10", "30", "pm"]`       |
+
 
 
 ## Consideraciones lingüísticas y de dominio

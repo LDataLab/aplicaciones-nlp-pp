@@ -343,7 +343,7 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">4 de febrero de 2026</p>
+  <p class="date">9 de febrero de 2026</p>
 </section>
 <section>
 <section id="adquisición-de-datos-y-limpieza-de-texto" class="title-slide slide level1 center" data-background-color="#fdede8">
@@ -562,20 +562,27 @@ curl -L \
 <section>
 <section id="preprocesamiento-de-texto" class="title-slide slide level1 center" data-background-color="#fdede8">
 <h1>Preprocesamiento de texto</h1>
-
-</section>
-<section id="preprocesamiento" class="slide level2">
-<h2>Preprocesamiento</h2>
 <ul>
-<li><p>El preprocesamiento <strong>transforma texto crudo</strong> en una representación más manejable para análisis computacional.</p></li>
-<li><p>No existe un preprocesamiento “correcto” universal:</p>
-<ul>
-<li>depende del idioma, del dominio y del objetivo analítico.</li>
-</ul></li>
-<li><p>Precedente para determinar qué es señal y qué es ruido en el texto.</p></li>
+<li>Limpieza</li>
+<li>Normalización</li>
+<li>Preprocesamiento (variaciones)</li>
 </ul>
-
-<img data-src="imgs/preprocesing.png" class="r-stretch quarto-figure-center"><p class="caption">Tomado de fastercapital.com</p></section>
+</section>
+<section id="limpieza" class="slide level2">
+<h2>Limpieza</h2>
+<h3 id="quita-ruido-y-errores-evidentes-del-texto">Quita ruido y errores evidentes del texto</h3>
+<p>Elimina cosas que claramento no aportan significado lingüístico útil para etapas posteriores.</p>
+<ul>
+<li>Si es una página web, quitar especificaciones de html</li>
+<li>Eliminar caracteres raros</li>
+<li>Quitar urls</li>
+<li>Quitar emojis (si así se requiere)</li>
+<li>Quitar duplicados de espacios</li>
+<li>Quitar saltos de línea innecesarios</li>
+<li>Eliminar registros vacíos o corruptos</li>
+<li>Corregir codificación (UTF-8, acentos rotos)</li>
+</ul>
+</section>
 <section id="expresiones-regulares" class="slide level2">
 <h2>Expresiones regulares</h2>
 <h3 id="regex">Regex</h3>
@@ -680,18 +687,53 @@ curl -L \
           display:block!important;
       }</style></aside>
 </section>
+<section id="codificación-de-texto" class="slide level2">
+<h2>Codificación de texto</h2>
+<ul>
+<li>Las computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])</li>
+<li>Necesitamos una forma estándar de convertir caracteres en números y viceversa</li>
+<li>ASCII (60’s, es de 7 bits, 128 caracteres)
+<ul>
+<li>Limitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis</li>
+</ul></li>
+</ul>
+<pre><code>ASCII: ¡ERROR! 'ascii' codec can't encode character '\xf1' in position 2: ordinal not in range(128)</code></pre>
+</section>
+<section id="unicode" class="slide level2">
+<h2>Unicode</h2>
+<h3 id="tabla-de-asignaciones">Tabla de asignaciones</h3>
+<ul>
+<li>Un estándar universal de caracteres -code point único-</li>
+<li>Formato, U+XXXX</li>
+<li>Ejemplos:
+<ul>
+<li>‘A’ = U+0041</li>
+<li>‘ñ’ = U+00F1</li>
+<li>‘中’ = U+4E2D</li>
+<li>‘😀’ = U+1F600</li>
+</ul></li>
+</ul>
+</section>
+<section id="utf-8" class="slide level2">
+<h2>UTF-8</h2>
+<ul>
+<li>Forma más común de guardar Unicode</li>
+<li>Es la implementación de cómo se almacena en la computadora (1 a 4 bytes)</li>
+<li>Compatible con ASCII</li>
+<li>Estándar en web, python, bd</li>
+<li>UTF-8 es el default en NLP</li>
+</ul>
+<pre><code>México vs MÃ©xico</code></pre>
+</section>
 <section id="normalización-de-texto" class="slide level2">
 <h2>Normalización de texto</h2>
-<p>La normalización busca reducir <strong>variaciones superficiales</strong> del texto sin alterar su significado esencial.</p>
-<p>Operaciones comunes:</p>
+<p>Reduce <strong>variaciones superficiales</strong> del texto sin alterar su significado esencial. Transforma el texto para reducir variabilidad innecesaria.</p>
 <ul>
-<li>pasar a minúsculas</li>
-<li>eliminar signos de puntuación</li>
-<li>normalizar acentos</li>
-<li>Ejemplo:
-<ul>
-<li>“Árboles, niños y fútbol” → “arboles ninos y futbol”</li>
-</ul></li>
+<li><p>pasar a minúsculas</p></li>
+<li><p>quitar signos de puntuación</p></li>
+<li><p>normalizar acentos, números o variantes de palabras</p></li>
+<li><p>Ejemplo:</p>
+<pre><code>   "Árboles, niños y fútbol" → "arboles ninos y futbol"</code></pre></li>
 </ul>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
@@ -709,6 +751,18 @@ curl -L \
 </div>
 </div>
 </section>
+<section id="preprocesamiento" class="slide level2">
+<h2>Preprocesamiento</h2>
+<ul>
+<li><p>El preprocesamiento <strong>transforma texto crudo</strong> en una representación más manejable para análisis computacional.</p></li>
+<li><p>No existe un preprocesamiento “correcto” universal:</p>
+<ul>
+<li>depende del idioma, del dominio y del objetivo analítico.</li>
+</ul></li>
+<li><p>Precedente para determinar qué es señal y qué es ruido en el texto.</p></li>
+</ul>
+
+<img data-src="imgs/preprocesing.png" class="r-stretch quarto-figure-center"><p class="caption">Tomado de fastercapital.com</p></section>
 <section id="stopwords" class="slide level2">
 <h2>Stopwords</h2>
 <p>Son palabras muy frecuentes en un idioma que, en ciertos contextos, aportan poco contenido semántico por sí mismas.</p>
@@ -807,44 +861,6 @@ curl -L \
 </ul></li>
 </ul>
 </section>
-<section id="codificación-de-texto" class="slide level2">
-<h2>Codificación de texto</h2>
-<ul>
-<li>Las computadoras solo entienden números (bits [0 o 1] y bytes [ocho bits])</li>
-<li>Necesitamos una forma estándar de convertir caracteres en números y viceversa</li>
-<li>ASCII (60’s, es de 7 bits, 128 caracteres)
-<ul>
-<li>Limitación crítica: ñ, á, é, ü, caracteres chinos, árabes, emojis</li>
-</ul></li>
-</ul>
-<pre><code>ASCII: ¡ERROR! 'ascii' codec can't encode character '\xf1' in position 2: ordinal not in range(128)</code></pre>
-</section>
-<section id="unicode" class="slide level2">
-<h2>Unicode</h2>
-<h3 id="tabla-de-asignaciones">Tabla de asignaciones</h3>
-<ul>
-<li>Un estándar universal de caracteres -code point único-</li>
-<li>Formato, U+XXXX</li>
-<li>Ejemplos:
-<ul>
-<li>‘A’ = U+0041</li>
-<li>‘ñ’ = U+00F1</li>
-<li>‘中’ = U+4E2D</li>
-<li>‘😀’ = U+1F600</li>
-</ul></li>
-</ul>
-</section>
-<section id="utf-8" class="slide level2">
-<h2>UTF-8</h2>
-<ul>
-<li>Forma más común de guardar Unicode</li>
-<li>Es la implementación de cómo se almacena en la computadora (1 a 4 bytes)</li>
-<li>Compatible con ASCII</li>
-<li>Estándar en web, python, bd</li>
-<li>UTF-8 es el default en NLP</li>
-</ul>
-<pre><code>México vs MÃ©xico</code></pre>
-</section>
 <section id="tokenización" class="slide level2">
 <h2>Tokenización</h2>
 <ul>
@@ -891,6 +907,36 @@ curl -L \
 <li>3.14</li>
 </ul></li>
 </ul>
+</section>
+<section id="preprocesamiento-1" class="slide level2">
+<h2>Preprocesamiento</h2>
+<h3 id="ejemplo">Ejemplo</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Etapa</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td><code>"¡¡¡El camión llegóoo a las 10:30pm!!! 🚛🚛"</code></td>
+</tr>
+<tr class="even">
+<td>Limpieza</td>
+<td><code>"El camión llegóoo a las 10:30pm"</code></td>
+</tr>
+<tr class="odd">
+<td>Normalización</td>
+<td><code>"el camion llego a las 10 30 pm"</code></td>
+</tr>
+<tr class="even">
+<td>Preprocesamiento</td>
+<td><code>["camion", "llegar", "10", "30", "pm"]</code></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="consideraciones-lingüísticas-y-de-dominio" class="slide level2">
 <h2>Consideraciones lingüísticas y de dominio</h2>
