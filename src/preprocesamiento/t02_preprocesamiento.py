@@ -8,6 +8,8 @@ import nltk
 from nltk.corpus import stopwords
 import requests
 from bs4 import BeautifulSoup
+from collections import Counter
+
 
 #nltk.download('stopwords')  # Use predefined list of stopwords from nltk
 stop_words_en = set(stopwords.words('english'))
@@ -118,6 +120,52 @@ def clean_meaningless_repetitions(text):
     pattern = r'(\w)(?!r|l)\1+'
     cleaned_text = re.sub(pattern, r'\1', text)
     return cleaned_text
+
+
+
+
+def metricas_corpus(df, variable, remove_words=None, clean=True):
+
+    if remove_words is None:
+        remove_words = []
+    
+    if clean:
+        df['clean'] = limpieza_texto(df, variable, remove_words)
+    else:
+        df['clean'] = df[variable]
+        
+    # tokenización
+    df["tokens"] = df['clean'].apply(lambda x: x.split() if x else [])
+    
+    # tokens totales
+    tokens_corpus = [tok for doc in df["tokens"] for tok in doc]
+    
+    # métricas básicas
+    n_docs = df.shape[0]
+    n_tokens = len(tokens_corpus)
+    
+    print(f"Número de documentos: {n_docs}")
+    print(f"Número total de tokens: {n_tokens}")
+    
+    # longitudes
+    doc_lengths = df["tokens"].apply(len)
+    
+    print(f"Longitud promedio (tokens): {doc_lengths.mean():.2f}")
+    print(f"Mediana de longitud: {doc_lengths.median():.2f}")
+    print(f"Mínimo: {doc_lengths.min()}")
+    print(f"Máximo: {doc_lengths.max()}")
+    
+    # vocabulario
+    vocab = set(tokens_corpus)
+    print(f"Tamaño del vocabulario: {len(vocab)}")
+    
+    # frecuencias
+    token_freq = Counter(tokens_corpus)
+    print("\nTop 10 tokens:")
+    print(token_freq.most_common(10))
+    
+    return df, doc_lengths, token_freq
+
 
 
 # Función para traducción

@@ -28,6 +28,19 @@ bibliography: references.bib
 - **Reduce dimensionalidad**: de miles de palabras a cientos de conceptos latentes
 - **Captura relaciones semánticas** entre palabras y documentos
 
+$$\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T$$
+
+donde se retienen solo los $k$ valores singulares más grandes.
+
+:::{.notes}
+LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.
+:::
+
+
+
+
+## LSA (Latent Semantic Analysis)
+
 **Ventajas:**
 - Encuentra sinónimos y términos relacionados
 - Agrupa documentos similares aunque usen palabras diferentes
@@ -37,14 +50,6 @@ bibliography: references.bib
 - Difícil de interpretar las dimensiones latentes
 - Computacionalmente costoso para corpus grandes
 - No maneja bien polisemia (múltiples significados)
-
-$$\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T$$
-
-donde se retienen solo los $k$ valores singulares más grandes.
-
-:::{.notes}
-LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.
-:::
 
 ## De TF-IDF a Embeddings Modernos
 ### Evolución de Representaciones de Texto
@@ -60,7 +65,7 @@ LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día
 **Tendencia:** De representaciones *sparse* y basadas en frecuencia → representaciones *densas* y contextuales
 
 
-Cosine similarity sobre n-gramas
+## Cosine similarity sobre n-gramas
 
 Representas texto con:
 

@@ -94,7 +94,27 @@
     code span.va { color: #111111; } /* Variable */
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -408,7 +428,7 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">9 de febrero de 2026</p>
+  <p class="date">10 de febrero de 2026</p>
 </section>
 <section id="instalación-bien-de-python" class="title-slide slide level1 center" data-background-color="#fdede8">
 <h1>Instalación <em>bien</em> de Python</h1>
@@ -986,6 +1006,7 @@ cuatrigramas = [("el", "gato", "come", "pescado")]</code></pre>
 <li>Representación <em>sparse</em> (vectores largos y llenos de ceros)</li>
 <li>Cada dimensión es una palabra del vocabulario</li>
 <li>No entiende significado, solo <strong>frecuencia y rareza</strong></li>
+<li>Tomado de <span class="citation" data-cites="vajjala2020practical">Vajjala et&nbsp;al. (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span></li>
 </ul>
 </section>
 <section id="bm25" class="slide level2">
@@ -1279,10 +1300,18 @@ MARHTA</code></pre></li>
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
 
 <div class="quarto-auto-generated-content">
 <div class="footer footer-default">
 
+</div>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-vajjala2020practical" class="csl-entry" role="listitem">
+Vajjala, Sowmya, Bodhisattwa Majumder, Anuj Gupta, y Harshit Surana. 2020. <em>Practical Natural Language Processing: A Comprehensive Guide to Building Real-World NLP Systems</em>. O’Reilly Media.
 </div>
 </div>
 </section></section>

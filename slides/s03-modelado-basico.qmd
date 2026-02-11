@@ -414,7 +414,7 @@ $$\text{TF-IDF}(t,d) = \text{TF}(t,d) \times \text{IDF}(t)$$
 - Representación *sparse* (vectores largos y llenos de ceros)
 - Cada dimensión es una palabra del vocabulario
 - No entiende significado, solo **frecuencia y rareza**
-
+- Tomado de @vajjala2020practical
 
 ## BM25
 ### Best Matching 25
@@ -692,3 +692,5 @@ Jaro-Winkler ≈ 0.97
 En la práctica, los sistemas de entity resolution usan múltiples métricas en pipeline: filtrado con Jaccard, ranking con Jaro-Winkler o Levenshtein, y validación final con reglas de negocio.
 :::
 
+
+## References

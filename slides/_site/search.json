@@ -1089,7 +1089,7 @@
     "href": "s03-modelado-basico.html#tf-idf-4",
     "title": "Modelado de texto básico",
     "section": "TF-IDF",
-    "text": "TF-IDF\nScore Final\n\\[\\text{TF-IDF}(t,d) = \\text{TF}(t,d) \\times \\text{IDF}(t)\\]\nCaracterísticas\n\nCompara palabras exactas\nRepresentación sparse (vectores largos y llenos de ceros)\nCada dimensión es una palabra del vocabulario\nNo entiende significado, solo frecuencia y rareza"
+    "text": "TF-IDF\nScore Final\n\\[\\text{TF-IDF}(t,d) = \\text{TF}(t,d) \\times \\text{IDF}(t)\\]\nCaracterísticas\n\nCompara palabras exactas\nRepresentación sparse (vectores largos y llenos de ceros)\nCada dimensión es una palabra del vocabulario\nNo entiende significado, solo frecuencia y rareza\nTomado de Vajjala et al. (2020)"
   },
   {
     "objectID": "s03-modelado-basico.html#de-tf-idf-a-embeddings-modernos",
@@ -1195,5 +1195,75 @@
     "title": "Adquisión de datos, limpieza y preprocesamiento de texto",
     "section": "Preprocesamiento",
     "text": "Preprocesamiento\nEjemplo\n\n\n\nEtapa\nResultado\n\n\n\n\nOriginal\n\"¡¡¡El camión llegóoo a las 10:30pm!!! 🚛🚛\"\n\n\nLimpieza\n\"El camión llegóoo a las 10:30pm\"\n\n\nNormalización\n\"el camion llego a las 10 30 pm\"\n\n\nPreprocesamiento\n[\"camion\", \"llegar\", \"10\", \"30\", \"pm\"]"
+  },
+  {
+    "objectID": "s03-modelado-basico.html#references",
+    "href": "s03-modelado-basico.html#references",
+    "title": "Modelado de texto básico",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\n\n\nVajjala, Sowmya, Bodhisattwa Majumder, Anuj Gupta, y Harshit Surana. 2020. Practical Natural Language Processing: A Comprehensive Guide to Building Real-World NLP Systems. O’Reilly Media."
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis",
+    "href": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis",
+    "title": "Similitud y embeddings",
+    "section": "LSA (Latent Semantic Analysis)",
+    "text": "LSA (Latent Semantic Analysis)\nAnálisis Semántico Latente\n\nAplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF\nReduce dimensionalidad: de miles de palabras a cientos de conceptos latentes\nCaptura relaciones semánticas entre palabras y documentos\n\n\\[\\mathbf{M} = \\mathbf{U} \\mathbf{\\Sigma} \\mathbf{V}^T\\]\ndonde se retienen solo los \\(k\\) valores singulares más grandes.\n\nLSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales."
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#de-tf-idf-a-embeddings-modernos",
+    "href": "s04-similitud-embeddings.html#de-tf-idf-a-embeddings-modernos",
+    "title": "Similitud y embeddings",
+    "section": "De TF-IDF a Embeddings Modernos",
+    "text": "De TF-IDF a Embeddings Modernos\nEvolución de Representaciones de Texto\n\n\n\n\n\n\n\n\n\nMétodo\nAño\nVentaja Principal\nLimitación\n\n\n\n\nTF-IDF\n1972\nSimple, interpretable\nNo captura semántica\n\n\nBM25\n1994\nMejor ranking\nSigue siendo basado en coincidencia exacta\n\n\nLSA\n1988\nPrimera aproximación semántica\nLineal, no contextual\n\n\nWord2Vec\n2013\nEmbeddings densos, captura analogías\nUna representación por palabra\n\n\nBERT/Transformers\n2018+\nContextual, estado del arte\nComputacionalmente intensivo\n\n\n\nTendencia: De representaciones sparse y basadas en frecuencia → representaciones densas y contextuales"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#section",
+    "href": "s04-similitud-embeddings.html#section",
+    "title": "Similitud y embeddings",
+    "section": "",
+    "text": "Familia\nMétrica\nNivel\nUso típico\n\n\n\n\nCaracteres\nLevenshtein\nchar\ntypos\n\n\nCaracteres\nJaro-Winkler\nchar\nnombres\n\n\nTokens\nJaccard\ntokens\nduplicados\n\n\nTokens\nDice\ntokens\nfuzzy\n\n\nN-gramas\nCosine\nchar/word\nmatching\n\n\nFrecuencia\nTF-IDF\npalabras\nbúsqueda\n\n\nSemántica\nEmbeddings\ntexto\nsignificado"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings",
+    "href": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings",
+    "title": "Similitud y embeddings",
+    "section": "Modelos clásicos de embeddings",
+    "text": "Modelos clásicos de embeddings\n\nWord2Vec\nGloVe\nFastText\nEmbeddings por palabra\nNo capturan bien contexto"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#embedding-modernos",
+    "href": "s04-similitud-embeddings.html#embedding-modernos",
+    "title": "Similitud y embeddings",
+    "section": "Embedding modernos",
+    "text": "Embedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento\n\nMuy usado en:\n\nsimilitud\nclustering\nbúsqueda semántica\nLos embeddings son vectores densos\nDimensiones aprendidas\nCapturar contexto y significado"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#similitud-semántica",
+    "href": "s04-similitud-embeddings.html#similitud-semántica",
+    "title": "Similitud y embeddings",
+    "section": "Similitud semántica",
+    "text": "Similitud semántica"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#regresando",
+    "href": "s04-similitud-embeddings.html#regresando",
+    "title": "Similitud y embeddings",
+    "section": "Regresando",
+    "text": "Regresando\n\nTokeniza\nGenera embeddings\nModelo de secuencia (NN)\nPredice etiquetas NER"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-1",
+    "href": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-1",
+    "title": "Similitud y embeddings",
+    "section": "LSA (Latent Semantic Analysis)",
+    "text": "LSA (Latent Semantic Analysis)\nVentajas: - Encuentra sinónimos y términos relacionados - Agrupa documentos similares aunque usen palabras diferentes - Reduce ruido y captura el “significado” subyacente\nLimitaciones: - Difícil de interpretar las dimensiones latentes - Computacionalmente costoso para corpus grandes - No maneja bien polisemia (múltiples significados)"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#cosine-similarity-sobre-n-gramas",
+    "href": "s04-similitud-embeddings.html#cosine-similarity-sobre-n-gramas",
+    "title": "Similitud y embeddings",
+    "section": "Cosine similarity sobre n-gramas",
+    "text": "Cosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
   }
 ]
