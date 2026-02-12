@@ -425,19 +425,21 @@ $$\text{TF-IDF}(t,d) = \text{TF}(t,d) \times \text{IDF}(t)$$
 ### Mejoras sobre TF-IDF
 
 - Maneja mejor **documentos largos** (normaliza por longitud del documento)
-- **Saturación de frecuencia**: límite superior para palabras muy repetidas
-- Introduce parámetros ajustables ($k_1$, $b$) para controlar el comportamiento
+- **Saturación de frecuencia**: límite superior para palabras muy repetidas (evita que una palabra repetida muchas veces explote el score)
+- Introduce parámetros ajustables para controlar el comportamiento
+	- $k \aprox 1.2-2.0$ controla la saturación TF
+	- $b \approx 0.75$ controla penalización por longitud
 
 ## BM25
 ### Best Matching 25
 
 
 
-$$\text{BM25}(t,d) = \text{IDF}(t) \cdot \frac{f(t,d) \cdot (k_1 + 1)}{f(t,d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}$$
+$$\text{score_BM25}(t,d) = \text{IDF}(t) \cdot \frac{TF(t,d) \cdot (k + 1)}{TF(t,d) + k \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}$$
 
 donde:
 
-- $f(t,d)$ es la frecuencia del término, 
+- $TF(t,d)$ es la frecuencia del término, 
 - $|d|$ es la longitud del documento, y 
 - $\text{avgdl}$ es la longitud promedio de documentos.
 

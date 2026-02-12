@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.5.56">
 
   <meta name="author" content="Elena Villalobos Nolasco">
-  <title>Similitud y embeddings</title>
+  <title>Embeddings y similitud semántica</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,27 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -326,8 +346,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Similitud y embeddings</h1>
-  <p class="subtitle">Clase 03</p>
+  <h1 class="title">Embeddings y similitud semántica</h1>
+  <p class="subtitle">Clase 05</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -343,20 +363,160 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">10 de febrero de 2026</p>
+  <p class="date">11 de febrero de 2026</p>
 </section>
-<section id="lsa-latent-semantic-analysis" class="slide level2">
-<h2>LSA (Latent Semantic Analysis)</h2>
-<h3 id="análisis-semántico-latente">Análisis Semántico Latente</h3>
+<section>
+<section id="embeddings" class="title-slide slide level1 center" data-background-color="#fdede8">
+<h1>Embeddings</h1>
+<p>¿Cómo describirían la palabra Olímpicos con solo números?</p>
 <ul>
-<li>Aplica <strong>SVD (Singular Value Decomposition)</strong> sobre la matriz TF-IDF</li>
-<li><strong>Reduce dimensionalidad</strong>: de miles de palabras a cientos de conceptos latentes</li>
-<li><strong>Captura relaciones semánticas</strong> entre palabras y documentos</li>
+<li>Problema de medición</li>
 </ul>
-<p><span class="math display">\[\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T\]</span></p>
-<p>donde se retienen solo los <span class="math inline">\(k\)</span> valores singulares más grandes.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características">Medición de características</h3>
+<ul>
+<li>Score: 38/100</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s1.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-1">Medición de características</h3>
+<ul>
+<li>Lo ponemos en un rango de -1 a 1</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s2.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-2">Medición de características</h3>
+<ul>
+<li>Agregamos información (otra dimensión)</li>
+<li>Representamos los scores como un vector desde el origen a ese punto de coincidencia</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s3.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-3">Medición de características</h3>
+<ul>
+<li>Puedo agregar información de otras personas</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s4.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-4">Medición de características</h3>
+<ul>
+<li>Quiero buscar alguien similar a Jay</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s5.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-5">Medición de características</h3>
+<ul>
+<li>Pero necesito más información</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s6.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-6">Medición de características</h3>
+<ul>
+<li>Ya no es tan sencillo ver las fechas en dos dimensiones.</li>
+<li>En ML trabajamos con espacios de muchas dimensiones
+<ul>
+<li>pero podemos seguir viendo que tanto se parecen los vectores entre sí</li>
+</ul></li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s7.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="medición-de-características-7">Medición de características</h3>
+<ul>
+<li>Podemos representar cosas (personas) como vectores de número</li>
+<li>Podemos ver qué tan similares son los vectores entre ellos.</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s8.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="embedding">Embedding</h3>
+<p>Es una representación vectorial densa de una palabra, frase o documento que captura similitud semántica.</p>
+<div class="columns">
+<ul>
+<li>Es decir, la palabra la podemos representar con diferentes dimensiones, por ejemplo, la palabra <strong>king</strong> con:</li>
+</ul><pre><code>[ 0.50451 , 0.68607 , -0.59517 , -0.022801, ..., -2.223 , -1.0756 , -1.0783 , -0.34354 , 0.33505 , ... , -0.25663 , -0.8523 , 0.1661 , 0.40102 , 1.1685 , -1.0137 , -0.21585 , -0.15155 , 0.78321 , -0.91241 , -1.6106 , -0.64426 , -0.51042 ]</code></pre><ul>
+<li>Si lo graficamos:</li>
+</ul><div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s9.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
 <aside class="notes">
-<p>LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.</p>
+<p>Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tienen valores distintos de cero.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -369,14 +529,60 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
           display:block!important;
       }</style></aside>
 </section>
-<section id="lsa-latent-semantic-analysis-1" class="slide level2">
-<h2>LSA (Latent Semantic Analysis)</h2>
-<p><strong>Ventajas:</strong> - Encuentra sinónimos y términos relacionados - Agrupa documentos similares aunque usen palabras diferentes - Reduce ruido y captura el “significado” subyacente</p>
-<p><strong>Limitaciones:</strong> - Difícil de interpretar las dimensiones latentes - Computacionalmente costoso para corpus grandes - No maneja bien polisemia (múltiples significados)</p>
+<section class="slide level2">
+
+<h3 id="embeddings-1">Embeddings</h3>
+<ul>
+<li>Comparemos ahora <strong>king</strong> con otras palabras</li>
+<li>¿Qué observas?</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s10.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
 </section>
-<section id="de-tf-idf-a-embeddings-modernos" class="slide level2">
-<h2>De TF-IDF a Embeddings Modernos</h2>
-<h3 id="evolución-de-representaciones-de-texto">Evolución de Representaciones de Texto</h3>
+<section class="slide level2">
+
+<h3 id="embeddings-2">Embeddings</h3>
+<ul>
+<li>Estas representaciones vectoriales capturan un poco de información/significado/asociación de estas palabras</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s12.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="embeddings-3">Embeddings</h3>
+<ul>
+<li>Si hacemos operaciones con los vectores:</li>
+</ul>
+<div class="columns">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="imgs/s11.png"></p>
+<figcaption>Tomado de <span class="citation" data-cites="alammar2019illustrated">Alammar (<a href="#/referencias" role="doc-biblioref" onclick="">2019</a>)</span></figcaption>
+</figure>
+</div>
+</div>
+</section></section>
+<section>
+<section id="de-tf-idf-a-embeddings" class="title-slide slide level1 center" data-background-color="#fdede8">
+<h1>De TF-IDF a Embeddings</h1>
+<p>De representaciones dispersas basadas en frecuencia → representaciones densas y contextuales</p>
+</section>
+<section id="evolución-de-representaciones-de-texto" class="slide level2">
+<h2>Evolución de Representaciones de Texto</h2>
+<h3 id="de-comparar-texto-por-cómo-se-escribe-a-compararlo-por-lo-que-significa">De comparar texto por cómo se escribe a compararlo por lo que significa</h3>
 <table class="caption-top">
 <colgroup>
 <col style="width: 18%">
@@ -403,7 +609,7 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <td><strong>BM25</strong></td>
 <td>1994</td>
 <td>Mejor ranking</td>
-<td>Sigue siendo basado en coincidencia exacta</td>
+<td>Basado en coincidencias exactas</td>
 </tr>
 <tr class="odd">
 <td><strong>LSA</strong></td>
@@ -425,7 +631,137 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 </tr>
 </tbody>
 </table>
-<p><strong>Tendencia:</strong> De representaciones <em>sparse</em> y basadas en frecuencia → representaciones <em>densas</em> y contextuales</p>
+</section>
+<section id="lsa-latent-semantic-analysis" class="slide level2">
+<h2>LSA (Latent Semantic Analysis)</h2>
+<h3 id="análisis-semántico-latente">Análisis Semántico Latente</h3>
+<ul>
+<li>Aplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF</li>
+<li><strong>Reduce dimensionalidad</strong>: de miles de palabras a cientos de conceptos latentes</li>
+<li>Captura relaciones semánticas entre palabras y documentos</li>
+</ul>
+<p><span class="math display">\[\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T\]</span></p>
+<p>donde se retienen solo los <span class="math inline">\(k\)</span> valores singulares más grandes.</p>
+<aside class="notes">
+<p>LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lsa" class="slide level2">
+<h2>LSA</h2>
+<iframe width="600" height="547" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; web-share" allowfullscreen="" src="https://commons.wikimedia.org/wiki/File:Topic_model_scheme.webm?embedplayer=true">
+</iframe>
+</section>
+<section id="lsa-1" class="slide level2">
+<h2>LSA</h2>
+<h3 id="ventajas">Ventajas</h3>
+<ul>
+<li>Encuentra sinónimos y términos relacionados</li>
+<li>Agrupa documentos similares aunque usen palabras diferentes</li>
+<li>Reduce ruido y captura el “significado” subyacente</li>
+</ul>
+<h3 id="limitaciones">Limitaciones</h3>
+<ul>
+<li>Difícil de interpretar las dimensiones latentes</li>
+<li>Computacionalmente costoso para corpus grandes</li>
+<li>No maneja bien polisemia (múltiples significados de una palabra)</li>
+</ul>
+</section>
+<section id="embeddings-4" class="slide level2">
+<h2>Embeddings</h2>
+<ul>
+<li><strong>Vectores densos</strong> que representan palabras, frases o documentos</li>
+<li>Capturan <strong>similitud semántica</strong> en un espacio multidimensional</li>
+<li>Las dimensiones dependen del modelo
+<ul>
+<li>típicamente 100-768 dimensiones</li>
+</ul></li>
+<li>Palabras con significados similares → vectores cercanos en el espacio</li>
+</ul>
+</section>
+<section id="modelos-clásicos-de-embeddings" class="slide level2">
+<h2>Modelos Clásicos de Embeddings</h2>
+<h3 id="embeddings-estáticos-una-representación-por-palabra">Embeddings estáticos (una representación por palabra)</h3>
+<ul>
+<li><strong>Word2Vec</strong> (2013): Skip-gram y CBOW</li>
+<li><strong>GloVe</strong> (2014): Basado en co-ocurrencias globales</li>
+<li><strong>FastText</strong> (2017): Considera sub-palabras</li>
+</ul>
+</section>
+<section id="word2vec-2013" class="slide level2">
+<h2>Word2Vec (2013)</h2>
+<h3 id="dos-arquitecturas-principales">Dos arquitecturas principales</h3>
+<p><strong>Skip-gram</strong>: Predice palabras del contexto dada una palabra central - Entrada: “gato” → Salida: “el”, “come”, “pescado”</p>
+<p><strong>CBOW</strong> (Continuous Bag of Words): Predice palabra central dado el contexto - Entrada: “el”, “come”, “pescado” → Salida: “gato”</p>
+<h3 id="característica-clave">Característica clave</h3>
+<p>Captura <strong>relaciones semánticas</strong> mediante aritmética vectorial: - rey - hombre + mujer ≈ reina - París - Francia + Italia ≈ Roma</p>
+</section>
+<section id="glove-2014" class="slide level2">
+<h2>GloVe (2014)</h2>
+<h3 id="global-vectors-for-word-representation">Global Vectors for Word Representation</h3>
+<ul>
+<li>Combina <strong>estadísticas globales</strong> del corpus (co-ocurrencias) con aprendizaje local</li>
+<li>Construye una matriz de co-ocurrencia palabra-palabra</li>
+<li>Factoriza esta matriz para obtener embeddings densos</li>
+</ul>
+<h3 id="ventaja-principal">Ventaja principal</h3>
+<p>Aprovecha información estadística de <strong>todo el corpus</strong> simultáneamente, no solo ventanas locales como Word2Vec</p>
+<p><strong>Resultado</strong>: Embeddings más estables y consistentes</p>
+</section>
+<section id="fasttext-2017" class="slide level2">
+<h2>FastText (2017)</h2>
+<h3 id="embeddings-a-nivel-de-sub-palabras">Embeddings a nivel de sub-palabras</h3>
+<ul>
+<li>Descompone palabras en <strong>n-gramas de caracteres</strong></li>
+<li>Ejemplo: “jugando” → <code>&lt;ju</code>, <code>jug</code>, <code>uga</code>, <code>gan</code>, <code>and</code>, <code>ndo</code>, <code>do&gt;</code></li>
+</ul>
+<h3 id="ventajas-1">Ventajas</h3>
+<ol type="1">
+<li><strong>Maneja palabras desconocidas</strong>: Genera embeddings para palabras no vistas en entrenamiento</li>
+<li><strong>Captura morfología</strong>: “jugar”, “jugador”, “jugando” comparten sub-palabras comunes</li>
+<li><strong>Idiomas con morfología rica</strong>: Excelente para español, alemán, turco</li>
+</ol>
+<p><strong>Ideal para</strong>: Textos con errores tipográficos, neologismos, o lenguaje informal</p>
+</section>
+<section id="similitud-semántica" class="slide level2">
+<h2>Similitud Semántica</h2>
+<h3 id="similitud-del-coseno">Similitud del coseno</h3>
+<p>Mide el ángulo entre dos vectores (rango: -1 a 1)</p>
+<p><span class="math display">\[\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)\]</span></p>
+<ul>
+<li><strong>1</strong>: Vectores idénticos (muy similares)</li>
+<li><strong>0</strong>: Vectores ortogonales (sin relación)</li>
+<li><strong>-1</strong>: Vectores opuestos</li>
+</ul>
+<h3 id="aplicación">Aplicación</h3>
+<p>Permite encontrar documentos, palabras o frases más relevantes a una consulta</p>
+<aside class="notes">
+<p>Muy usado en:</p>
+<ul>
+<li><p>similitud</p></li>
+<li><p>clustering</p></li>
+<li><p>búsqueda semántica</p></li>
+<li><p>Los embeddings son vectores densos</p></li>
+<li><p>Dimensiones aprendidas</p></li>
+<li><p>Capturar contexto y significado</p></li>
+</ul>
+<section id="embedding-modernos" class="slide level2">
+<h2>Embedding modernos</h2>
+<ul>
+<li><p>Más utilizados para similitud semántica</p></li>
+<li><p>Sentence-BERT (SBERT)</p></li>
+<li><p>Basado en BERT</p></li>
+<li><p>Embeddings a nivel frase/documento</p></li>
+</ul>
 </section>
 <section id="cosine-similarity-sobre-n-gramas" class="slide level2">
 <h2>Cosine similarity sobre n-gramas</h2>
@@ -439,98 +775,17 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <p>near-duplicate detection</p>
 <p>fuzzy matching</p>
 </section>
-<section id="section" class="slide level2">
-<h2></h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Familia</th>
-<th>Métrica</th>
-<th>Nivel</th>
-<th>Uso típico</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Caracteres</td>
-<td>Levenshtein</td>
-<td>char</td>
-<td>typos</td>
-</tr>
-<tr class="even">
-<td>Caracteres</td>
-<td>Jaro-Winkler</td>
-<td>char</td>
-<td>nombres</td>
-</tr>
-<tr class="odd">
-<td>Tokens</td>
-<td>Jaccard</td>
-<td>tokens</td>
-<td>duplicados</td>
-</tr>
-<tr class="even">
-<td>Tokens</td>
-<td>Dice</td>
-<td>tokens</td>
-<td>fuzzy</td>
-</tr>
-<tr class="odd">
-<td>N-gramas</td>
-<td>Cosine</td>
-<td>char/word</td>
-<td>matching</td>
-</tr>
-<tr class="even">
-<td>Frecuencia</td>
-<td>TF-IDF</td>
-<td>palabras</td>
-<td>búsqueda</td>
-</tr>
-<tr class="odd">
-<td>Semántica</td>
-<td>Embeddings</td>
-<td>texto</td>
-<td>significado</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section>
-<section id="embeddings" class="title-slide slide level1 center" data-background-color="#fdede8">
-<h1>Embeddings</h1>
-<p>Antes comparábamos texto por cómo se escribe. Hoy lo comparamos por lo que significa.</p>
-</section>
-<section id="modelos-clásicos-de-embeddings" class="slide level2">
-<h2>Modelos clásicos de embeddings</h2>
-<ul>
-<li><p>Word2Vec</p></li>
-<li><p>GloVe</p></li>
-<li><p>FastText</p></li>
-<li><p>Embeddings por palabra</p></li>
-<li><p>No capturan bien contexto</p></li>
-</ul>
-</section>
-<section id="embedding-modernos" class="slide level2">
-<h2>Embedding modernos</h2>
-<ul>
-<li><p>Más utilizados para similitud semántica</p></li>
-<li><p>Sentence-BERT (SBERT)</p></li>
-<li><p>Basado en BERT</p></li>
-<li><p>Embeddings a nivel frase/documento</p></li>
-</ul>
-<p>Muy usado en:</p>
-<ul>
-<li><p>similitud</p></li>
-<li><p>clustering</p></li>
-<li><p>búsqueda semántica</p></li>
-<li><p>Los embeddings son vectores densos</p></li>
-<li><p>Dimensiones aprendidas</p></li>
-<li><p>Capturar contexto y significado</p></li>
-</ul>
-</section>
-<section id="similitud-semántica" class="slide level2">
-<h2>Similitud semántica</h2>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="regresando" class="slide level2">
 <h2>Regresando</h2>
@@ -540,10 +795,18 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <li>Modelo de secuencia (NN)</li>
 <li>Predice etiquetas NER</li>
 </ul>
+</section>
+<section id="referencias" class="slide level2 smaller scrollable">
+<h2>Referencias</h2>
 
 <div class="quarto-auto-generated-content">
 <div class="footer footer-default">
 
+</div>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-alammar2019illustrated" class="csl-entry" role="listitem">
+Alammar, Jay. 2019. <span>“The Illustrated Word2vec”</span>. <a href="https://jalammar.github.io/illustrated-word2vec/" class="uri">https://jalammar.github.io/illustrated-word2vec/</a>.
 </div>
 </div>
 </section></section>

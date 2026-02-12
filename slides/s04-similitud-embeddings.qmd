@@ -1,6 +1,6 @@
 ---
-title: Similitud y embeddings
-subtitle: "Clase 03"
+title: Embeddings y similitud semántica
+subtitle: "Clase 05"
 format: clean-revealjs
 html-math-method:
   method: mathjax
@@ -21,12 +21,205 @@ bibliography: references.bib
 ---
 
 
+# Embeddings {background-color="#fdede8"}
+
+
+¿Cómo describirían la palabra Olímpicos con solo números?
+
+- Problema de medición
+
+---
+
+### Medición de características
+
+- Score: 38/100 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s1.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Lo ponemos en un rango de -1 a 1
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s2.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Agregamos información (otra dimensión)
+- Representamos los scores como un vector desde el origen a ese punto de coincidencia
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s3.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Puedo agregar información de otras personas
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s4.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Quiero buscar alguien similar a Jay 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s5.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Pero necesito más información 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s6.png)
+
+:::
+
+---
+
+### Medición de características
+
+- Ya no es tan sencillo ver las fechas en dos dimensiones. 
+- En ML trabajamos con espacios de muchas dimensiones 
+	- pero podemos seguir viendo que tanto se parecen los vectores entre sí
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s7.png)
+
+:::
+
+
+---
+
+### Medición de características
+
+- Podemos representar cosas (personas) como vectores de número
+- Podemos ver qué tan similares son los vectores entre ellos. 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s8.png)
+
+:::
+
+
+
+---
+
+### Embedding
+
+Es una representación vectorial densa de una palabra, frase o documento que captura similitud semántica.
+
+::: {.columns}
+
+- Es decir, la palabra la podemos representar con diferentes dimensiones, por ejemplo, la palabra **king** con: 
+
+
+```
+[ 0.50451 , 0.68607 , -0.59517 , -0.022801, ..., -2.223 , -1.0756 , -1.0783 , -0.34354 , 0.33505 , ... , -0.25663 , -0.8523 , 0.1661 , 0.40102 , 1.1685 , -1.0137 , -0.21585 , -0.15155 , 0.78321 , -0.91241 , -1.6106 , -0.64426 , -0.51042 ]
+```
+
+- Si lo graficamos:
+
+
+![Tomado de @alammar2019illustrated](imgs/s9.png)
+
+:::
+
+
+:::{.notes}
+
+Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tienen valores distintos de cero.
+
+:::
+
+---
+
+### Embeddings
+
+- Comparemos ahora **king** con otras palabras 
+- ¿Qué observas?
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s10.png)
+
+:::
+
+---
+
+### Embeddings
+
+- Estas representaciones vectoriales capturan un poco de información/significado/asociación de estas palabras 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s12.png)
+
+:::
+
+
+---
+
+### Embeddings
+
+- Si hacemos operaciones con los vectores:
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s11.png)
+
+:::
+
+
+
+# De TF-IDF a Embeddings {background-color="#fdede8"}
+De representaciones dispersas basadas en frecuencia → representaciones densas y contextuales
+
+## Evolución de Representaciones de Texto
+### De comparar texto por cómo se escribe a compararlo por lo que significa
+
+| Método | Año | Ventaja Principal | Limitación |
+|--------|-----|-------------------|------------|
+| **TF-IDF** | 1972 | Simple, interpretable | No captura semántica |
+| **BM25** | 1994 | Mejor ranking | Basado en coincidencias exactas |
+| **LSA** | 1988 | Primera aproximación semántica | Lineal, no contextual |
+| **Word2Vec** | 2013 | Embeddings densos, captura analogías | Una representación por palabra |
+| **BERT/Transformers** | 2018+ | Contextual, estado del arte | Computacionalmente intensivo |
+
 ## LSA (Latent Semantic Analysis)
 ### Análisis Semántico Latente
 
-- Aplica **SVD (Singular Value Decomposition)** sobre la matriz TF-IDF
+- Aplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF
 - **Reduce dimensionalidad**: de miles de palabras a cientos de conceptos latentes
-- **Captura relaciones semánticas** entre palabras y documentos
+- Captura relaciones semánticas entre palabras y documentos
 
 $$\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T$$
 
@@ -36,34 +229,126 @@ donde se retienen solo los $k$ valores singulares más grandes.
 LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales.
 :::
 
+## LSA
 
+<iframe
+  width="600"
+  height="547"
+  frameborder="0"
+  loading="lazy"
+  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; web-share"
+  allowfullscreen
+  src="https://commons.wikimedia.org/wiki/File:Topic_model_scheme.webm?embedplayer=true">
+</iframe>
 
+## LSA
 
-## LSA (Latent Semantic Analysis)
-
-**Ventajas:**
+### Ventajas
 - Encuentra sinónimos y términos relacionados
 - Agrupa documentos similares aunque usen palabras diferentes
 - Reduce ruido y captura el "significado" subyacente
 
-**Limitaciones:**
+### Limitaciones
 - Difícil de interpretar las dimensiones latentes
 - Computacionalmente costoso para corpus grandes
-- No maneja bien polisemia (múltiples significados)
+- No maneja bien polisemia (múltiples significados de una palabra)
 
-## De TF-IDF a Embeddings Modernos
-### Evolución de Representaciones de Texto
+## Embeddings
 
-| Método | Año | Ventaja Principal | Limitación |
-|--------|-----|-------------------|------------|
-| **TF-IDF** | 1972 | Simple, interpretable | No captura semántica |
-| **BM25** | 1994 | Mejor ranking | Sigue siendo basado en coincidencia exacta |
-| **LSA** | 1988 | Primera aproximación semántica | Lineal, no contextual |
-| **Word2Vec** | 2013 | Embeddings densos, captura analogías | Una representación por palabra |
-| **BERT/Transformers** | 2018+ | Contextual, estado del arte | Computacionalmente intensivo |
+- **Vectores densos** que representan palabras, frases o documentos
+- Capturan **similitud semántica** en un espacio multidimensional
+- Las dimensiones dependen del modelo
+	- típicamente 100-768 dimensiones
+- Palabras con significados similares → vectores cercanos en el espacio
 
-**Tendencia:** De representaciones *sparse* y basadas en frecuencia → representaciones *densas* y contextuales
+## Modelos Clásicos de Embeddings
 
+### Embeddings estáticos (una representación por palabra)
+- **Word2Vec** (2013): Skip-gram y CBOW
+- **GloVe** (2014): Basado en co-ocurrencias globales
+- **FastText** (2017): Considera sub-palabras
+
+
+
+## Word2Vec (2013)
+
+### Dos arquitecturas principales
+
+**Skip-gram**: Predice palabras del contexto dada una palabra central
+- Entrada: "gato" → Salida: "el", "come", "pescado"
+
+**CBOW** (Continuous Bag of Words): Predice palabra central dado el contexto
+- Entrada: "el", "come", "pescado" → Salida: "gato"
+
+### Característica clave
+Captura **relaciones semánticas** mediante aritmética vectorial:
+- rey - hombre + mujer ≈ reina
+- París - Francia + Italia ≈ Roma
+
+
+## GloVe (2014)
+
+### Global Vectors for Word Representation
+
+- Combina **estadísticas globales** del corpus (co-ocurrencias) con aprendizaje local
+- Construye una matriz de co-ocurrencia palabra-palabra
+- Factoriza esta matriz para obtener embeddings densos
+
+### Ventaja principal
+Aprovecha información estadística de **todo el corpus** simultáneamente, no solo ventanas locales como Word2Vec
+
+**Resultado**: Embeddings más estables y consistentes
+
+
+## FastText (2017)
+
+### Embeddings a nivel de sub-palabras
+
+- Descompone palabras en **n-gramas de caracteres**
+- Ejemplo: "jugando" → `<ju`, `jug`, `uga`, `gan`, `and`, `ndo`, `do>`
+
+### Ventajas
+1. **Maneja palabras desconocidas**: Genera embeddings para palabras no vistas en entrenamiento
+2. **Captura morfología**: "jugar", "jugador", "jugando" comparten sub-palabras comunes
+3. **Idiomas con morfología rica**: Excelente para español, alemán, turco
+
+**Ideal para**: Textos con errores tipográficos, neologismos, o lenguaje informal
+
+## Similitud Semántica
+
+### Similitud del coseno
+Mide el ángulo entre dos vectores (rango: -1 a 1)
+
+$$\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)$$
+
+- **1**: Vectores idénticos (muy similares)
+- **0**: Vectores ortogonales (sin relación)
+- **-1**: Vectores opuestos
+
+### Aplicación
+Permite encontrar documentos, palabras o frases más relevantes a una consulta
+
+
+:::{.notes}
+Muy usado en:
+
+- similitud
+- clustering
+- búsqueda semántica
+
+- Los embeddings son vectores densos
+- Dimensiones aprendidas 
+- Capturar contexto y significado
+
+## Embedding modernos 
+
+- Más utilizados para similitud semántica
+
+- Sentence-BERT (SBERT)
+
+- Basado en BERT
+
+- Embeddings a nivel frase/documento
 
 ## Cosine similarity sobre n-gramas
 
@@ -88,26 +373,7 @@ near-duplicate detection
 fuzzy matching
 
 
-
-## 
-
-| Familia    | Métrica      | Nivel     | Uso típico  |
-| ---------- | ------------ | --------- | ----------- |
-| Caracteres | Levenshtein  | char      | typos       |
-| Caracteres | Jaro-Winkler | char      | nombres     |
-| Tokens     | Jaccard      | tokens    | duplicados  |
-| Tokens     | Dice         | tokens    | fuzzy       |
-| N-gramas   | Cosine       | char/word | matching    |
-| Frecuencia | TF-IDF       | palabras  | búsqueda    |
-| Semántica  | Embeddings   | texto     | significado |
-
-
-
-
-# Embeddings  {background-color="#fdede8"}
-
-Antes comparábamos texto por cómo se escribe.
-Hoy lo comparamos por lo que significa.
+:::
 
 
 
@@ -115,39 +381,7 @@ Hoy lo comparamos por lo que significa.
 
 
 
-## Modelos clásicos de embeddings
 
-
-- Word2Vec
-- GloVe
-- FastText
-
-- Embeddings por palabra
-- No capturan bien contexto
-
-
-## Embedding modernos 
-
-- Más utilizados para similitud semántica
-
-- Sentence-BERT (SBERT)
-
-- Basado en BERT
-
-- Embeddings a nivel frase/documento
-
-Muy usado en:
-
-- similitud
-- clustering
-- búsqueda semántica
-
-- Los embeddings son vectores densos
-- Dimensiones aprendidas 
-- Capturar contexto y significado
-
-
-## Similitud semántica
 
 
 ## Regresando
@@ -158,5 +392,5 @@ Muy usado en:
 - Predice etiquetas NER
 
 
-
+## Referencias
 

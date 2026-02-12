@@ -428,7 +428,7 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">10 de febrero de 2026</p>
+  <p class="date">11 de febrero de 2026</p>
 </section>
 <section id="instalación-bien-de-python" class="title-slide slide level1 center" data-background-color="#fdede8">
 <h1>Instalación <em>bien</em> de Python</h1>
@@ -1019,17 +1019,21 @@ cuatrigramas = [("el", "gato", "come", "pescado")]</code></pre>
 <h3 id="mejoras-sobre-tf-idf">Mejoras sobre TF-IDF</h3>
 <ul>
 <li>Maneja mejor <strong>documentos largos</strong> (normaliza por longitud del documento)</li>
-<li><strong>Saturación de frecuencia</strong>: límite superior para palabras muy repetidas</li>
-<li>Introduce parámetros ajustables (<span class="math inline">\(k_1\)</span>, <span class="math inline">\(b\)</span>) para controlar el comportamiento</li>
+<li><strong>Saturación de frecuencia</strong>: límite superior para palabras muy repetidas (evita que una palabra repetida muchas veces explote el score)</li>
+<li>Introduce parámetros ajustables para controlar el comportamiento
+<ul>
+<li><span class="math inline">\(k \aprox 1.2-2.0\)</span> controla la saturación TF</li>
+<li><span class="math inline">\(b \approx 0.75\)</span> controla penalización por longitud</li>
+</ul></li>
 </ul>
 </section>
 <section id="bm25-1" class="slide level2">
 <h2>BM25</h2>
 <h3 id="best-matching-25-1">Best Matching 25</h3>
-<p><span class="math display">\[\text{BM25}(t,d) = \text{IDF}(t) \cdot \frac{f(t,d) \cdot (k_1 + 1)}{f(t,d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}\]</span></p>
+<p><span class="math display">\[\text{score_BM25}(t,d) = \text{IDF}(t) \cdot \frac{TF(t,d) \cdot (k + 1)}{TF(t,d) + k \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}\]</span></p>
 <p>donde:</p>
 <ul>
-<li><span class="math inline">\(f(t,d)\)</span> es la frecuencia del término,</li>
+<li><span class="math inline">\(TF(t,d)\)</span> es la frecuencia del término,</li>
 <li><span class="math inline">\(|d|\)</span> es la longitud del documento, y</li>
 <li><span class="math inline">\(\text{avgdl}\)</span> es la longitud promedio de documentos.</li>
 </ul>

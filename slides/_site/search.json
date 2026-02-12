@@ -802,7 +802,7 @@
     "href": "s03-modelado-basico.html#bm25",
     "title": "Modelado de texto básico",
     "section": "BM25",
-    "text": "BM25\nBest Matching 25\n\nEvolución de TF-IDF diseñada para motores de búsqueda modernos\nUsado ampliamente en sistemas de recuperación de información\n\nMejoras sobre TF-IDF\n\nManeja mejor documentos largos (normaliza por longitud del documento)\nSaturación de frecuencia: límite superior para palabras muy repetidas\nIntroduce parámetros ajustables (\\(k_1\\), \\(b\\)) para controlar el comportamiento"
+    "text": "BM25\nBest Matching 25\n\nEvolución de TF-IDF diseñada para motores de búsqueda modernos\nUsado ampliamente en sistemas de recuperación de información\n\nMejoras sobre TF-IDF\n\nManeja mejor documentos largos (normaliza por longitud del documento)\nSaturación de frecuencia: límite superior para palabras muy repetidas (evita que una palabra repetida muchas veces explote el score)\nIntroduce parámetros ajustables para controlar el comportamiento\n\n\\(k \\aprox 1.2-2.0\\) controla la saturación TF\n\\(b \\approx 0.75\\) controla penalización por longitud"
   },
   {
     "objectID": "s03-modelado-basico.html#similitud-de-jaccard",
@@ -1103,7 +1103,7 @@
     "href": "s03-modelado-basico.html#bm25-1",
     "title": "Modelado de texto básico",
     "section": "BM25",
-    "text": "BM25\nBest Matching 25\n\\[\\text{BM25}(t,d) = \\text{IDF}(t) \\cdot \\frac{f(t,d) \\cdot (k_1 + 1)}{f(t,d) + k_1 \\cdot \\left(1 - b + b \\cdot \\frac{|d|}{\\text{avgdl}}\\right)}\\]\ndonde:\n\n\\(f(t,d)\\) es la frecuencia del término,\n\\(|d|\\) es la longitud del documento, y\n\\(\\text{avgdl}\\) es la longitud promedio de documentos.\n\n\nBM25 es considerado el estándar de facto para ranking de documentos. Los parámetros típicos son k1=1.5 y b=0.75."
+    "text": "BM25\nBest Matching 25\n\\[\\text{score_BM25}(t,d) = \\text{IDF}(t) \\cdot \\frac{TF(t,d) \\cdot (k + 1)}{TF(t,d) + k \\cdot \\left(1 - b + b \\cdot \\frac{|d|}{\\text{avgdl}}\\right)}\\]\ndonde:\n\n\\(TF(t,d)\\) es la frecuencia del término,\n\\(|d|\\) es la longitud del documento, y\n\\(\\text{avgdl}\\) es la longitud promedio de documentos.\n\n\nBM25 es considerado el estándar de facto para ranking de documentos. Los parámetros típicos son k1=1.5 y b=0.75."
   },
   {
     "objectID": "s03-modelado-basico.html#similitud-de-jaccard-1",
@@ -1206,64 +1206,211 @@
   {
     "objectID": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis",
     "href": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "LSA (Latent Semantic Analysis)",
     "text": "LSA (Latent Semantic Analysis)\nAnálisis Semántico Latente\n\nAplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF\nReduce dimensionalidad: de miles de palabras a cientos de conceptos latentes\nCaptura relaciones semánticas entre palabras y documentos\n\n\\[\\mathbf{M} = \\mathbf{U} \\mathbf{\\Sigma} \\mathbf{V}^T\\]\ndonde se retienen solo los \\(k\\) valores singulares más grandes.\n\nLSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales."
   },
   {
     "objectID": "s04-similitud-embeddings.html#de-tf-idf-a-embeddings-modernos",
     "href": "s04-similitud-embeddings.html#de-tf-idf-a-embeddings-modernos",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "De TF-IDF a Embeddings Modernos",
     "text": "De TF-IDF a Embeddings Modernos\nEvolución de Representaciones de Texto\n\n\n\n\n\n\n\n\n\nMétodo\nAño\nVentaja Principal\nLimitación\n\n\n\n\nTF-IDF\n1972\nSimple, interpretable\nNo captura semántica\n\n\nBM25\n1994\nMejor ranking\nSigue siendo basado en coincidencia exacta\n\n\nLSA\n1988\nPrimera aproximación semántica\nLineal, no contextual\n\n\nWord2Vec\n2013\nEmbeddings densos, captura analogías\nUna representación por palabra\n\n\nBERT/Transformers\n2018+\nContextual, estado del arte\nComputacionalmente intensivo\n\n\n\nTendencia: De representaciones sparse y basadas en frecuencia → representaciones densas y contextuales"
   },
   {
     "objectID": "s04-similitud-embeddings.html#section",
     "href": "s04-similitud-embeddings.html#section",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "",
     "text": "Familia\nMétrica\nNivel\nUso típico\n\n\n\n\nCaracteres\nLevenshtein\nchar\ntypos\n\n\nCaracteres\nJaro-Winkler\nchar\nnombres\n\n\nTokens\nJaccard\ntokens\nduplicados\n\n\nTokens\nDice\ntokens\nfuzzy\n\n\nN-gramas\nCosine\nchar/word\nmatching\n\n\nFrecuencia\nTF-IDF\npalabras\nbúsqueda\n\n\nSemántica\nEmbeddings\ntexto\nsignificado"
   },
   {
     "objectID": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings",
     "href": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings",
-    "title": "Similitud y embeddings",
-    "section": "Modelos clásicos de embeddings",
-    "text": "Modelos clásicos de embeddings\n\nWord2Vec\nGloVe\nFastText\nEmbeddings por palabra\nNo capturan bien contexto"
+    "title": "Embeddings y similitud semántica",
+    "section": "Modelos Clásicos de Embeddings",
+    "text": "Modelos Clásicos de Embeddings\nEmbeddings estáticos (una representación por palabra)\n\nWord2Vec (2013): Skip-gram y CBOW\nGloVe (2014): Basado en co-ocurrencias globales\nFastText (2017): Considera sub-palabras"
   },
   {
     "objectID": "s04-similitud-embeddings.html#embedding-modernos",
     "href": "s04-similitud-embeddings.html#embedding-modernos",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "Embedding modernos",
-    "text": "Embedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento\n\nMuy usado en:\n\nsimilitud\nclustering\nbúsqueda semántica\nLos embeddings son vectores densos\nDimensiones aprendidas\nCapturar contexto y significado"
+    "text": "Embedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento"
   },
   {
     "objectID": "s04-similitud-embeddings.html#similitud-semántica",
     "href": "s04-similitud-embeddings.html#similitud-semántica",
-    "title": "Similitud y embeddings",
-    "section": "Similitud semántica",
-    "text": "Similitud semántica"
+    "title": "Embeddings y similitud semántica",
+    "section": "Similitud Semántica",
+    "text": "Similitud Semántica\nSimilitud del coseno\nMide el ángulo entre dos vectores (rango: -1 a 1)\n\\[\\text{similitud}(\\mathbf{a}, \\mathbf{b}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{||\\mathbf{a}|| \\cdot ||\\mathbf{b}||} = \\cos(\\theta)\\]\n\n1: Vectores idénticos (muy similares)\n0: Vectores ortogonales (sin relación)\n-1: Vectores opuestos\n\nAplicación\nPermite encontrar documentos, palabras o frases más relevantes a una consulta\n\nMuy usado en:\n\nsimilitud\nclustering\nbúsqueda semántica\nLos embeddings son vectores densos\nDimensiones aprendidas\nCapturar contexto y significado\n\n\nEmbedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento\n\n\n\nCosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
   },
   {
     "objectID": "s04-similitud-embeddings.html#regresando",
     "href": "s04-similitud-embeddings.html#regresando",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "Regresando",
     "text": "Regresando\n\nTokeniza\nGenera embeddings\nModelo de secuencia (NN)\nPredice etiquetas NER"
   },
   {
     "objectID": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-1",
     "href": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-1",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "LSA (Latent Semantic Analysis)",
-    "text": "LSA (Latent Semantic Analysis)\nVentajas: - Encuentra sinónimos y términos relacionados - Agrupa documentos similares aunque usen palabras diferentes - Reduce ruido y captura el “significado” subyacente\nLimitaciones: - Difícil de interpretar las dimensiones latentes - Computacionalmente costoso para corpus grandes - No maneja bien polisemia (múltiples significados)"
+    "text": "LSA (Latent Semantic Analysis)\nAnálisis Semántico Latente\n\nAplica SVD (Singular Value Decomposition) sobre la matriz TF-IDF\nReduce dimensionalidad: de miles de palabras a cientos de conceptos latentes\nCaptura relaciones semánticas entre palabras y documentos\n\n\\[\\mathbf{M} = \\mathbf{U} \\mathbf{\\Sigma} \\mathbf{V}^T\\]\ndonde se retienen solo los \\(k\\) valores singulares más grandes.\n\nLSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día ha sido superado por embeddings neuronales, pero sentó las bases conceptuales."
   },
   {
     "objectID": "s04-similitud-embeddings.html#cosine-similarity-sobre-n-gramas",
     "href": "s04-similitud-embeddings.html#cosine-similarity-sobre-n-gramas",
-    "title": "Similitud y embeddings",
+    "title": "Embeddings y similitud semántica",
     "section": "Cosine similarity sobre n-gramas",
     "text": "Cosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#evolución-de-representaciones-de-texto",
+    "href": "s04-similitud-embeddings.html#evolución-de-representaciones-de-texto",
+    "title": "Embeddings y similitud semántica",
+    "section": "Evolución de Representaciones de Texto",
+    "text": "Evolución de Representaciones de Texto\nDe comparar texto por cómo se escribe a compararlo por lo que significa\n\n\n\n\n\n\n\n\n\nMétodo\nAño\nVentaja Principal\nLimitación\n\n\n\n\nTF-IDF\n1972\nSimple, interpretable\nNo captura semántica\n\n\nBM25\n1994\nMejor ranking\nBasado en coincidencias exactas\n\n\nLSA\n1988\nPrimera aproximación semántica\nLineal, no contextual\n\n\nWord2Vec\n2013\nEmbeddings densos, captura analogías\nUna representación por palabra\n\n\nBERT/Transformers\n2018+\nContextual, estado del arte\nComputacionalmente intensivo"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#embeddings",
+    "href": "s04-similitud-embeddings.html#embeddings",
+    "title": "Embeddings y similitud semántica",
+    "section": "Embeddings",
+    "text": "Embeddings\n¿Cómo describirían la palabra Olímpicos con solo números?\n\nProblema de medición"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#medición",
+    "href": "s04-similitud-embeddings.html#medición",
+    "title": "Embeddings y similitud semántica",
+    "section": "Medición",
+    "text": "Medición\n\n\n\n\nAlammar (2019)\n\n\n\nTomado de Alammar (2019)"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#referencias",
+    "href": "s04-similitud-embeddings.html#referencias",
+    "title": "Embeddings y similitud semántica",
+    "section": "Referencias",
+    "text": "Referencias\n\n\n\n\n\n\n\n\nAlammar, Jay. 2019. “The Illustrated Word2vec”. https://jalammar.github.io/illustrated-word2vec/."
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa-ventajas-y-limitaciones",
+    "href": "s04-similitud-embeddings.html#lsa-ventajas-y-limitaciones",
+    "title": "Embeddings y similitud semántica",
+    "section": "LSA: Ventajas y Limitaciones",
+    "text": "LSA: Ventajas y Limitaciones\nVentajas\n\nEncuentra sinónimos y términos relacionados\nAgrupa documentos similares aunque usen palabras diferentes\nReduce ruido y captura el “significado” subyacente\n\nLimitaciones\n\nDifícil de interpretar las dimensiones latentes\nComputacionalmente costoso para corpus grandes\nNo maneja bien polisemia (múltiples significados de una palabra)"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#qué-son-los-embeddings",
+    "href": "s04-similitud-embeddings.html#qué-son-los-embeddings",
+    "title": "Embeddings y similitud semántica",
+    "section": "¿Qué son los Embeddings?",
+    "text": "¿Qué son los Embeddings?\n\nVectores densos que representan palabras, frases o documentos\nCapturan similitud semántica en un espacio multidimensional\nLas dimensiones dependen del modelo (típicamente 100-768 dimensiones)\nPalabras con significados similares → vectores cercanos en el espacio"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#embeddings-contextuales",
+    "href": "s04-similitud-embeddings.html#embeddings-contextuales",
+    "title": "Embeddings y similitud semántica",
+    "section": "Embeddings Contextuales",
+    "text": "Embeddings Contextuales\nTransformers (2018+)\n\nBERT, RoBERTa, GPT: Generan embeddings según el contexto\nLa misma palabra tiene diferentes representaciones según su uso\nEstado del arte en tareas de NLP\n\nEjemplo: - “Fui al banco a depositar dinero” → embedding₁ - “Me senté en el banco del parque” → embedding₂"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#evolución-de-representaciones-de-texto-1",
+    "href": "s04-similitud-embeddings.html#evolución-de-representaciones-de-texto-1",
+    "title": "Embeddings y similitud semántica",
+    "section": "Evolución de Representaciones de Texto",
+    "text": "Evolución de Representaciones de Texto\nVamos de comparar texto por cómo se escribe a compararlo por lo que significa.\n\n\n\n\n\n\n\n\n\nMétodo\nAño\nVentaja Principal\nLimitación\n\n\n\n\nTF-IDF\n1972\nSimple, interpretable\nNo captura semántica\n\n\nBM25\n1994\nMejor ranking\nSigue siendo basado en coincidencia exactas\n\n\nLSA\n1988\nPrimera aproximación semántica\nLineal, no contextual\n\n\nWord2Vec\n2013\nEmbeddings densos, captura analogías\nUna representación por palabra\n\n\nBERT/Transformers\n2018+\nContextual, estado del arte\nComputacionalmente intensivo"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-2",
+    "href": "s04-similitud-embeddings.html#lsa-latent-semantic-analysis-2",
+    "title": "Embeddings y similitud semántica",
+    "section": "LSA (Latent Semantic Analysis)",
+    "text": "LSA (Latent Semantic Analysis)\nVentajas\n\nEncuentra sinónimos y términos relacionados\nAgrupa documentos similares aunque usen palabras diferentes\nReduce ruido y captura el “significado” subyacente\n\nLimitaciones\n\nDifícil de interpretar las dimensiones latentes\nComputacionalmente costoso para corpus grandes\nNo maneja bien polisemia (múltiples significados)"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#embeddings-4",
+    "href": "s04-similitud-embeddings.html#embeddings-4",
+    "title": "Embeddings y similitud semántica",
+    "section": "Embeddings",
+    "text": "Embeddings\n\nVectores densos que representan palabras, frases o documentos\nCapturan similitud semántica en un espacio multidimensional\nLas dimensiones dependen del modelo\n\ntípicamente 100-768 dimensiones\n\nPalabras con significados similares → vectores cercanos en el espacio"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings-1",
+    "href": "s04-similitud-embeddings.html#modelos-clásicos-de-embeddings-1",
+    "title": "Embeddings y similitud semántica",
+    "section": "Modelos clásicos de embeddings",
+    "text": "Modelos clásicos de embeddings\n\nWord2Vec\nGloVe\nFastText\nEmbeddings por palabra\nNo capturan bien contexto"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#similitud-semántica-1",
+    "href": "s04-similitud-embeddings.html#similitud-semántica-1",
+    "title": "Embeddings y similitud semántica",
+    "section": "Similitud semántica",
+    "text": "Similitud semántica\n\nSimilitud coseno\n\n\nMuy usado en:\n\nsimilitud\nclustering\nbúsqueda semántica\nLos embeddings son vectores densos\nDimensiones aprendidas\nCapturar contexto y significado\n\n\nEmbedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento\n\n\n\nCosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa",
+    "href": "s04-similitud-embeddings.html#lsa",
+    "title": "Embeddings y similitud semántica",
+    "section": "LSA",
+    "text": "LSA"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#embeddings-5",
+    "href": "s04-similitud-embeddings.html#embeddings-5",
+    "title": "Embeddings y similitud semántica",
+    "section": "Embeddings",
+    "text": "Embeddings\n\nVectores de palabras que capturan similutd semántica\nLas dimensiones dependen del método de aprendizaje"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#word2vec",
+    "href": "s04-similitud-embeddings.html#word2vec",
+    "title": "Embeddings y similitud semántica",
+    "section": "Word2Vec",
+    "text": "Word2Vec"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#glove",
+    "href": "s04-similitud-embeddings.html#glove",
+    "title": "Embeddings y similitud semántica",
+    "section": "GloVe",
+    "text": "GloVe"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#fasttext",
+    "href": "s04-similitud-embeddings.html#fasttext",
+    "title": "Embeddings y similitud semántica",
+    "section": "FastText",
+    "text": "FastText"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#word2vec-2013",
+    "href": "s04-similitud-embeddings.html#word2vec-2013",
+    "title": "Embeddings y similitud semántica",
+    "section": "Word2Vec (2013)",
+    "text": "Word2Vec (2013)\nDos arquitecturas principales\nSkip-gram: Predice palabras del contexto dada una palabra central - Entrada: “gato” → Salida: “el”, “come”, “pescado”\nCBOW (Continuous Bag of Words): Predice palabra central dado el contexto - Entrada: “el”, “come”, “pescado” → Salida: “gato”\nCaracterística clave\nCaptura relaciones semánticas mediante aritmética vectorial: - rey - hombre + mujer ≈ reina - París - Francia + Italia ≈ Roma"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#glove-2014",
+    "href": "s04-similitud-embeddings.html#glove-2014",
+    "title": "Embeddings y similitud semántica",
+    "section": "GloVe (2014)",
+    "text": "GloVe (2014)\nGlobal Vectors for Word Representation\n\nCombina estadísticas globales del corpus (co-ocurrencias) con aprendizaje local\nConstruye una matriz de co-ocurrencia palabra-palabra\nFactoriza esta matriz para obtener embeddings densos\n\nVentaja principal\nAprovecha información estadística de todo el corpus simultáneamente, no solo ventanas locales como Word2Vec\nResultado: Embeddings más estables y consistentes"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#fasttext-2017",
+    "href": "s04-similitud-embeddings.html#fasttext-2017",
+    "title": "Embeddings y similitud semántica",
+    "section": "FastText (2017)",
+    "text": "FastText (2017)\nEmbeddings a nivel de sub-palabras\n\nDescompone palabras en n-gramas de caracteres\nEjemplo: “jugando” → &lt;ju, jug, uga, gan, and, ndo, do&gt;\n\nVentajas\n\nManeja palabras desconocidas: Genera embeddings para palabras no vistas en entrenamiento\nCaptura morfología: “jugar”, “jugador”, “jugando” comparten sub-palabras comunes\nIdiomas con morfología rica: Excelente para español, alemán, turco\n\nIdeal para: Textos con errores tipográficos, neologismos, o lenguaje informal"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#lsa-1",
+    "href": "s04-similitud-embeddings.html#lsa-1",
+    "title": "Embeddings y similitud semántica",
+    "section": "LSA",
+    "text": "LSA\nVentajas\n\nEncuentra sinónimos y términos relacionados\nAgrupa documentos similares aunque usen palabras diferentes\nReduce ruido y captura el “significado” subyacente\n\nLimitaciones\n\nDifícil de interpretar las dimensiones latentes\nComputacionalmente costoso para corpus grandes\nNo maneja bien polisemia (múltiples significados de una palabra)"
   }
 ]
