@@ -40,17 +40,41 @@ Embeddings, similitud y espacio vectorial.
 - [Slides 04](s04-similitud-embeddings.html)
 
 
-## Otros
+## Working progress
 
-### Generalidades de la clase
+### 05: Modelado con ML
 
-Especificaciones, reglas, temario e infraestructura
+- [Slides 05](s05-modelado-ml.html)
 
-- [Slides 00](s00-generalidades.html)
+### 06: Record Linkage
+
+- [Slides 06](s06-record-linkage.html)
+
+### 07: Deep Learning and NLP
+
+- [Slides 07](s07-deep-learning-nlp.html)
+
+### 08: Ética
+
+- [Slides 08](s08-etica.html)
+
+
+## Materiales adicionales
+
+1. ¿Qué es un html? 
+
+	- [html](html_explanation.html)
+
+2. Pequeño tutorial de regex
+
+	- [regex](regex_tutorial.html)
+
+3. Generalidades de la clase
+
+	- [Slides 00](s00-generalidades.html)
 
 
 
----
 
 ## Recursos
 

@@ -1,0 +1,45 @@
+---
+title: Modelado de texto con Machine Learning
+subtitle: "Material 05"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
+date: today
+
+execute:
+  freeze: auto
+
+bibliography: references.bib
+---
+
+
+# Modelado de texto {background-color="#fdede8"}
+
+
+
+
+---
+
+### Medición de características
+
+- Score: 38/100 
+
+::: {.columns}
+
+![Tomado de @alammar2019illustrated](imgs/s1.png)
+
+:::
+
+---
+
+
+## Referencias
+

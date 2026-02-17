@@ -1,0 +1,318 @@
+---
+title: Modelado de texto con Machine Learning
+subtitle: "Material 05"
+format: clean-revealjs
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
+
+date: today
+
+execute:
+  freeze: auto
+
+bibliography: references.bib
+---
+
+
+## ¿Qué nos ayuda a resolver Record Linkage?
+
+- Integrar diferentes fuentes de información -registros- sobre un individuo, clientes, empresas (entidades).
+- Determinar si dos o más registros se refieren a la misma entidad, incluso cuando los datos no coinciden exactamente. 
+- Detectar duplicados: ¿los ids corresponden a distintas entidades o pueden ser las mismas?
+- Para realizar RecL debes de entender el contexto de los datos.
+
+::: {.callout-warning}
+- El manejo de datos personales implica una responsabilidad ética y legal.
+- Se deben establecer acuerdos de uso y confidencialidad, además de implementar controles de seguridad robustos.
+- Las prácticas con RecL deben garantizar privacidad, trazabilidad y transparencia en su implementación.
+:::
+
+
+
+# Implementación {background-color="#fdede8"} 
+
+## Pipeline 
+
+![](imgs/esquema.png){width="600px"}
+
+## Bloqueo
+
+- Reto computacional comparar cada registro contra todos los otros registros para ver si coinciden.
+	- $n^2$
+- Nos saltamos comparaciones entre pares de registros que es probable que no estén linkeados. 
+
+### Tipos
+
+- **Nombre**: Toma en cuenta las primeras dos letras del nombre.
+- **Apellido**: Toma en cuenta la primera letra del nombre y la primera del apellido. 
+- Comparar los registros que comienzan con la misma letra.
+
+---
+
+
+## Similitud
+
+- Medir qué tan parecidos son los registros dentro de cada bloque.
+- ¿Qué otra información tenemos para comparar?
+	- Edad, género, etnicidad
+	- Saber la distribución de las otras características a comparar
+- ¿Qué se debe de hacer con los nulos?
+
+---
+
+## Similitud
+### Levenshtein
+
+- Es el número mínimo de operaciones necesarias para transformar `cadena1` en `cadena2`.
+- Como regresa un entero se normaliza para que quede entre 0 y 1.
+
+
+### Trigramas
+
+- Calcula la intersección de trigramas entre las dos cadenas y se divide entre la unión de trigramas
+- Ejemplo:
+ 
+
+
+
+## Similitud
+### Ejemplo 
+
+- `ana sofia garcia perez`
+
+
+## Score
+### Creación
+
+- Sumar las métricas de similitud ($m$) y *asignarles* un peso ($w$)
+
+$$score = \sum_i w_i \cdot m_i$$
+
+:::: {.columns}
+
+::: {.column style="width:30%; font-size: 0.6em;"}
+
+#### Similitudes textuales (0.75)
+
+- 0.15 — Primer apellido  
+- 0.15 — Segundo apellido  
+- 0.15 — Nombre  
+- 0.30 — Nombre completo  
+
+*(Promedio entre trigram y Levenshtein)*
+:::
+
+::: {.column style="width:30%; font-size: 0.6em;"}
+
+
+#### Fecha de nacimiento (hasta 0.15)
+
+- 0.15 si coincide exactamente  
+- 0.05 si hay ±1 día de diferencia  
+- 0.00 si la diferencia > 1 día  
+
+
+:::
+
+
+::: {.column style="width:30%; font-size: 0.6em;"}
+
+
+
+####  Atributos adicionales (0.10)
+
+- 0.02 — Género
+- 0.02 - Nacionalidad  
+- 0.01 — Escolaridad
+- 0.01 - Estado civil  
+- 0.02 — Grupo étnico
+- 0.02 - Condición migrante
+
+
+**Total = 1**
+
+:::
+
+::::
+
+---
+
+
+## Score
+### Distribución 
+
+## Scores
+### Comportamiento
+
+
+
+## Filtro de scores
+### Umbral 
+
+- Tomamos solo los scores que tienen un valor superior a 0.7, (quitamos conexiones débiles).
+
+
+## Filtro de scores
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.8em;"}
+
+### Grafo no dirigido 
+
+- Cada nodo representa un registro, y cada arista conecta dos registros que superaron el umbral de similitud.
+- Como el vínculo entre dos registros no tiene dirección, necesitamos construir un grafo no dirigido.
+	- Si A está vinculado con B, también B lo está con A
+
+:::
+::: {.column style="width:45%; font-size: 0.6em;"}
+
+:::
+::::
+
+---
+
+## Filtro de scores
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.9em;"}
+
+### Conexiones con rankeo (rk)
+
+- Priorizamos las conexiones más fuertes.
+- Hacemos un rankeo de scores, de acuerdo a las correspondencias entre nodos.
+- Ordenamos las conexiones de cada nodo (`n1`).
+- Según la fuerza del vínculo (`scores`).
+
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+:::
+::::
+
+
+## Filtro de scores
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.9em;"}
+
+### Top-k scores por conexión
+
+- Filtramos y solo tomamos el top-k de scores
+- ¿Cuántas conexiones máximas tiene sentido tener en tu rankeo?
+- `k = 2`
+
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+
+:::
+::::
+
+
+
+## Filtro de scores
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.9em;"}
+
+### Aristas mutuas
+
+- Nos quedamos con las aristas donde el top k se encuentra en ambos sentidos (mutuas)
+- Resultado:
+	- Grafo no dirigido filtrado
+
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+
+
+:::
+::::
+
+
+---
+
+## Macheo 
+
+### Algoritmo de busqueda y agrupamiento en grafos
+
+:::: {.columns}
+::: {.column style="width:55%; font-size: 0.7em;"}
+
+
+- Usamos un algoritmo que encuentre todos los componentes conectados
+- **BFS-Breadth-First Search** 
+	- Recorre el grafo nivel por nivel, explorando primero todos los vecinos de un nodo antes de pasar al siguiente nivel.
+- **DFS-Depth-First Search** 
+	- Explora el grafo tan profundo como sea posible antes de retroceder.
+- **DSU-Disjoint Set Union** 
+	- Obtiene el representante del conjunto al que pertenece cada nodo y luego obtiene la unión con otros nodos.
+
+:::
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+#### Output de implementación en Python del BSF
+
+:::
+::::
+
+
+
+
+## Macheo 
+
+:::: {.columns}
+::: {.column style="width:50%; font-size: 1em;"}
+
+### Grafo sin filtrar
+
+
+
+:::
+::: {.column style="width:50%; font-size: 1em;"}
+
+
+### Grafo final
+
+
+:::
+::::
+
+
+---
+
+## Resultados
+
+- Tienes todos los ids que corresponden a una misma entidad
+
+
+
+## Validación
+
+- ¿Hasta qué punto los emparejamientos representan a la misma entidad, y no falsos positivos?
+- Las coincidencias detectadas sean efectivamente correctas
+- ¿Cuáles son las consecuencias de una equivocación? ¿para qué se va a utilizar el RecLink?
+- Selección aleatoria de registros y revisar manualmente. 
+
+
+# ¡Gracias! {background-color="#fdede8"} 
+
+
+---
+
+## Referencias
+
+- Tokle, J., & Bender, S. (2021). Record Linkage. In I. Foster, R. Ghani, R. Jarmin, F. Kreuter, & J. Lane (Eds.), Big Data and Social Science: Data Science Methods and Tools for Research and Practice (2nd ed., pp. 63–90). CRC Press.
+
+
+---
+
+
+

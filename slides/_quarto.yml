@@ -2,23 +2,30 @@ project:
   type: website
 
 website:
-  title: "Aplicaciones NLP (clase)"
   navbar:
+    background: "#f5ddce"
     left:
-      - text: "Inicio"
-        href: index.html
-      - text: "Lecciones"
+      - text: "Materiales"
         menu:
-          - text: "00 · Generalidades"
-            href: s00-generalidades.html
-          - text: "01 · Introducción"
+          - text: "01: Introducción"
             href: s01-introduccion.html
-          - text: "02 · Adquisición y preprocesamiento"
+          - text: "02: Adquisición y preprocesamiento"
             href: s02-adquisicion-preprocesamiento.html
-          - text: "03 · Modelado básico"
+          - text: "03: Modelado básico"
             href: s03-modelado-basico.html
-          - text: "04 · Similitud y embeddings"
+          - text: "04: Similitud y embeddings"
             href: s04-similitud-embeddings.html
+          - text: "05: Modelado de texto con ML"
+            href: s05-modelado-ml.html
+          - text: "06: Record Linkage"
+            href: s07-record-linkage.html
+          - text: "07: Deep Learning"
+            href: s07-deep-learning-nlp.html
+          - text: "08: Ética"
+            href: s08-etica.html
+
+
+
 
 html:
   theme: minty
