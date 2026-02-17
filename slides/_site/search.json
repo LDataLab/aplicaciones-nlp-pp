@@ -87,29 +87,29 @@
     "objectID": "s01-introduccion.html#aplicaciones",
     "href": "s01-introduccion.html#aplicaciones",
     "title": "Introducción NLP",
-    "section": "Aplicaciones",
-    "text": "Aplicaciones\n\nTomado de Vajjala et al. (2020)"
+    "section": "",
+    "text": "Tomado de Vajjala et al. (2020)"
   },
   {
     "objectID": "s01-introduccion.html#aplicaciones-1",
     "href": "s01-introduccion.html#aplicaciones-1",
     "title": "Introducción NLP",
-    "section": "Aplicaciones",
-    "text": "Aplicaciones\n\nText classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos."
+    "section": "",
+    "text": "Text classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos."
   },
   {
     "objectID": "s01-introduccion.html#aplicaciones-2",
     "href": "s01-introduccion.html#aplicaciones-2",
     "title": "Introducción NLP",
-    "section": "Aplicaciones",
-    "text": "Aplicaciones\n\nMachine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda)."
+    "section": "",
+    "text": "Machine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda)."
   },
   {
     "objectID": "s01-introduccion.html#un-poco-de-historia",
     "href": "s01-introduccion.html#un-poco-de-historia",
     "title": "Introducción NLP",
-    "section": "Un poco de historia…",
-    "text": "Un poco de historia…\n\n1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n\n\nTomado de Wikipedia 14 de enero del 2016"
+    "section": "",
+    "text": "1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n\n\n\n\nTomado de Wikipedia 14 de enero del 2016"
   },
   {
     "objectID": "s01-introduccion.html#puntos-de-inflexión",
@@ -129,106 +129,106 @@
     "objectID": "s01-introduccion.html#aproximaciones-a-tareas-de-nlp",
     "href": "s01-introduccion.html#aproximaciones-a-tareas-de-nlp",
     "title": "Introducción NLP",
-    "section": "Aproximaciones a tareas de NLP",
-    "text": "Aproximaciones a tareas de NLP\n\nBasadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor."
+    "section": "",
+    "text": "Basadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor.\n\n\n\n\n\nTomado de Vajjala et al. (2020)"
   },
   {
     "objectID": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
     "href": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp",
     "title": "Introducción NLP",
-    "section": "¿Por qué DL no es la solución definitiva para NLP?",
-    "text": "¿Por qué DL no es la solución definitiva para NLP?\nPrimera parte\n\nDependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas."
+    "section": "",
+    "text": "Dependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas."
   },
   {
     "objectID": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
     "href": "s01-introduccion.html#por-qué-dl-no-es-la-solución-definitiva-para-nlp-1",
     "title": "Introducción NLP",
-    "section": "¿Por qué DL no es la solución definitiva para NLP?",
-    "text": "¿Por qué DL no es la solución definitiva para NLP?\nSegunda parte\n\nSentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValidación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal."
+    "section": "",
+    "text": "Sentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValidación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal."
   },
   {
     "objectID": "s01-introduccion.html#nlp-pipeline",
     "href": "s01-introduccion.html#nlp-pipeline",
     "title": "Introducción NLP",
-    "section": "NLP Pipeline",
-    "text": "NLP Pipeline\nComo está implementado el temario del curso\n\nTomado de Vajjala et al. (2020)\nY no siempre el costo vale la pena, comparado con tareas"
+    "section": "",
+    "text": "Tomado de Vajjala et al. (2020)\n\n\n\nY no siempre el costo vale la pena, comparado con tareas"
   },
   {
     "objectID": "s00-generalidades.html#salón-fechas-y-horario-de-clase",
     "href": "s00-generalidades.html#salón-fechas-y-horario-de-clase",
     "title": "Generalidades de la clase",
-    "section": "Salón, fechas y horario de clase:",
-    "text": "Salón, fechas y horario de clase:\n\nLa clase se impartirá de manera presencial en Mixcoac.\nEl horario es de 18:30 a 21:00.\n\nBreak de 19:40 a 19:50\nSalón 2.4\nLas clases se repartirán entre teóría, discusión y práctica"
+    "section": "",
+    "text": "La clase se impartirá de manera presencial en Mixcoac.\nEl horario es de 18:30 a 21:00.\n\nBreak de 19:40 a 19:50\nSalón 2.4\nLas clases se repartirán entre teóría, discusión y práctica"
   },
   {
     "objectID": "s00-generalidades.html#toma-en-cuenta",
     "href": "s00-generalidades.html#toma-en-cuenta",
     "title": "Generalidades de la clase",
-    "section": "Toma en cuenta",
-    "text": "Toma en cuenta\n\nTodo el contenido del curso se mostrará en el siguiente repositorio:\n\ngitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp\n\nNecesitas una computadora para la clase, no tablet.\nLas tareas se entregarán y calificarán en canvas pero se desarrollarán en repositorios.\nLos anuncios generales se hacen en canvas.\nSi tienen dudas o comentarios a mi correo: villalobos_elena@tec.mx"
+    "section": "",
+    "text": "Todo el contenido del curso se mostrará en el siguiente repositorio:\n\ngitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp\n\nNecesitas una computadora para la clase, no tablet.\nLas tareas se entregarán y calificarán en canvas pero se desarrollarán en repositorios.\nLos anuncios generales se hacen en canvas.\nSi tienen dudas o comentarios a mi correo: villalobos_elena@tec.mx"
   },
   {
     "objectID": "s00-generalidades.html#evaluación",
     "href": "s00-generalidades.html#evaluación",
     "title": "Generalidades de la clase",
-    "section": "Evaluación",
-    "text": "Evaluación\n\nTrabajo en pares\nDesarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.\n\nLos componentes de la calificación incluyen:\n\n\n\nConcepto\nResponsabilidad\nPorcentaje\n\n\n\n\nTareas\nPares\n50\n\n\nExposiciones1\nPares\n20\n\n\nEvaluación intermedia\nIndividual\n15\n\n\nEvaluación final\nIndividual\n15\n\n\n\nAlgunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos."
+    "section": "",
+    "text": "Trabajo en pares\nDesarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.\n\nLos componentes de la calificación incluyen:\n\n\n\nConcepto\nResponsabilidad\nPorcentaje\n\n\n\n\nTareas\nPares\n50\n\n\nExposiciones1\nPares\n20\n\n\nEvaluación intermedia\nIndividual\n15\n\n\nEvaluación final\nIndividual\n15"
   },
   {
     "objectID": "s00-generalidades.html#políticas",
     "href": "s00-generalidades.html#políticas",
     "title": "Generalidades de la clase",
-    "section": "Políticas",
-    "text": "Políticas\n\nEnfoque muy aplicado\nSupongo que quieres aprender\n\nAsistencia\nSi necesitas faltar avisar con anticipación\nNO se grabarán las clases\n\nNo teléfonos u otros dispositivos\n\nLaptop SÓLAMENTE para propósitos de la clase\n\nNO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS"
+    "section": "",
+    "text": "Enfoque muy aplicado\nSupongo que quieres aprender\n\nAsistencia\nSi necesitas faltar avisar con anticipación\nNO se grabarán las clases\n\nNo teléfonos u otros dispositivos\n\nLaptop SÓLAMENTE para propósitos de la clase\n\nNO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS"
   },
   {
     "objectID": "s00-generalidades.html#temario",
     "href": "s00-generalidades.html#temario",
     "title": "Generalidades de la clase",
-    "section": "Temario",
-    "text": "Temario\nPrimera parte\n\n\n\nIntroducción al procesamiento del lenguaje natural (NLP).\n\n¿Qué es NLP?\nPrincipales aplicaciones de NLP\nBreve historia del NLP\nHeurísticas - ML - DL\nAlcances y limitaciones actuales del NLP\n\nAdquisición de datos y limpieza de texto\n\nFuentes de datos textuales:\n\ndocumentos\nbases de datos\nAPIs\nweb scraping\n\nFormatos comunes (TXT, CSV, JSON, PDF)\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos"
+    "section": "",
+    "text": "Introducción al procesamiento del lenguaje natural (NLP).\n\n¿Qué es NLP?\nPrincipales aplicaciones de NLP\nBreve historia del NLP\nHeurísticas - ML - DL\nAlcances y limitaciones actuales del NLP\n\nAdquisición de datos y limpieza de texto\n\nFuentes de datos textuales:\n\ndocumentos\nbases de datos\nAPIs\nweb scraping\n\nFormatos comunes (TXT, CSV, JSON, PDF)\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos"
   },
   {
     "objectID": "s00-generalidades.html#temario-1",
     "href": "s00-generalidades.html#temario-1",
     "title": "Generalidades de la clase",
-    "section": "Temario",
-    "text": "Temario\nSegunda parte\n\n\n\nPreprocesamiento de texto\n\nNormalización de texto: minúsculas, eliminación de signos, manejo de acentos\nTokenización\nStopwords\nStemming y lematización\nConsideraciones lingüísticas y de dominio\nCuándo no preprocesar demasiado\n\nModelado de texto básico\n\nN-gramas\n\nBag of Words\nN-gramas de palabras y caracteres\nVentajas y limitaciones\n\nEmbeddings\n\n¿Qué son?\nWord embeddings vs document embeddings\nSimilitud semántica\nUso de embeddings preentrenados"
+    "section": "",
+    "text": "Preprocesamiento de texto\n\nNormalización de texto: minúsculas, eliminación de signos, manejo de acentos\nTokenización\nStopwords\nStemming y lematización\nConsideraciones lingüísticas y de dominio\nCuándo no preprocesar demasiado\n\nModelado de texto básico\n\nN-gramas\n\nBag of Words\nN-gramas de palabras y caracteres\nVentajas y limitaciones\n\nEmbeddings\n\n¿Qué son?\nWord embeddings vs document embeddings\nSimilitud semántica\nUso de embeddings preentrenados"
   },
   {
     "objectID": "s00-generalidades.html#temario-2",
     "href": "s00-generalidades.html#temario-2",
     "title": "Generalidades de la clase",
-    "section": "Temario",
-    "text": "Temario\nTercera parte\n\n\n\nLinkage de entidades\n\n¿Qué es entity linkage y por qué es relevante?\nIdentificación y normalización de entidades\nBloqueo\nMétodos basados en reglas y similitud\nMétricas de evaluación\nAmbigüedad y duplicados en texto\n\nModelado de texto con Machine Learning\n\nCategorización de texto\n\nClasificación supervisada\n\nTopic Modeling\n\nModelado no supervisado\nLimitaciones, supuestos y validación\n\nOtros modelos\n\nClustering de documentos\nRecuperación de información\n\nCasos híbridos supervisado / no supervisado"
+    "section": "",
+    "text": "Linkage de entidades\n\n¿Qué es entity linkage y por qué es relevante?\nIdentificación y normalización de entidades\nBloqueo\nMétodos basados en reglas y similitud\nMétricas de evaluación\nAmbigüedad y duplicados en texto\n\nModelado de texto con Machine Learning\n\nCategorización de texto\n\nClasificación supervisada\n\nTopic Modeling\n\nModelado no supervisado\nLimitaciones, supuestos y validación\n\nOtros modelos\n\nClustering de documentos\nRecuperación de información\n\nCasos híbridos supervisado / no supervisado"
   },
   {
     "objectID": "s00-generalidades.html#temario-3",
     "href": "s00-generalidades.html#temario-3",
     "title": "Generalidades de la clase",
-    "section": "Temario",
-    "text": "Temario\nCuarta parte\n\n\n\nEvaluación, validación, implementación\n\nMétricas y limitaciones\nValidación humana y cualitativa\nAnálisis de errores\n\nTécnicas avanzadas: Deep Learning y LLMs enfoque práctico\n\nRedes neuronales para texto\nTransformers y self-attention\nModelos de lenguaje\nLLMs: capacidades y límites\nUso práctico de modelos preentrenados\n\nImplicaciones éticas y sociales del NLP\n\nSesgos en datos y modelos\nAlucinaciones y errores\nPrivacidad y uso responsable\nImpacto social y laboral"
+    "section": "",
+    "text": "Evaluación, validación, implementación\n\nMétricas y limitaciones\nValidación humana y cualitativa\nAnálisis de errores\n\nTécnicas avanzadas: Deep Learning y LLMs enfoque práctico\n\nRedes neuronales para texto\nTransformers y self-attention\nModelos de lenguaje\nLLMs: capacidades y límites\nUso práctico de modelos preentrenados\n\nImplicaciones éticas y sociales del NLP\n\nSesgos en datos y modelos\nAlucinaciones y errores\nPrivacidad y uso responsable\nImpacto social y laboral"
   },
   {
     "objectID": "s00-generalidades.html#distribución-para-clases",
     "href": "s00-generalidades.html#distribución-para-clases",
     "title": "Generalidades de la clase",
-    "section": "Distribución para clases",
-    "text": "Distribución para clases\nCalendario\n\n\n\n\n\n\n\n\n\n\n\nClase\nTema\nFecha\nSede\n\n\n\n\n01\nIntroducción a NLP\n2026-01-14 Wed\nMixcoac\n\n\n02\nAdquisicion de datos y preprocesamiento\n2026-01-21 Wed\nMixcoac\n\n\n03\nModelado de texto básico y exploratorio\n2026-01-28 Wed\nMixcoac\n\n\n04\nLinkage de entidades\n2026-02-04 Wed\nMixcoac\n\n\n05\nCategorización de texto\n2026-02-11 Wed\nMixcoac\n\n\n06\nTopic modeling\n2026-02-18 Wed\nMixcoac\n\n\n07\nMidterm evaluation\n2026-02-25 Wed\nMixcoac\n\n\n08\nOtros modelos clásicos\n2026-03-04 Wed\nMixcoac\n\n\n09\nEvaluación, validación, implementación\n2026-03-11 Wed\nMixcoac\n\n\n10\nTécnicas avanzadas de NLP\n2026-03-18 Wed\nMixcoac\n\n\n11\nImplicaciones éticas\n2026-03-25 Wed\nMixcoac\n\n\n12\nEvaluación final\n2026-04-08 Wed\nMixcoac"
+    "section": "",
+    "text": "Clase\nTema\nFecha\nSede\n\n\n\n\n01\nIntroducción a NLP\n2026-01-14 Wed\nMixcoac\n\n\n02\nAdquisicion de datos y preprocesamiento\n2026-01-21 Wed\nMixcoac\n\n\n03\nModelado de texto básico y exploratorio\n2026-01-28 Wed\nMixcoac\n\n\n04\nLinkage de entidades\n2026-02-04 Wed\nMixcoac\n\n\n05\nCategorización de texto\n2026-02-11 Wed\nMixcoac\n\n\n06\nTopic modeling\n2026-02-18 Wed\nMixcoac\n\n\n07\nMidterm evaluation\n2026-02-25 Wed\nMixcoac\n\n\n08\nOtros modelos clásicos\n2026-03-04 Wed\nMixcoac\n\n\n09\nEvaluación, validación, implementación\n2026-03-11 Wed\nMixcoac\n\n\n10\nTécnicas avanzadas de NLP\n2026-03-18 Wed\nMixcoac\n\n\n11\nImplicaciones éticas\n2026-03-25 Wed\nMixcoac\n\n\n12\nEvaluación final\n2026-04-08 Wed\nMixcoac"
   },
   {
     "objectID": "s00-generalidades.html#parada-técnica-antes-de-comenzar",
     "href": "s00-generalidades.html#parada-técnica-antes-de-comenzar",
     "title": "Generalidades de la clase",
-    "section": "Parada técnica antes de comenzar",
-    "text": "Parada técnica antes de comenzar\nTarea 1 en canvas (todavía por actualizar):\n\nPasarme su usuario para el repositorio\nHacer pares\nCrear un su propio repositorio\nHacerme mantainer\nMandarme correo con los nombres de los integrantes (ASAP).\nSu repositorio debe de tener:\n\n.envrc\n.secrets con credenciales\n\nNUNCA SE SUBE AL REPOSITORIO\n\nconexión individual a la base de datos de several_db_"
+    "section": "",
+    "text": "Pasarme su usuario para el repositorio\nHacer pares\nCrear un su propio repositorio\nHacerme mantainer\nMandarme correo con los nombres de los integrantes (ASAP).\nSu repositorio debe de tener:\n\n.envrc\n.secrets con credenciales\n\nNUNCA SE SUBE AL REPOSITORIO\n\nconexión individual a la base de datos de several_db_"
   },
   {
     "objectID": "s00-generalidades.html#nuevos-elementos-en-infraestructura",
     "href": "s00-generalidades.html#nuevos-elementos-en-infraestructura",
     "title": "Generalidades de la clase",
-    "section": "Nuevos elementos en infraestructura",
-    "text": "Nuevos elementos en infraestructura\n\nUso de bucket\n\naws cli para almacenamiento de datos no estructurados\nuv para manejo de ambientes virtuales"
+    "section": "",
+    "text": "Uso de bucket\n\naws cli para almacenamiento de datos no estructurados\nuv para manejo de ambientes virtuales"
   },
   {
     "objectID": "s00-generalidades.html#nlp",
@@ -311,8 +311,8 @@
     "objectID": "s01-introduccion.html#aplicaciones-3",
     "href": "s01-introduccion.html#aplicaciones-3",
     "title": "Introducción NLP",
-    "section": "Aplicaciones",
-    "text": "Aplicaciones\nDificultad\n\nTomado de Vajjala et al. (2020)\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
+    "section": "",
+    "text": "Tomado de Vajjala et al. (2020)\n\n\n\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala."
   },
   {
     "objectID": "s01-introduccion.html#aplicaciones-4",
@@ -325,36 +325,36 @@
     "objectID": "s01-introduccion.html#un-poco-de-historia-1",
     "href": "s01-introduccion.html#un-poco-de-historia-1",
     "title": "Introducción NLP",
-    "section": "Un poco de historia…",
-    "text": "Un poco de historia…\n\n1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM)."
+    "section": "",
+    "text": "1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM)."
   },
   {
     "objectID": "s01-introduccion.html#por-qué-nlp-tiene-sus-dificultades",
     "href": "s01-introduccion.html#por-qué-nlp-tiene-sus-dificultades",
     "title": "Introducción NLP",
-    "section": "¿Por qué NLP tiene sus dificultades?",
-    "text": "¿Por qué NLP tiene sus dificultades?\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
+    "section": "",
+    "text": "Ambigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive."
   },
   {
     "objectID": "s01-introduccion.html#aplicaciones1",
     "href": "s01-introduccion.html#aplicaciones1",
     "title": "Introducción NLP",
-    "section": "Aplicaciones1",
-    "text": "Aplicaciones1\n\nChatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas.\n\nTomado de Patel y Arasanipalai (2021)"
+    "section": "",
+    "text": "Chatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas."
   },
   {
     "objectID": "s01-introduccion.html#natural-language-processing",
     "href": "s01-introduccion.html#natural-language-processing",
     "title": "Introducción NLP",
-    "section": "Natural Language Processing",
-    "text": "Natural Language Processing\nNLP\n\nSi las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
+    "section": "",
+    "text": "Si las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)"
   },
   {
     "objectID": "s01-introduccion.html#un-poco-de-historia-2",
     "href": "s01-introduccion.html#un-poco-de-historia-2",
     "title": "Introducción NLP",
-    "section": "Un poco de historia…",
-    "text": "Un poco de historia…\nPuntos de inflexión\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
+    "section": "",
+    "text": "2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3)."
   },
   {
     "objectID": "s02-adquisicion-preprocesamiento.html#natural-language-processing",
@@ -1461,5 +1461,82 @@
     "title": "Embeddings y similitud semántica",
     "section": "Word embeddings",
     "text": "Word embeddings"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Material de clase — presentaciones por sesión.\nSelecciona la lección que quieras abrir:\n\n\n\n\nConceptos base, panorama y motivación.\nIr a la sesión\n\n\n\nIntroducción al curso y al pipeline.\nIr a la sesión\n\n\n\nDescarga, limpieza y métricas básicas.\nIr a la sesión\n\n\n\nBoW, TF-IDF y modelos iniciales.\nIr a la sesión\n\n\n\nEmbeddings, similitud y espacio vectorial.\nIr a la sesión\n\n\n\n\n\n\nCódigo y datos: repositorio del curso\n\nPDFs de las presentaciones: disponibles en la carpeta de slides"
+  },
+  {
+    "objectID": "index.html#sesión-00-generalidades",
+    "href": "index.html#sesión-00-generalidades",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Conceptos base, panorama y motivación.\nIr a la sesión"
+  },
+  {
+    "objectID": "index.html#sesión-01-introducción",
+    "href": "index.html#sesión-01-introducción",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Introducción al curso y al pipeline.\nIr a la sesión"
+  },
+  {
+    "objectID": "index.html#sesión-02-adquisición-y-preprocesamiento",
+    "href": "index.html#sesión-02-adquisición-y-preprocesamiento",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Descarga, limpieza y métricas básicas.\nIr a la sesión"
+  },
+  {
+    "objectID": "index.html#sesión-03-modelado-básico",
+    "href": "index.html#sesión-03-modelado-básico",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "BoW, TF-IDF y modelos iniciales.\nIr a la sesión"
+  },
+  {
+    "objectID": "index.html#sesión-04-similitud-y-embeddings",
+    "href": "index.html#sesión-04-similitud-y-embeddings",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Embeddings, similitud y espacio vectorial.\nIr a la sesión"
+  },
+  {
+    "objectID": "index.html#recursos",
+    "href": "index.html#recursos",
+    "title": "Aplicaciones de NLP — Slides",
+    "section": "",
+    "text": "Código y datos: repositorio del curso\n\nPDFs de las presentaciones: disponibles en la carpeta de slides"
+  },
+  {
+    "objectID": "s00-generalidades.html",
+    "href": "s00-generalidades.html",
+    "title": "Generalidades de la clase",
+    "section": "",
+    "text": "La clase se impartirá de manera presencial en Mixcoac.\nEl horario es de 18:30 a 21:00.\n\nBreak de 19:40 a 19:50\nSalón 2.4\nLas clases se repartirán entre teóría, discusión y práctica\n\n\n\n\n\n\nTodo el contenido del curso se mostrará en el siguiente repositorio:\n\ngitlab.com/egobiernoytp/Clases/Ciencia-de-datos/aplicaciones-nlp-pp\n\nNecesitas una computadora para la clase, no tablet.\nLas tareas se entregarán y calificarán en canvas pero se desarrollarán en repositorios.\nLos anuncios generales se hacen en canvas.\nSi tienen dudas o comentarios a mi correo: villalobos_elena@tec.mx\n\n\n\n\n\nTrabajo en pares\nDesarrollarán sus tareas y/o proyectos en un repositorio donde practicarán los conceptos aprendidos en clase.\n\nLos componentes de la calificación incluyen:\n\n\n\nConcepto\nResponsabilidad\nPorcentaje\n\n\n\n\nTareas\nPares\n50\n\n\nExposiciones1\nPares\n20\n\n\nEvaluación intermedia\nIndividual\n15\n\n\nEvaluación final\nIndividual\n15\n\n\n\n\n\n\n\nEnfoque muy aplicado\nSupongo que quieres aprender\n\nAsistencia\nSi necesitas faltar avisar con anticipación\nNO se grabarán las clases\n\nNo teléfonos u otros dispositivos\n\nLaptop SÓLAMENTE para propósitos de la clase\n\nNO SE CALIFICARÁN TAREAS EXTEMPORÁNEAS\n\n\n\n\n\n\n\n\n\nIntroducción al procesamiento del lenguaje natural (NLP).\n\n¿Qué es NLP?\nPrincipales aplicaciones de NLP\nBreve historia del NLP\nHeurísticas - ML - DL\nAlcances y limitaciones actuales del NLP\n\nAdquisición de datos y limpieza de texto\n\nFuentes de datos textuales:\n\ndocumentos\nbases de datos\nAPIs\nweb scraping\n\nFormatos comunes (TXT, CSV, JSON, PDF)\nProblemas frecuentes en datos textuales:\n\nruido\ncodificación\nduplicados\ntextos incompletos\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPreprocesamiento de texto\n\nNormalización de texto: minúsculas, eliminación de signos, manejo de acentos\nTokenización\nStopwords\nStemming y lematización\nConsideraciones lingüísticas y de dominio\nCuándo no preprocesar demasiado\n\nModelado de texto básico\n\nN-gramas\n\nBag of Words\nN-gramas de palabras y caracteres\nVentajas y limitaciones\n\nEmbeddings\n\n¿Qué son?\nWord embeddings vs document embeddings\nSimilitud semántica\nUso de embeddings preentrenados\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLinkage de entidades\n\n¿Qué es entity linkage y por qué es relevante?\nIdentificación y normalización de entidades\nBloqueo\nMétodos basados en reglas y similitud\nMétricas de evaluación\nAmbigüedad y duplicados en texto\n\nModelado de texto con Machine Learning\n\nCategorización de texto\n\nClasificación supervisada\n\nTopic Modeling\n\nModelado no supervisado\nLimitaciones, supuestos y validación\n\nOtros modelos\n\nClustering de documentos\nRecuperación de información\n\nCasos híbridos supervisado / no supervisado\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvaluación, validación, implementación\n\nMétricas y limitaciones\nValidación humana y cualitativa\nAnálisis de errores\n\nTécnicas avanzadas: Deep Learning y LLMs enfoque práctico\n\nRedes neuronales para texto\nTransformers y self-attention\nModelos de lenguaje\nLLMs: capacidades y límites\nUso práctico de modelos preentrenados\n\nImplicaciones éticas y sociales del NLP\n\nSesgos en datos y modelos\nAlucinaciones y errores\nPrivacidad y uso responsable\nImpacto social y laboral\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClase\nTema\nFecha\nSede\n\n\n\n\n01\nIntroducción a NLP\n2026-01-14 Wed\nMixcoac\n\n\n02\nAdquisicion de datos y preprocesamiento\n2026-01-21 Wed\nMixcoac\n\n\n03\nModelado de texto básico y exploratorio\n2026-01-28 Wed\nMixcoac\n\n\n04\nLinkage de entidades\n2026-02-04 Wed\nMixcoac\n\n\n05\nCategorización de texto\n2026-02-11 Wed\nMixcoac\n\n\n06\nTopic modeling\n2026-02-18 Wed\nMixcoac\n\n\n07\nMidterm evaluation\n2026-02-25 Wed\nMixcoac\n\n\n08\nOtros modelos clásicos\n2026-03-04 Wed\nMixcoac\n\n\n09\nEvaluación, validación, implementación\n2026-03-11 Wed\nMixcoac\n\n\n10\nTécnicas avanzadas de NLP\n2026-03-18 Wed\nMixcoac\n\n\n11\nImplicaciones éticas\n2026-03-25 Wed\nMixcoac\n\n\n12\nEvaluación final\n2026-04-08 Wed\nMixcoac\n\n\n\n\n\n\n\n\n\n\n\n\nPasarme su usuario para el repositorio\nHacer pares\nCrear un su propio repositorio\nHacerme mantainer\nMandarme correo con los nombres de los integrantes (ASAP).\nSu repositorio debe de tener:\n\n.envrc\n.secrets con credenciales\n\nNUNCA SE SUBE AL REPOSITORIO\n\nconexión individual a la base de datos de several_db_\n\n\n\n\n\n\n\nUso de bucket\n\naws cli para almacenamiento de datos no estructurados\nuv para manejo de ambientes virtuales"
+  },
+  {
+    "objectID": "s00-generalidades.html#footnotes",
+    "href": "s00-generalidades.html#footnotes",
+    "title": "Generalidades de la clase",
+    "section": "Notas",
+    "text": "Notas\n\n\nAlgunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos.↩︎"
+  },
+  {
+    "objectID": "s01-introduccion.html",
+    "href": "s01-introduccion.html",
+    "title": "Introducción NLP",
+    "section": "",
+    "text": "Si las computadores solo pueden procesar datos binarios (0 y 1), ¿cómo hacemos que puedan representar y procesar el lenguaje humano?\nEl lenguaje natural es la principal forma de comunicarnos entre los seres humanos.\n\n\nÁrea de las ciencias computacionales que desarrolla métodos para analizar, modelar y entender el lenguaje humano. (Vajjala et al. 2020)\n\n\n\n\n\n\n\n\nTomado de Vajjala et al. (2020)\n\n\n\n\n\n\nText classification: Asignar texto a un conjunto conocido de categorías.\n\nSentiment analysis: Clasificación de texto según emociones u opiniones (positivo, negativo, neutral)\n\nTopic modeling: Descubrir estructuras temáticas de una gran colección de documentos.\nLanguage modeling: Predecir cuál será la siguiente palabra en una secuencia, dado el historial de palabras previas. El objetivo es aprender la probabilidad de que una secuencia de palabras ocurra en un idioma determinado.\n\nText and audio generation: Generación automática de texto o audio a partir de datos previos.\n\n\n\n\n\n\nMachine translation: Traducir texto de un idioma a otro sin intervención humana.\nSpeech recognition: Reconocer y transcribir lenguaje hablado, impulsado por deep learning (i.e., asistentes de voz).\n\nQuestion answering (QA): Dado un texto o una pregunta, generar una respuesta apropiada.\nText summarization: Leer documentos largos y generar resúmenes automáticos. Reduce el tiempo de lectura para los humanos (abogados, analistas de negocios, estudiantes, etc.) y facilita la selección de documentos relevantes.\nInformation retrieval: Encontrar documentos relevantes para una consulta del usuario dentro de una colección grande de textos (motores de búsqueda).\n\n\n\n\n\nChatbots: Sistemas que responden automáticamente a preguntas de los usuarios.\nText-to-speech (TTS) y and speech-to-text (STT): Conversión entre texto y audio.\nVoicebots: Agentes conversacionales basados en voz (construcción de sistemas de diálogo que pueden conversar en lenguaje humano) (antes limitados a respuestas cerradas; hoy más flexibles).\nInformation extraction: Extracción de información relevante en texto, como identificación de entidades (personas, organizaciones, fechas) y relaciones entre ellas.\n\n\n\n\n\n\n\n\n\nTomado de Vajjala et al. (2020)\n\n\n\nconstrucción de sistemas de diálogo\nMuchas de estas tareas clásicas hoy se resuelven con el mismo tipo de modelo: modelos de lenguaje entrenados a gran escala.\n\n\n\n\n\n\n1950: Test de Turing. Evaluación de si una máquina puede mostrar un comportamiento indistinguible del humano.\n\n\n\n\nTomado de Wikipedia 14 de enero del 2016\n\n\n\n\n\n\n1954: Experimento de traducción automática de la Universidad de Georgetown y IBM (ruso → inglés).\n1966: Reporte ALPAC concluye que la traducción automática era cara, lenta y menos precisa que la humana.\nDécada de 1980: Regreso a enfoques basados en reglas, apoyados por mayor poder computacional.\nDécada de 1990: Transición de la academia a la industria; primeras aplicaciones comerciales de reconocimiento de voz y traducción automática.\n2010: Uso de redes neuronales profundas para tareas de NLP (por ejemplo, LSTM).\n\n\n\n\n\n\n\n2014: Popularización de asistentes de voz (voicebots).\n2016: Traducción automática neuronal a gran escala.\n2018: Modelos de lenguaje preentrenados (por ejemplo, BERT).\n2019: Modelos generativos basados en transformers (GPT-2).\n2020: Modelos de lenguaje a gran escala (GPT-3).\n\n\n\n\n\n\nAmbigüedad: El lenguaje suele tener múltiples interpretaciones. Lo que es trivial para una persona puede ser difícil para un modelo.\n\n¿Cómo están emparentadas Maria y Susana?\n\nSentido común: Los humanos usamos conocimiento implícito del mundo para entender el lenguaje. El reto en NLP es cómo representar ese conocimiento en un modelo computacional.\nCreatividad y variabilidad: El lenguaje es creativo, flexible y cambiante. Enseñar creatividad a una máquina sigue siendo un problema abierto.\nDiversidad entre idiomas: No existe un mapeo directo entre idiomas. Una solución que funciona para un idioma puede no funcionar para otro, lo que obliga a construir modelos multilingües o soluciones específicas por idioma.\n\n\n- Maria y Susana son hermanas\n- Maria y Susana son madres\nA solution that works for one language might not work at all for another language. This means that one either builds a solution that is language agnos‐ tic or that one needs to build separate solutions for each language. While the first one is conceptually very hard, the other is laborious and time intensive.\n\n\n\n\n\nBasadas en reglas o heurísticos: Reglas creadas manualmente por expertos (lingüistas, especialistas del dominio). Suelen tener buen desempeño en casos muy específicos, pero no generalizan bien y escalan mal.\nMachine learning tradicional: Enfoques estadísticos basados en datos y características diseñadas manualmente.\nRedes neuronales: Aprenden automáticamente representaciones del lenguaje. Requieren grandes volúmenes de datos y poder computacional, pero suelen generalizar mejor.\n\n\n\n\n\nTomado de Vajjala et al. (2020)\n\n\n\n\n\n\n\n\nDependencia de datos: Los modelos de deep learning requieren grandes volúmenes de datos. Con conjuntos pequeños tienden a sobreajustarse y a generalizar mal.\nAdaptación de dominio: Los modelos entrenados en un dominio (por ejemplo, noticias) no siempre funcionan bien en otro (por ejemplo, textos legales o médicos) sin reentrenamiento.\nFalta de interpretabilidad: A diferencia de visión por computadora, donde existen técnicas bien establecidas para interpretar modelos, en NLP estas herramientas aún son limitadas.\n\n\n\n\n\n\n\n\nSentido común y razonamiento: Aunque los modelos actuales pueden obtener buenos resultados en general, siguen teniendo dificultades para razonar lógicamente y aplicar conocimiento del mundo real.\nCosto computacional: Entrenar y desplegar modelos es costoso en términos de tiempo, datos y recursos computacionales (por ejemplo, GPUs).\nValidación: La evaluación de modelos de NLP es compleja, especialmente en tareas no supervisadas. Las métricas disponibles no siempre reflejan la calidad real de los resultados ni permiten determinar con claridad si un modelo está funcionando bien o mal.\n\n\n\n\n\n\n\n\n\n\nTomado de Vajjala et al. (2020)\n\n\n\nY no siempre el costo vale la pena, comparado con tareas"
+  },
+  {
+    "objectID": "s01-introduccion.html#footnotes",
+    "href": "s01-introduccion.html#footnotes",
+    "title": "Introducción NLP",
+    "section": "Notas",
+    "text": "Notas\n\n\nTomado de Patel y Arasanipalai (2021)↩︎"
   }
 ]

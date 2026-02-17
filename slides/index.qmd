@@ -1,0 +1,72 @@
+---
+title: "Aplicaciones de NLP — Slides"
+format: 
+  html:
+    theme: cosmo
+    toc: false
+---
+
+# Aplicaciones de NLP
+
+Material de clase — presentaciones por sesión.
+
+Selecciona la lección que quieras abrir:
+
+---
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+
+## 📘 Sesión 00 · Generalidades
+Conceptos base, panorama y motivación.
+
+[Ir a la sesión](s00-generalidades.html){.btn .btn-primary}
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+## 🚀 Sesión 01 · Introducción
+Introducción al curso y al pipeline.
+
+[Ir a la sesión](s01-introduccion.html){.btn .btn-primary}
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+## 🧹 Sesión 02 · Adquisición y preprocesamiento
+Descarga, limpieza y métricas básicas.
+
+[Ir a la sesión](s02-adquisicion-preprocesamiento.html){.btn .btn-primary}
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+## 🤖 Sesión 03 · Modelado básico
+BoW, TF-IDF y modelos iniciales.
+
+[Ir a la sesión](s03-modelado-basico.html){.btn .btn-primary}
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+## 🔎 Sesión 04 · Similitud y embeddings
+Embeddings, similitud y espacio vectorial.
+
+[Ir a la sesión](s04-similitud-embeddings.html){.btn .btn-primary}
+
+:::
+
+:::
+
+---
+
+## 📂 Recursos
+
+- Código y datos: repositorio del curso  
+- PDFs de las presentaciones: disponibles en la carpeta de slides
+
