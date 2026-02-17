@@ -802,7 +802,7 @@
     "href": "s03-modelado-basico.html#bm25",
     "title": "Modelado de texto básico",
     "section": "BM25",
-    "text": "BM25\nBest Matching 25\n\nEvolución de TF-IDF diseñada para motores de búsqueda modernos\nUsado ampliamente en sistemas de recuperación de información\n\nMejoras sobre TF-IDF\n\nManeja mejor documentos largos (normaliza por longitud del documento)\nSaturación de frecuencia: límite superior para palabras muy repetidas (evita que una palabra repetida muchas veces explote el score)\nIntroduce parámetros ajustables para controlar el comportamiento\n\n\\(k \\aprox 1.2-2.0\\) controla la saturación TF\n\\(b \\approx 0.75\\) controla penalización por longitud"
+    "text": "BM25\nBest Matching 25\n\nEvolución de TF-IDF diseñada para motores de búsqueda modernos\nUsado ampliamente en sistemas de recuperación de información\n\nMejoras sobre TF-IDF\n\nManeja mejor documentos largos (normaliza por longitud del documento)\nSaturación de frecuencia: límite superior para palabras muy repetidas (evita que una palabra repetida muchas veces explote el score)\nIntroduce parámetros ajustables para controlar el comportamiento\n\n\\(k \\approx 1.2-2.0\\) controla la saturación TF\n\\(b \\approx 0.75\\) controla penalización por longitud"
   },
   {
     "objectID": "s03-modelado-basico.html#similitud-de-jaccard",
@@ -1390,7 +1390,7 @@
     "href": "s04-similitud-embeddings.html#word2vec-2013",
     "title": "Embeddings y similitud semántica",
     "section": "Word2Vec (2013)",
-    "text": "Word2Vec (2013)\nDos arquitecturas principales\nSkip-gram: Predice palabras del contexto dada una palabra central - Entrada: “gato” → Salida: “el”, “come”, “pescado”\nCBOW (Continuous Bag of Words): Predice palabra central dado el contexto - Entrada: “el”, “come”, “pescado” → Salida: “gato”\nCaracterística clave\nCaptura relaciones semánticas mediante aritmética vectorial: - rey - hombre + mujer ≈ reina - París - Francia + Italia ≈ Roma"
+    "text": "Word2Vec (2013)\nDos arquitecturas principales\nSkip-gram: Predice palabras del contexto dada una palabra central - Entrada: “gato” → Salida: “el”, “come”, “pescado”\nCBOW (Continuous Bag of Words): Predice palabra central dado el contexto - Entrada: “el”, “come”, “pescado” → Salida: “gato”\nCaracterística clave\nCaptura relaciones semánticas mediante aritmética vectorial:\n\nrey - hombre + mujer ≈ reina\nParís - Francia + Italia ≈ Roma"
   },
   {
     "objectID": "s04-similitud-embeddings.html#glove-2014",
@@ -1404,7 +1404,7 @@
     "href": "s04-similitud-embeddings.html#fasttext-2017",
     "title": "Embeddings y similitud semántica",
     "section": "FastText (2017)",
-    "text": "FastText (2017)\nEmbeddings a nivel de sub-palabras\n\nDescompone palabras en n-gramas de caracteres\nEjemplo: “jugando” → &lt;ju, jug, uga, gan, and, ndo, do&gt;\n\nVentajas\n\nManeja palabras desconocidas: Genera embeddings para palabras no vistas en entrenamiento\nCaptura morfología: “jugar”, “jugador”, “jugando” comparten sub-palabras comunes\nIdiomas con morfología rica: Excelente para español, alemán, turco\n\nIdeal para: Textos con errores tipográficos, neologismos, o lenguaje informal"
+    "text": "FastText (2017)\nEmbeddings a nivel de sub-palabras\n\nDescompone palabras en n-gramas de caracteres\nEjemplo: “jugando” → &lt;ju, jug, uga, gan, and, ndo, do&gt;\n\nVentajas\n\nManeja palabras desconocidas: Genera embeddings para palabras no vistas en entrenamiento\nCaptura morfología: “jugar”, “jugador”, “jugando” comparten sub-palabras comunes\nIdiomas con morfología rica: Excelente para español, alemán, turco\n\nIdeal para: Textos con errores tipográficos, neologismos, o lenguaje informal\n\nMuy usado en:\n\nsimilitud\nclustering\nbúsqueda semántica\nLos embeddings son vectores densos\nDimensiones aprendidas\nCapturar contexto y significado\n\n\nEmbedding modernos\n\nMás utilizados para similitud semántica\nSentence-BERT (SBERT)\nBasado en BERT\nEmbeddings a nivel frase/documento\n\n\n\nCosine similarity sobre n-gramas\nRepresentas texto con:\ncharacter n-grams\nword n-grams\nLuego coseno\nMás robusto que Levenshtein Menos semántico que embeddings\nJaccard sobre n-gramas\nMuy común en:\nnear-duplicate detection\nfuzzy matching"
   },
   {
     "objectID": "s04-similitud-embeddings.html#lsa-1",
@@ -1412,5 +1412,54 @@
     "title": "Embeddings y similitud semántica",
     "section": "LSA",
     "text": "LSA\nVentajas\n\nEncuentra sinónimos y términos relacionados\nAgrupa documentos similares aunque usen palabras diferentes\nReduce ruido y captura el “significado” subyacente\n\nLimitaciones\n\nDifícil de interpretar las dimensiones latentes\nComputacionalmente costoso para corpus grandes\nNo maneja bien polisemia (múltiples significados de una palabra)"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#vsm",
+    "href": "s04-similitud-embeddings.html#vsm",
+    "title": "Embeddings y similitud semántica",
+    "section": "VSM",
+    "text": "VSM\n\nPara trabajar con cadenas de texto, el texto debe de convertirse en una forma matemática.\nVSM (Vector Space Model): modelo algebráico simple que representa cualquier unidad de texto.\nSe usa para:\n\nInformation retrival\nScoring de documentos\nClasificción\nDocument clustering\n\nModelo matemático que representa unidades de texto como vectores."
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#similitud-del-coseno",
+    "href": "s04-similitud-embeddings.html#similitud-del-coseno",
+    "title": "Embeddings y similitud semántica",
+    "section": "Similitud del coseno",
+    "text": "Similitud del coseno\n\nLa manera más común de ver qué tan similares son dos cadenas de texto, es con la similitud coseno.\nEl coseno de el ángulo entre sus vectores correspondientes\nTambién se utiliza la distancia Euclideana entre vectores para captar similitud\n\nSimilitud del coseno\nMide el ángulo entre dos vectores (rango: -1 a 1)\n\\[\\text{similitud}(\\mathbf{a}, \\mathbf{b}) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{||\\mathbf{a}|| \\cdot ||\\mathbf{b}||} = \\cos(\\theta)\\]\n\n1: Vectores idénticos (muy similares)\n0: Vectores ortogonales (sin relación)\n-1: Vectores opuestos\n\nAplicación\nPermite encontrar documentos, palabras o frases más relevantes a una consulta"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#distributed-similarity",
+    "href": "s04-similitud-embeddings.html#distributed-similarity",
+    "title": "Embeddings y similitud semántica",
+    "section": "Distributed similarity",
+    "text": "Distributed similarity\n\nDistributional similarity: El significado de la palabra puede entenderse del contexto desde el que aparece.\nConnotación, el significado se define por su contexto.\nDenotación, “NLP rocks”, el signfificado literal es piedras pero"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#distributional-hypothesis",
+    "href": "s04-similitud-embeddings.html#distributional-hypothesis",
+    "title": "Embeddings y similitud semántica",
+    "section": "Distributional hypothesis",
+    "text": "Distributional hypothesis\n\nLa hipótesis de que las palabras pueden ocurrir en contextos similares pueden tener signficados similares.\nPerro y gato ocurren en contextos similares.\nPor lo que deben de tener una similitud muy fuerte entre estas palabras.\nSi una palabra está representada por su vector, entonces dos palabras que ocurren frecuentemente en el mismo contexto, entonces sus vectores deben de estar cerca unas de otras."
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#distributional-representation",
+    "href": "s04-similitud-embeddings.html#distributional-representation",
+    "title": "Embeddings y similitud semántica",
+    "section": "Distributional representation",
+    "text": "Distributional representation\n\nEsto se refiere a los esquemas de representación que se obtienen basados en la distribución de palabras del contexto en el cual las palabras aparece.\nSe basan en distributional hyphesis.\nLa propierdad de distribución se induce del contexto (vecindad textual).\nEstas representaciones usualmente son vectores multidimensionales que representan palabras.\nLos vectores se obtienen de la matris de co-ocurrencia que captura co-ocurrencia de las palabras y el contexto.\nLa dimensión de esta matriz se hace equivalente a el tamaño del corpus.\nbag of words, bag of n-grams, y TF-IDF—all fall"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#distributed-representation",
+    "href": "s04-similitud-embeddings.html#distributed-representation",
+    "title": "Embeddings y similitud semántica",
+    "section": "Distributed representation",
+    "text": "Distributed representation\n\nLas distributional representations son multidimensionales y esparsas.\n\nLo que las hace ineficiencies y hampers learning.\n\nSe hace una compresión de dimensionalidad.\n\nResulta en vectores compactos (pocas dimensiones) y densas"
+  },
+  {
+    "objectID": "s04-similitud-embeddings.html#word-embeddings",
+    "href": "s04-similitud-embeddings.html#word-embeddings",
+    "title": "Embeddings y similitud semántica",
+    "section": "Word embeddings",
+    "text": "Word embeddings"
   }
 ]

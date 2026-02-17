@@ -363,12 +363,12 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
     </div>
 </div>
 
-  <p class="date">11 de febrero de 2026</p>
+  <p class="date">17 de febrero de 2026</p>
 </section>
 <section>
 <section id="embeddings" class="title-slide slide level1 center" data-background-color="#fdede8">
 <h1>Embeddings</h1>
-<p>¿Cómo describirían la palabra Olímpicos con solo números?</p>
+<p>¿Cómo describirían la palabra <strong>Olímpicos</strong> con solo números?</p>
 <ul>
 <li>Problema de medición</li>
 </ul>
@@ -688,6 +688,92 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <li>Palabras con significados similares → vectores cercanos en el espacio</li>
 </ul>
 </section>
+<section id="vsm" class="slide level2">
+<h2>VSM</h2>
+<ul>
+<li>Para trabajar con cadenas de texto, el texto debe de convertirse en una forma matemática.</li>
+<li>VSM (Vector Space Model): modelo algebráico simple que representa cualquier unidad de texto.</li>
+<li>Se usa para:
+<ul>
+<li>Information retrival</li>
+<li>Scoring de documentos</li>
+<li>Clasificción</li>
+<li>Document clustering</li>
+</ul></li>
+<li>Modelo matemático que representa unidades de texto como vectores.</li>
+</ul>
+</section>
+<section id="similitud-del-coseno" class="slide level2">
+<h2>Similitud del coseno</h2>
+<ul>
+<li>La manera más común de ver qué tan similares son dos cadenas de texto, es con la similitud coseno.</li>
+<li>El coseno de el ángulo entre sus vectores correspondientes</li>
+<li>También se utiliza la distancia Euclideana entre vectores para captar similitud</li>
+</ul>
+<h3 id="similitud-del-coseno-1">Similitud del coseno</h3>
+<p>Mide el ángulo entre dos vectores (rango: -1 a 1)</p>
+<p><span class="math display">\[\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)\]</span></p>
+<ul>
+<li><strong>1</strong>: Vectores idénticos (muy similares)</li>
+<li><strong>0</strong>: Vectores ortogonales (sin relación)</li>
+<li><strong>-1</strong>: Vectores opuestos</li>
+</ul>
+<h3 id="aplicación">Aplicación</h3>
+<p>Permite encontrar documentos, palabras o frases más relevantes a una consulta</p>
+</section></section>
+<section>
+<section id="distributed-representations" class="title-slide slide level1 center">
+<h1>Distributed representations</h1>
+
+</section>
+<section id="distributed-similarity" class="slide level2">
+<h2>Distributed similarity</h2>
+<ul>
+<li>Distributional similarity: El significado de la palabra puede entenderse del contexto desde el que aparece.</li>
+<li>Connotación, el significado se define por su contexto.</li>
+<li>Denotación, “NLP rocks”, el signfificado literal es piedras pero</li>
+</ul>
+</section>
+<section id="distributional-hypothesis" class="slide level2">
+<h2>Distributional hypothesis</h2>
+<ul>
+<li>La hipótesis de que las palabras pueden ocurrir en contextos similares pueden tener signficados similares.</li>
+<li>Perro y gato ocurren en contextos similares.</li>
+<li>Por lo que deben de tener una similitud muy fuerte entre estas palabras.</li>
+<li>Si una palabra está representada por su vector, entonces dos palabras que ocurren frecuentemente en el mismo contexto, entonces sus vectores deben de estar cerca unas de otras.</li>
+</ul>
+</section>
+<section id="distributional-representation" class="slide level2">
+<h2>Distributional representation</h2>
+<ul>
+<li>Esto se refiere a los esquemas de representación que se obtienen basados en la distribución de palabras del contexto en el cual las palabras aparece.</li>
+<li>Se basan en distributional hyphesis.</li>
+<li>La propierdad de distribución se induce del contexto (vecindad textual).</li>
+<li>Estas representaciones usualmente son vectores multidimensionales que representan palabras.</li>
+<li>Los vectores se obtienen de la matris de co-ocurrencia que captura co-ocurrencia de las palabras y el contexto.</li>
+<li>La dimensión de esta matriz se hace equivalente a el tamaño del corpus.</li>
+<li>bag of words, bag of n-grams, y TF-IDF—all fall</li>
+</ul>
+</section>
+<section id="distributed-representation" class="slide level2">
+<h2>Distributed representation</h2>
+<ul>
+<li>Las distributional representations son multidimensionales y esparsas.
+<ul>
+<li>Lo que las hace ineficiencies y hampers learning.</li>
+</ul></li>
+<li>Se hace una compresión de dimensionalidad.
+<ul>
+<li>Resulta en vectores compactos (pocas dimensiones) y densas</li>
+</ul></li>
+</ul>
+</section>
+<section id="word-embeddings" class="slide level2">
+<h2>Word embeddings</h2>
+<ul>
+<li></li>
+</ul>
+</section>
 <section id="modelos-clásicos-de-embeddings" class="slide level2">
 <h2>Modelos Clásicos de Embeddings</h2>
 <h3 id="embeddings-estáticos-una-representación-por-palabra">Embeddings estáticos (una representación por palabra)</h3>
@@ -703,7 +789,11 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <p><strong>Skip-gram</strong>: Predice palabras del contexto dada una palabra central - Entrada: “gato” → Salida: “el”, “come”, “pescado”</p>
 <p><strong>CBOW</strong> (Continuous Bag of Words): Predice palabra central dado el contexto - Entrada: “el”, “come”, “pescado” → Salida: “gato”</p>
 <h3 id="característica-clave">Característica clave</h3>
-<p>Captura <strong>relaciones semánticas</strong> mediante aritmética vectorial: - rey - hombre + mujer ≈ reina - París - Francia + Italia ≈ Roma</p>
+<p>Captura <strong>relaciones semánticas</strong> mediante aritmética vectorial:</p>
+<ul>
+<li>rey - hombre + mujer ≈ reina</li>
+<li>París - Francia + Italia ≈ Roma</li>
+</ul>
 </section>
 <section id="glove-2014" class="slide level2">
 <h2>GloVe (2014)</h2>
@@ -731,19 +821,6 @@ Elena Villalobos Nolasco <a href="https://orcid.org/0009-0005-6389-291X" class="
 <li><strong>Idiomas con morfología rica</strong>: Excelente para español, alemán, turco</li>
 </ol>
 <p><strong>Ideal para</strong>: Textos con errores tipográficos, neologismos, o lenguaje informal</p>
-</section>
-<section id="similitud-semántica" class="slide level2">
-<h2>Similitud Semántica</h2>
-<h3 id="similitud-del-coseno">Similitud del coseno</h3>
-<p>Mide el ángulo entre dos vectores (rango: -1 a 1)</p>
-<p><span class="math display">\[\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)\]</span></p>
-<ul>
-<li><strong>1</strong>: Vectores idénticos (muy similares)</li>
-<li><strong>0</strong>: Vectores ortogonales (sin relación)</li>
-<li><strong>-1</strong>: Vectores opuestos</li>
-</ul>
-<h3 id="aplicación">Aplicación</h3>
-<p>Permite encontrar documentos, palabras o frases más relevantes a una consulta</p>
 <aside class="notes">
 <p>Muy usado en:</p>
 <ul>

@@ -24,7 +24,7 @@ bibliography: references.bib
 # Embeddings {background-color="#fdede8"}
 
 
-¿Cómo describirían la palabra Olímpicos con solo números?
+¿Cómo describirían la palabra **Olímpicos** con solo números?
 
 - Problema de medición
 
@@ -261,6 +261,77 @@ LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día
 	- típicamente 100-768 dimensiones
 - Palabras con significados similares → vectores cercanos en el espacio
 
+
+## VSM
+
+- Para trabajar con cadenas de texto, el texto debe de convertirse en una forma matemática.
+- VSM (Vector Space Model): modelo algebráico simple que representa cualquier unidad de texto. 
+- Se usa para:
+	- Information retrival
+	- Scoring de documentos
+	- Clasificción
+	- Document clustering
+- Modelo matemático que representa unidades de texto como vectores. 
+
+
+## Similitud del coseno
+
+- La manera más común de ver qué tan similares son dos cadenas de texto, es con la similitud coseno.
+- El coseno de el ángulo entre sus vectores correspondientes
+- También se utiliza la distancia Euclideana entre vectores para captar similitud
+
+### Similitud del coseno
+Mide el ángulo entre dos vectores (rango: -1 a 1)
+
+$$\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)$$
+
+- **1**: Vectores idénticos (muy similares)
+- **0**: Vectores ortogonales (sin relación)
+- **-1**: Vectores opuestos
+
+### Aplicación
+Permite encontrar documentos, palabras o frases más relevantes a una consulta
+
+
+
+# Distributed representations
+
+## Distributed similarity
+
+- Distributional similarity: El significado de la palabra puede entenderse del contexto desde el que aparece. 
+- Connotación, el significado se define por su contexto.
+- Denotación, "NLP rocks", el signfificado literal es piedras pero 
+
+## Distributional hypothesis
+
+- La hipótesis de que las palabras pueden ocurrir en contextos similares pueden tener signficados similares. 
+- Perro y gato ocurren en contextos similares. 
+- Por lo que deben de tener una similitud muy fuerte entre estas palabras.
+- Si una palabra está representada por su vector, entonces dos palabras que ocurren frecuentemente en el mismo contexto, 
+entonces sus vectores deben de estar cerca unas de otras. 
+
+## Distributional representation
+
+- Esto se refiere a los esquemas de representación que se obtienen basados en la distribución de palabras del contexto en el cual las palabras aparece. 
+- Se basan en distributional hyphesis. 
+- La propierdad de distribución se induce del contexto (vecindad textual).
+- Estas representaciones usualmente son vectores multidimensionales que representan palabras. 
+- Los vectores se obtienen de la matris de co-ocurrencia que captura co-ocurrencia de las palabras y el contexto. 
+- La dimensión de esta matriz se hace equivalente a el tamaño del corpus. 
+- bag of words, bag of n-grams, y TF-IDF—all fall
+
+## Distributed representation
+
+- Las distributional representations son multidimensionales y esparsas. 
+	- Lo que las hace ineficiencies y hampers learning. 
+- Se hace una compresión de dimensionalidad.
+	- Resulta en vectores compactos (pocas dimensiones) y densas
+
+
+## Word embeddings
+
+- 
+
 ## Modelos Clásicos de Embeddings
 
 ### Embeddings estáticos (una representación por palabra)
@@ -282,6 +353,7 @@ LSA fue uno de los primeros métodos en capturar semántica latente. Hoy en día
 
 ### Característica clave
 Captura **relaciones semánticas** mediante aritmética vectorial:
+
 - rey - hombre + mujer ≈ reina
 - París - Francia + Italia ≈ Roma
 
@@ -313,20 +385,6 @@ Aprovecha información estadística de **todo el corpus** simultáneamente, no s
 3. **Idiomas con morfología rica**: Excelente para español, alemán, turco
 
 **Ideal para**: Textos con errores tipográficos, neologismos, o lenguaje informal
-
-## Similitud Semántica
-
-### Similitud del coseno
-Mide el ángulo entre dos vectores (rango: -1 a 1)
-
-$$\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)$$
-
-- **1**: Vectores idénticos (muy similares)
-- **0**: Vectores ortogonales (sin relación)
-- **-1**: Vectores opuestos
-
-### Aplicación
-Permite encontrar documentos, palabras o frases más relevantes a una consulta
 
 
 :::{.notes}

@@ -1,0 +1,18 @@
+image: registry.gitlab.com/quarto-forge/docker/polyglot:latest
+
+cache:
+  paths:
+    - slides/.quarto/
+    - slides/_freeze/
+
+pages:
+  script:
+    - cd slides
+    - quarto render .
+    - mv _site ../public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+

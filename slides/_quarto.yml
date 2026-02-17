@@ -1,20 +1,37 @@
 project:
   type: website
+
+website:
+  title: "Aplicaciones NLP (clase)"
+  navbar:
+    left:
+      - text: "Inicio"
+        href: index.html
+      - text: "Lecciones"
+        menu:
+          - text: "00 · Generalidades"
+            href: s00-generalidades.html
+          - text: "01 · Introducción"
+            href: s01-introduccion.html
+          - text: "02 · Adquisición y preprocesamiento"
+            href: s02-adquisicion-preprocesamiento.html
+          - text: "03 · Modelado básico"
+            href: s03-modelado-basico.html
+          - text: "04 · Similitud y embeddings"
+            href: s04-similitud-embeddings.html
+
 format:
   revealjs:
     theme: white
-    highlight-style: ayu       # esquema de color del código
-    code-block-border-left: "#ecbb9a"   # línea de color pastel a la izquierda
-    code-overflow: wrap        # ajusta líneas largas
+    highlight-style: ayu
+    code-block-border-left: "#ecbb9a"
+    code-overflow: wrap
 
 lang: es-MX
 
 execute:
   echo: false
   warning: false
-  freeze: auto  # re-render only when source changes
+  freeze: auto
   cache: true
-
-#    css: custom.css
-
 
