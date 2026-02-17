@@ -1,6 +1,6 @@
 ---
 title: Generalidades de la clase
-subtitle: "Clase 01"
+subtitle: "Material 00"
 format: clean-revealjs
 html-math-method:
   method: mathjax
@@ -20,7 +20,7 @@ execute:
 bibliography: references.bib
 ---
 
-# ¡Bienvenidos! {background-color="#fdede8"}
+# ¡Bienvenidxs! {background-color="#fdede8"}
 
 ## Salón, fechas y horario de clase:
 
@@ -200,18 +200,18 @@ Los componentes de la calificación incluyen:
 
 | Clase | Tema                                          | Fecha            | Sede     |
 | ----- | --------------------------------------------- | ---------------- | -------- |
-| 01    | Introducción a NLP                            | 2026-01-14 Wed   | Mixcoac  |
-| 02    | Adquisicion de datos y preprocesamiento       | 2026-01-21 Wed   | Mixcoac  |
-| 03    | Modelado de texto básico y exploratorio       | 2026-01-28 Wed   | Mixcoac  |
-| 04    | Linkage de entidades                          | 2026-02-04 Wed   | Mixcoac  |
-| 05    | Categorización de texto                       | 2026-02-11 Wed   | Mixcoac  |
-| 06    | Topic modeling                                | 2026-02-18 Wed   | Mixcoac  |
-| 07    | Midterm evaluation                            | 2026-02-25 Wed   | Mixcoac  |
-| 08    | Otros modelos clásicos                        | 2026-03-04 Wed   | Mixcoac  |
-| 09    | Evaluación, validación, implementación        | 2026-03-11 Wed   | Mixcoac  |
-| 10    | Técnicas avanzadas de NLP                     | 2026-03-18 Wed   | Mixcoac  |
-| 11    | Implicaciones éticas                          | 2026-03-25 Wed   | Mixcoac  |
-| 12    | Evaluación final                              | 2026-04-08 Wed   | Mixcoac  |
+| 01    | Introducción a NLP                            | [2026-01-14 Wed] | Mixcoac  |
+| 02    | Adquisicion de datos                          | [2026-01-21 Wed] | Mixcoac  |
+| 03    | Preprocesamiento                              | [2026-01-28 Wed] | Mixcoac  |
+| 04    | Modelado de texto básico 1                    | [2026-02-04 Wed] | Mixcoac  |
+| 05    | Modelado de texto básico 2                    | [2026-02-11 Wed] | Mixcoac  |
+| 06    | Embeddings y similitud semántica              | [2026-02-18 Wed] | Mixcoac  |
+| 07    | Modelado de texto con Machine Learning        | [2026-02-25 Wed] | Mixcoac  |
+| 08    | Evaluación, validación, implementación        | [2026-03-04 Wed] | Mixcoac  |
+| 09    | Linkage de entidades                          | [2026-03-11 Wed] | Mixcoac  |
+| 10    | Técnicas avanzadas de NLP                     | [2026-03-18 Wed] | Mixcoac  |
+| 11    | Implicaciones éticas                          | [2026-03-25 Wed] | Mixcoac  |
+| 12    | Evaluación final                              | [2026-04-08 Wed] | Mixcoac  |
 
 
 :::
