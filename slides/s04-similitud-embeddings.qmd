@@ -1,6 +1,6 @@
 ---
 title: Embeddings y similitud semántica
-subtitle: "Clase 05"
+subtitle: "Material 04"
 format: clean-revealjs
 html-math-method:
   method: mathjax

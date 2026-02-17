@@ -1,6 +1,6 @@
 ---
-title: Adquisión de datos, limpieza y preprocesamiento de texto
-subtitle: "Clase 02"
+title: Adquisión de datos y preprocesamiento de texto
+subtitle: "Material 02"
 format: clean-revealjs
 html-math-method:
   method: mathjax
@@ -21,7 +21,7 @@ bibliography: references.bib
 ---
 
 
-# Adquisición de datos y limpieza de texto {background-color="#fdede8"}
+# Adquisición de datos {background-color="#fdede8"}
 
 
 ## Fuentes de datos de texto

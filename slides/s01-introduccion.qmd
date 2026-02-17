@@ -1,6 +1,6 @@
 ---
 title: Introducción NLP
-subtitle: "Clase 01"
+subtitle: "Material 01"
 format: clean-revealjs
 html-math-method:
   method: mathjax

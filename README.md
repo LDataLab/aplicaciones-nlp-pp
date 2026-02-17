@@ -6,6 +6,10 @@
 
 - Otoño 2025.
 
+## Para ver las slides del curso: 
+
+- [Página web del curso aplicaciones-nlp-pp](https://aplicaciones-nlp-pp-7f8220.gitlab.io)
+
 ## Generalidades de la clase: 
 
 - Se impartirá de manera presencial en Mixcoac.
@@ -25,14 +29,14 @@
 	- Breve historia del NLP
 	- Heurísticas - ML - DL
 	- Alcances y limitaciones actuales del NLP
+    - Pipeline
 
-2. Adquisición de datos y limpieza de texto
+2. Adquisición de datos y preprocesamiento de texto
 	- Fuentes de datos textuales:
 		- documentos
 		- bases de datos
 		- APIs
-		- web scraping
-	- Formatos comunes (TXT, CSV, JSON, PDF)
+		- Web Scraping
 	- Problemas frecuentes en datos textuales:
 		- ruido
 		- codificación
@@ -40,32 +44,46 @@
 		- textos incompletos
 
 3. Preprocesamiento de texto
-	- Normalización de texto: minúsculas, eliminación de signos, manejo de acentos
-	- Tokenización
-	- Stopwords
-	- Stemming y lematización
+    - Limpieza
+        - Expresiones regulares
+        - Codificación de texto
+    - Normalización de texto: minúsculas, eliminación de signos, manejo de acentos
+    - Preprocesamiento
+    	- Stopwords
+    	- Stemming y lematización
+        - Tokenización
 	- Consideraciones lingüísticas y de dominio
 	- Cuándo no preprocesar demasiado
 
-4. Modelado de texto básico
-	- N-gramas
+4. Modelado de texto básico 
+    - Exploración de cadenas de texto
+    - Tareas y modelos básicos
+        - Corrección de *spelling*
+        - NER
+    	- N-gramas
 		- Bag of Words
-		- N-gramas de palabras y caracteres
+		- TF-IDF
+        - BM25 
 		- Ventajas y limitaciones
 		- Casos de uso prácticos
+    - Similitudes para cadenas de texto
+        - Jaccard
+        - Distancia de Levenshtein
+        - Trigramas
+        - Jaro-Winkler
+    
+5. Embeddings y similitud semántica   
 	- Embeddings
 		- ¿Qué son?
-		- Word embeddings vs document embeddings
-		- Similitud semántica
-		- Uso de embeddings preentrenados
-
-5. Linkage de entidades
-	- ¿Qué es entity linkage y por qué es relevante?
-	- Identificación y normalización de entidades
-	- Bloqueo
-	- Métodos basados en reglas y similitud
-	- Métricas de evaluación
-	- Ambigüedad y duplicados en texto
+    - VSM
+    - LSA 
+	- Similitud semántica
+    - Distributed representations
+	- Uso de embeddings preentrenados
+    - Modelos clásicos de embeddings
+        - Word2Vec
+        - GloVe
+        - FastText  
 
 6. Modelado de texto con Machine Learning
 	-  Categorización de texto
@@ -78,19 +96,27 @@
 		- Recuperación de información
 	- Casos híbridos supervisado / no supervisado
 
-7. Evaluación, validación, implementación
+7. Linkage de entidades
+	- ¿Qué es entity linkage y por qué es relevante?
+	- Identificación y normalización de entidades
+	- Bloqueo
+	- Métodos basados en reglas y similitud
+	- Métricas de evaluación
+	- Ambigüedad y duplicados en texto
+
+8. Evaluación, validación, implementación
 	- Métricas y limitaciones
 	- Validación humana y cualitativa
 	- Análisis de errores
 
-8. Técnicas avanzadas: Deep Learning y LLMs enfoque práctico
+9. Técnicas avanzadas: Deep Learning y LLMs enfoque práctico
 	- Redes neuronales para texto
 	- Transformers y self-attention
 	- Modelos de lenguaje
 	- LLMs: capacidades y límites
-	- Uso práctico de modelos preentrenados
+    - Uso práctico de modelos preentrenados
 
-9. Implicaciones éticas y sociales del NLP
+10. Implicaciones éticas y sociales del NLP
 	- Sesgos en datos y modelos
 	- Alucinaciones y errores
 	- Privacidad y uso responsable
@@ -101,14 +127,14 @@
 | Clase | Tema                                          | Fecha            | Sede     |
 | ----- | --------------------------------------------- | ---------------- | -------- |
 | 01    | Introducción a NLP                            | [2026-01-14 Wed] | Mixcoac  |
-| 02    | Adquisicion de datos y preprocesamiento       | [2026-01-21 Wed] | Mixcoac  |
-| 03    | Modelado de texto básico y exploratorio       | [2026-01-28 Wed] | Mixcoac  |
-| 04    | Linkage de entidades                          | [2026-02-04 Wed] | Mixcoac  |
-| 05    | Categorización de texto                       | [2026-02-11 Wed] | Mixcoac  |
-| 06    | Topic modeling                                | [2026-02-18 Wed] | Mixcoac  |
-| 07    | Midterm evaluation                            | [2026-02-25 Wed] | Mixcoac  |
-| 08    | Otros modelos clásicos                        | [2026-03-04 Wed] | Mixcoac  |
-| 09    | Evaluación, validación, implementación        | [2026-03-11 Wed] | Mixcoac  |
+| 02    | Adquisicion de datos                          | [2026-01-21 Wed] | Mixcoac  |
+| 03    | Preprocesamiento                              | [2026-01-28 Wed] | Mixcoac  |
+| 04    | Modelado de texto básico 1                    | [2026-02-04 Wed] | Mixcoac  |
+| 05    | Modelado de texto básico 2                    | [2026-02-11 Wed] | Mixcoac  |
+| 06    | Embeddings y similitud semántica              | [2026-02-18 Wed] | Mixcoac  |
+| 07    | Modelado de texto con Machine Learning        | [2026-02-25 Wed] | Mixcoac  |
+| 08    | Evaluación, validación, implementación        | [2026-03-04 Wed] | Mixcoac  |
+| 09    | Linkage de entidades                          | [2026-03-11 Wed] | Mixcoac  |
 | 10    | Técnicas avanzadas de NLP                     | [2026-03-18 Wed] | Mixcoac  |
 | 11    | Implicaciones éticas                          | [2026-03-25 Wed] | Mixcoac  |
 | 12    | Evaluación final                              | [2026-04-08 Wed] | Mixcoac  |
@@ -185,9 +211,8 @@ Los componentes de la calificación incluyen:
 | Concepto              | Responsabilidad | Porcentaje |
 |-----------------------|-----------------|------------|
 | Tareas                | Pares           | 50         |
-| Exposiciones[^1]      | Pares           | 20         |
-| Evaluación intermedia | Individual      | 15         |
-| Evaluación final      | Individual      | 15         |
+| Exposiciones[^1]      | Pares           | 25         |
+| Evaluación final      | Individual      | 25         |
 
 
 [^1]: Algunas tareas se presentarán a sus compañeros en formato de 5 minutos máximo y es para comparar los resultados de tus trabajos con sus compañeros. Se espera participación y preguntas de todos.

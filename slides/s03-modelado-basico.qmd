@@ -1,6 +1,6 @@
 ---
 title: Modelado de texto básico
-subtitle: "Clase 03"
+subtitle: "Material 03"
 format: clean-revealjs
 html-math-method:
   method: mathjax

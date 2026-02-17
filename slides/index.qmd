@@ -15,12 +15,6 @@ author:
 
 ## Materiales / Slides
 
-### 00: Generalidades de la clase
-
-Especificaciones, reglas, temario e infraestructura
-
-- [Slides 00](s00-generalidades.html)
-
 ### 01: Introducción
 
 Introducción a NLP, aplicaciones y  pipeline.
@@ -39,11 +33,22 @@ Exploración de texto, *spelling*, NER, N-gramas, BoW, TF-IDF, similitudes
 
 - [Slides 03](s03-modelado-basico.html)
 
-### 04: Similitud y embeddings
+### 04: Similitud semántica y embeddings
 
 Embeddings, similitud y espacio vectorial.
 
 - [Slides 04](s04-similitud-embeddings.html)
+
+
+## Otros
+
+### Generalidades de la clase
+
+Especificaciones, reglas, temario e infraestructura
+
+- [Slides 00](s00-generalidades.html)
+
+
 
 ---
 
