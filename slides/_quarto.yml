@@ -20,6 +20,10 @@ website:
           - text: "04 · Similitud y embeddings"
             href: s04-similitud-embeddings.html
 
+html:
+  theme: minty
+  toc: false
+
 format:
   revealjs:
     theme: white

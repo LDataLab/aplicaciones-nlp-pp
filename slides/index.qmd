@@ -1,71 +1,53 @@
 ---
-title: "Aplicaciones de NLP — Slides"
-format: 
-  html:
-    theme: cosmo
-    toc: false
----
+title: "Aplicaciones de procesamiento del lenguaje natural en políticas públicas"
+format: html
 
-# Aplicaciones de NLP
+author:
+  - name: Elena Villalobos Nolasco
+    orcid: 0009-0005-6389-291X
+    email: villalobos_elena@tec.mx
+    affiliations: EGobiernoyTP
 
-Material de clase — presentaciones por sesión.
-
-Selecciona la lección que quieras abrir:
 
 ---
 
-::: {.grid}
 
-::: {.g-col-12 .g-col-md-6}
 
-## 📘 Sesión 00 · Generalidades
-Conceptos base, panorama y motivación.
+## Materiales / Slides
 
-[Ir a la sesión](s00-generalidades.html){.btn .btn-primary}
+### 00: Generalidades de la clase
 
-:::
+Especificaciones, reglas, temario e infraestructura
 
-::: {.g-col-12 .g-col-md-6}
+- [Slides 00](s00-generalidades.html)
 
-## 🚀 Sesión 01 · Introducción
-Introducción al curso y al pipeline.
+### 01: Introducción
 
-[Ir a la sesión](s01-introduccion.html){.btn .btn-primary}
+Introducción a NLP, aplicaciones y  pipeline.
 
-:::
+- [Slides 01](s01-introduccion.html)
 
-::: {.g-col-12 .g-col-md-6}
+### 02:  Adquisición de datos, limpieza y preprocesamiento
 
-## 🧹 Sesión 02 · Adquisición y preprocesamiento
-Descarga, limpieza y métricas básicas.
+Descarga, fuentes, preprocesamiento, limpieza y normalización
 
-[Ir a la sesión](s02-adquisicion-preprocesamiento.html){.btn .btn-primary}
+- [Slides 02](s02-adquisicion-preprocesamiento.html)
 
-:::
+### 03: Modelado básico
 
-::: {.g-col-12 .g-col-md-6}
+Exploración de texto, *spelling*, NER, N-gramas, BoW, TF-IDF, similitudes
 
-## 🤖 Sesión 03 · Modelado básico
-BoW, TF-IDF y modelos iniciales.
+- [Slides 03](s03-modelado-basico.html)
 
-[Ir a la sesión](s03-modelado-basico.html){.btn .btn-primary}
+### 04: Similitud y embeddings
 
-:::
-
-::: {.g-col-12 .g-col-md-6}
-
-## 🔎 Sesión 04 · Similitud y embeddings
 Embeddings, similitud y espacio vectorial.
 
-[Ir a la sesión](s04-similitud-embeddings.html){.btn .btn-primary}
-
-:::
-
-:::
+- [Slides 04](s04-similitud-embeddings.html)
 
 ---
 
-## 📂 Recursos
+## Recursos
 
 - Código y datos: repositorio del curso  
 - PDFs de las presentaciones: disponibles en la carpeta de slides
