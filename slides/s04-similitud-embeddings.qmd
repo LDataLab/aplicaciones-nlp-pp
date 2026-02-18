@@ -18,9 +18,11 @@ execute:
   freeze: auto
 
 bibliography: references.bib
+
 ---
 
 # De TF-IDF a Embeddings {background-color="#fdede8"}
+
 De representaciones dispersas basadas en frecuencia → representaciones densas y contextuales
 
 ## Evolución de Representaciones de Texto
@@ -66,7 +68,7 @@ $$\mathbf{M} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^T$$
 donde se retienen solo los $k$ valores singulares más grandes.
 
 - Produce una representación aproximada con cierto número de dimensiones deseadas
-
+- En @leskovec2014mining
 
 ## LSA
 
@@ -97,7 +99,13 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s1.png)
+![-](imgs/s1.png)
+
+<small>
+
+Tomado de @alammar2019illustrated
+
+</small>
 
 :::
 
@@ -109,7 +117,7 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s2.png)
+![-](imgs/s2.png)
 
 :::
 
@@ -122,7 +130,8 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s3.png)
+![-](imgs/s3.png)
+
 
 :::
 
@@ -134,7 +143,7 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s4.png)
+![-](imgs/s4.png)
 
 :::
 
@@ -146,7 +155,14 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s5.png)
+![-](imgs/s5.png)
+
+<small>
+
+Tomado de @alammar2019illustrated
+
+</small>
+
 
 :::
 
@@ -158,7 +174,7 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s6.png)
+![-](imgs/s6.png)
 
 :::
 
@@ -172,7 +188,7 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s7.png)
+![-](imgs/s7.png)
 
 :::
 
@@ -186,7 +202,7 @@ donde se retienen solo los $k$ valores singulares más grandes.
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s8.png)
+![-](imgs/s8.png)
 
 :::
 
@@ -210,7 +226,15 @@ Representación vectorial de una palabra, frase o documento.
 - Si lo graficamos:
 
 
-![Tomado de @alammar2019illustrated](imgs/s9.png)
+![-](imgs/s9.png)
+
+<small>
+
+Tomado de @alammar2019illustrated
+
+</small>
+
+
 
 :::
 
@@ -230,7 +254,7 @@ Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tien
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s10.png)
+![-](imgs/s10.png)
 
 :::
 
@@ -242,7 +266,7 @@ Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tien
 
 ::: {.columns}
 
-![Tomado de @alammar2019illustrated](imgs/s12.png)
+![-](imgs/s12.png)
 
 :::
 
@@ -301,7 +325,41 @@ Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tien
 - El significado de la palabra puede **inferirse** del contexto desde el que aparece
 - Palabras con contexto parecidos tienen significados parecidos
 - En gran medida, el significado se define por su contexto (*connotación*)
+ 
+
+
+:::: {.columns}
+::: {.column style="width:33%; font-size: 0.6em;"}
+
+![](https://i0.wp.com/blog.vivaaerobus.com/wp-content/uploads/2023/08/El-Gran-Canon-Cerca-de-Las-Vegas-e1693414005270.jpg?resize=698%2C393&ssl=1)
+
+:::
+
+::: {.column style="width:33%; font-size: 0.6em;"}
+
+![](https://mazatlaninteractivo.com.mx/wp-content/uploads/2016/08/canones-de-mazatlan-5-e1752892870504.jpg)
+
+:::
+::: {.column style="width:33%; font-size: 0.9em;"}
+
 - 
+
+### ¡El examen estuvo cañón!
+
+
+- 
+
+:::
+::::
+
+
+
+
+
+
+
+
+
 
 :::{.notes}
 Denotación: el significado literal de cualquier palabra
@@ -381,37 +439,113 @@ Una representación por palabra:
 
 - **Aprende** los embeddings para cada palabra de tal manera que mejor se captura el significado de la palabra. 
 
-### Dos maneras de aprender
+### Dos maneras de aprender:
+
+
+::: {.columns}
+
+::: {.column style="width:40%; font-size: 0.8em;"}
 
 - **Skip-gram**: Predice palabras del contexto dada una palabra central
 
-- **CBOW** (Continuous Bag of Words): Predice palabra central dado el contexto
+![](imgs/skipgram.png)
+
+
+:::
+
+::: {.column style="width:10%; font-size: 0.8em;"}
+<!-- empty column to create gap -->
+:::
+
+
+
+::: {.column style="width:40%; font-size: 0.8em;"}
+- **CBOW**: Predice palabra central dado el contexto
+
+![](imgs/cbow.png)
+
+:::
+::::
+
+<small>
+
+Tomado de @vajjala2020practical
+
+
+</small>
+
+
 
 ## Word2Vec
 
-### Skip-gram
+::: {.columns}
+
+::: {.column style="width:50%; font-size: 0.8em;"}
+
+### SkipGram
+
+![](imgs/skipgram2.png)
+
+
+:::
+
+
+
+::: {.column style="width:50%; font-size: 0.8em;"}
+
+### CBOW 
+
+Continuous bag of words
+
+![](imgs/cbow2.png)
+
+:::
+::::
+
+<small>
+
+Tomado de @vajjala2020practical
+
+</small>
 
 ## Word2Vec
 
-### CBOW
 
+- Utiliza un red neuronal sencilla
+	- Los pesos aprendidos son los que permiten que la red prediga contextos correctamente.
 
+- Porque si dos palabras:
+	- aparecen en contextos parecidos
+	- deben predecir palabras parecidas (vectores similares)
+
+![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*cNOuiNwdE0h3s5DAhN5ILg.png)
+
+:::{.notes}
+Lo que importa no es la predicción
+
+Al terminar el entrenamiento, **tiras la capa de salida**. Lo que te llevas es `W_entrada`, la matriz de embeddings. La tarea de predecir contexto fue solo una excusa para forzar a la red a aprender representaciones útiles.
+
+La red aprende que "gato" y "perro" deben tener embeddings similares porque aparecen rodeados de palabras similares ("come", "duerme", "juega"). Nunca se le dijo eso explícitamente.
+:::
 
 
 ## Word2Vec
 
-### Característica clave
-Captura **relaciones semánticas** mediante aritmética vectorial:
+- Captura **relaciones semánticas** mediante aritmética vectorial:
+	- París - Francia + Italia ≈ Roma
 
-- rey - hombre + mujer ≈ reina
-- París - Francia + Italia ≈ Roma
+### Desventajas
 
+- Es independiente del contexto (no considera el orden de las palabras)
+- OOV problem
+- Hay un tamaño del embedding 
+ 
 
 ## GloVe (2014)
 
 ### Global Vectors for Word Representation
 
-- Combina **estadísticas globales** del corpus (co-ocurrencias) con aprendizaje local
+- Combina **estadísticas globales** del corpus (co-ocurrencias) con aprendizaje local 
 - Construye una matriz de co-ocurrencia palabra-palabra
 - Factoriza esta matriz para obtener embeddings densos
 
@@ -455,69 +589,6 @@ $$\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{
 ### Aplicación
 Permite encontrar documentos, palabras o frases más relevantes a una consulta
 
-
-
-:::{.notes}
-Muy usado en:
-
-- similitud
-- clustering
-- búsqueda semántica
-
-- Los embeddings son vectores densos
-- Dimensiones aprendidas 
-- Capturar contexto y significado
-
-## Embedding modernos 
-
-- Más utilizados para similitud semántica
-
-- Sentence-BERT (SBERT)
-
-- Basado en BERT
-
-- Embeddings a nivel frase/documento
-
-## Cosine similarity sobre n-gramas
-
-Representas texto con:
-
-character n-grams
-
-word n-grams
-
-Luego coseno
-
-Más robusto que Levenshtein
-Menos semántico que embeddings
-
-
-Jaccard sobre n-gramas
-
-Muy común en:
-
-near-duplicate detection
-
-fuzzy matching
-
-
-:::
-
-
-
-
-
-
-
-
-
-
-## Regresando
-
-- Tokeniza
-- Genera embeddings
-- Modelo de secuencia (NN)
-- Predice etiquetas NER
 
 
 ## Referencias

@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "beautifulsoup4>=4.14.3",
+    "gensim>=4.4.0",
     "lxml>=6.0.2",
     "matplotlib>=3.10.8",
     "nltk>=3.9.2",
