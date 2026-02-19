@@ -4,7 +4,7 @@
 
 **Por Elena Villalobos Nolasco**
 
-- Otoño 2025.
+- Primavera 2026.
 
 ## Para ver las slides del curso: 
 
