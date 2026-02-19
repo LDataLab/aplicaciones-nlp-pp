@@ -309,6 +309,30 @@ Una matriz densa es una matriz donde la mayoría o casi todos sus elementos tien
 
 :::
 
+## Similitud del coseno
+
+- La manera más común de ver qué tan similares son vectores
+- Es el coseno del ángulo entre sus vectores correspondientes
+- También se utiliza la distancia Euclideana entre vectores para captar similitud
+
+
+![](imgs/sim_cos.png)
+
+## Similitud del coseno
+
+### Mide el ángulo entre dos vectores:
+
+$$\cos(\theta) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \|\mathbf{b}\|} = \frac{\sum_{i=1}^{n} a_i b_i}{\sqrt{\sum_{i=1}^{n} a_i^2} \cdot \sqrt{\sum_{i=1}^{n} b_i^2}}$$
+
+Donde:
+
+- $\mathbf{a} \cdot \mathbf{b}$ es el producto punto entre los dos vectores
+- $\|\mathbf{a}\|$ y $\|\mathbf{b}\|$ son las normas (magnitudes) de cada vector
+- El resultado está siempre entre $-1$ y $1$
+	- **1**: Vectores idénticos (muy similares)
+	- **0**: Vectores ortogonales (sin relación)
+	- **-1**: Vectores opuestos
+
 
 
 # *Distributed representations* {background-color="#fdede8"}
@@ -569,25 +593,6 @@ Aprovecha información estadística de **todo el corpus** simultáneamente, no s
 
 **Ideal para**: Textos con errores tipográficos, neologismos, o lenguaje informal
 
-
-## Similitud del coseno
-
-- La manera más común de ver qué tan similares son vectores, es con la similitud coseno.
-- Es el coseno del ángulo entre sus vectores correspondientes
-- También se utiliza la distancia Euclideana entre vectores para captar similitud
-
-## Similitud del coseno
-
-Mide el ángulo entre dos vectores (rango: -1 a 1)
-
-$$\text{similitud}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{||\mathbf{a}|| \cdot ||\mathbf{b}||} = \cos(\theta)$$
-
-- **1**: Vectores idénticos (muy similares)
-- **0**: Vectores ortogonales (sin relación)
-- **-1**: Vectores opuestos
-
-### Aplicación
-Permite encontrar documentos, palabras o frases más relevantes a una consulta
 
 
 
