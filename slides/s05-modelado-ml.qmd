@@ -1,5 +1,5 @@
 ---
-title: Modelado de texto con Machine Learning
+title: Modelado de texto avanzado
 subtitle: "Material 05"
 format: clean-revealjs
 html-math-method:
@@ -21,24 +21,176 @@ bibliography: references.bib
 ---
 
 
-# Modelado de texto {background-color="#fdede8"}
+# Modelado de texto con Machine Learning {background-color="#fdede8"}
+
+## Comentarios antes de seguir
+- Todas las representaciones están intrínsecamente sesgadas basadas en lo que vieron en el entrenamiento.
+	- i.e. Apple
+- Tener los embeddings no es suficiente.
+	- Se necesitan manera de codificar aspectos específicos del texto, relaciones entre oraciones, o necesitades de dominio que no se ven en los embeddings
+
+## Visualización de embeddings
+
+- ¿Cómo podemos explorar los vectores con los que trabajaremos?
+- t-SNE (t-distributed Stochastic Neighboring Embdding)
+	- Técnica para visualizar datos multidimensionales reduciéndolo en 2 o 3 dimensiones
 
 
+:::{.notes}
+Como representar de mejor manera los datos utilizando menos dimensiones, manteniendo la misma distribución de los datos 
+:::
+
+## Categorización de texto
+
+- Clasificación supervisada:
+	- Binaria: ser o no ser
+	- Multiclase: positivo, neutral o negativo
+	- Multi-etiqueta: Un documento puede tener una o más etiquetas o clases asociadas. 
+
+- Requiere un corpus de entrenamiento con etiquetas predefinidas
+	- El modelo aprende la frontera de decisión entre clases
+
+## Categorización de texto
+
+- Algoritmos frecuentes:
+	- Naive Bayes: Clasifica texto basado en evidencia vista en el set de entrenamiento
+	- Regresión Logística
+	- Random Forest
+	- SVM 
 
 
----
-
-### Medición de características
-
-- Score: 38/100 
-
-::: {.columns}
-
-![Tomado de @alammar2019illustrated](imgs/s1.png)
+:::{.notes}
+Naive Bayes: It estimates the conditional probability of each feature of a given text for each class based on the occurrence of that feature in that class and multiplies the probabilities of all the features of a given text to compute the final probability of classification for each class. Finally, it chooses the class with maximum probability
+- Utilizado como baseline 
 
 :::
 
+## Topic Modeling
+
+- Modela distribuciones internas. El objetivo es descubrir temas latentes que explican la co-ocurrencia de palabras en el corpus.
+- No requiere etiquetas.
+- Colección de métodos no supervisados para descubrir temas latentes en documentos
+	- latent Dirichlet allocation (LDA)
+	- LSA
+	- Probabilistic LSA
+- Utilizado para agrupar documentos y organizar largas colecciones de datos de dexto
+- Buscar algunas palabra que mejor describen el corpus
+- Identifica las palabras clave (tópicos) 
+
+
+- Mezcla de palabras clave con distribuciones de probabilidad
+
+
+## Topic Modeling
+
+- Limitaciones, supuestos y validación
+	
+## Clustering de documentos
+
+- Agrupar documentos similares sin etiquetas predefinidas. 
+
+Métodos:
+- k-means
+- Hierarchical clustering
+- DBSCAN
+
+## Recuperación de información
+
+- Extraer información relevante de documento
+	- 
+ 
+## Casos híbridos supervisado / no supervisado
+
+# Ejemplo {background-color="#fdede8"}
+- Clasificación del delito 
+- @bifari2024text
+
+
+
+
+
+# Ejemplo {background-color="#fdede8"}
+- Clasificación de la mercancia
+
+## Contexto
+
+- Campo de texto que se utiliza de manera libre de parte de los usuarios para describir la mercancía del contenedor
+- Descripción explícita o utilizando un código que se basa en un catálogo internacional
+- Relevancia descrita de parte del partner
+
+## Preprocesamiento
+
+### Paso 1
+
+:::: {.columns}
+::: {.column style="width:30%; font-size: 0.6em;"}
+
+- Se encontraron varios idiomas
+- Se hizo traducción de palabras en español más repetidas, ej: papel, madera, aluminio, máquina, sales, etc.
+- Se quita la repetición de palabras como azzzulejo, por azulejo. 
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:50%; font-size: 0.6em;"}
+
+| Paso | Descripción | Texto |
+|------|------------|-------|
+| 0 | Original | AZULEJERA JAMAM S.A. DE C.V. RFC AJA930308L64 |
+| 1 | Pasar todo el texto a minúsculas | azulejera jamam s.a. de c.v. rfc aja930308l64 |
+| 2 | Eliminar stop words (the, de, this, está, los, y, el, etc.) | azulejera jamam s.a. c.v. rfc aja930308l64 |
+| 3 | Quitar caracteres especiales y espacios adicionales | azulejera jamam sa cv rfc aja930308l64 |
+| 4 | Eliminar palabras de 2 caracteres o menos | azulejera jamam rfc aja930308l64 |
+| 5 | Eliminar números | azulejera jamam rfc aja |
+| 6 | Eliminar palabras sin valor | azulejera jamam |
+
+
+:::
+::::
+
+
+## Catálogo HS
+
+
+:::: {.columns}
+::: {.column style="width:30%; font-size: 0.7em;"}
+
+### Paso 2
+
+- Se emplea para clasificar productos comerciales
+- Es utilizado internacionalmente
+	- 21 secciones
+	- 97 capítulos
+
+
+- Se hace la búsqueda de los códigos armónicos buscando la palabra code y los siguientes dos dígitos:
+	- ej. `graphite l hs code 8249965 etc saskia`
+- Solo el 25% tenía esta clasificación
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+![-](imgs/class.png)
+
+:::
+::::
+
+
 ---
+## Proceso de clasificación de la mercancía (75%)
+### Paso 3
+
+
+![-](imgs/dm.png)
+
+# Ejemplo {background-color="#fdede8"}
+- 
+
 
 
 ## Referencias

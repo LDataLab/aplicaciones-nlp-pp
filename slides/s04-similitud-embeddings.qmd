@@ -470,7 +470,7 @@ Una representación por palabra:
 
 ::: {.column style="width:40%; font-size: 0.8em;"}
 
-- **Skip-gram**: Predice palabras del contexto dada una palabra central
+- **Skip-gram**: Usar la palabra central para predecir las palabras del contexto
 
 ![](imgs/skipgram.png)
 
@@ -484,7 +484,7 @@ Una representación por palabra:
 
 
 ::: {.column style="width:40%; font-size: 0.8em;"}
-- **CBOW**: Predice palabra central dado el contexto
+- **CBOW**: Usar el contexto para predecir la palabra central 
 
 ![](imgs/cbow.png)
 
@@ -510,6 +510,7 @@ Tomado de @vajjala2020practical
 
 ![](imgs/skipgram2.png)
 
+- Más costoso pero más preciso
 
 :::
 
@@ -523,9 +524,29 @@ Continuous bag of words
 
 ![](imgs/cbow2.png)
 
+- Promeida embeddings del contexto
+
 :::
 ::::
 
+
+
+:::{.notes}
+Skip-gram aprende mejor representaciones para palabras poco frecuentes.
+
+- Cada ocurrencia de una palabra genera múltiples ejemplos de entrenamiento.
+
+- Una palabra rara aún genera varios pares (palabra → contexto).
+
+CBOW, en cambio:
+
+- Promedia contexto
+
+- Tiende a favorecer palabras frecuentes
+
+- Puede “diluir” señal de palabras raras
+
+:::
 <small>
 
 Tomado de @vajjala2020practical
