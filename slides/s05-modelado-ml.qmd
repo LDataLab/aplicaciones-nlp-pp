@@ -23,107 +23,346 @@ bibliography: references.bib
 
 # Modelado de texto con Machine Learning {background-color="#fdede8"}
 
-## Comentarios antes de seguir
-- Todas las representaciones están intrínsecamente sesgadas basadas en lo que vieron en el entrenamiento.
+---
+
+### Comentarios antes de seguir:
+
+- Todas las representaciones están **intrínsecamente sesgadas** basadas en lo que vieron en el entrenamiento.
 	- i.e. Apple
-- Tener los embeddings no es suficiente.
-	- Se necesitan manera de codificar aspectos específicos del texto, relaciones entre oraciones, o necesitades de dominio que no se ven en los embeddings
+- Tener los embeddings no es suficiente:
+	- Se necesita codificar aspectos específicos del texto
+	- relaciones entre oraciones, 
+	- o necesitades de dominio que no se ven en los embeddings
 
 ## Visualización de embeddings
 
+
 - ¿Cómo podemos explorar los vectores con los que trabajaremos?
-- t-SNE (t-distributed Stochastic Neighboring Embdding)
-	- Técnica para visualizar datos multidimensionales reduciéndolo en 2 o 3 dimensiones
+- **t-SNE** (t-distributed Stochastic Neighbor Embedding)
+    - Técnica no lineal para reducción de dimensionalidad
+    - Proyecta datos de alta dimensión en 2 o 3 dimensiones
+    - Modela la probabilidad que dos puntos sean vecinos en un espacio reducido
 
+- Intenta mantener cercanos los puntos que eran cercanos en el espacio original
+
+
+## Visualización de embeddings
+
+- Útil para:
+    - Detectar clusters
+    - Explorar similitud semántica
+    - Visualizar embeddings de palabras o documentos
+
+
+::: {.callout-warning}
+- No preserva bien distancias globales
+- Puede crear grupos visuales que no existen realmente
+- Sensible a hiperparámetros (perplexity, n_iter, init)
+- Es una herramienta **exploratoria, no inferencial**
+- Chequen: [**Misread T-sne**](/https://distill.pub/2016/misread-tsne/)
+- No es determinista
+:::
 
 :::{.notes}
-Como representar de mejor manera los datos utilizando menos dimensiones, manteniendo la misma distribución de los datos 
+
+t-SNE convierte distancias en probabilidades.
+
+1. En el espacio original: Modela la probabilidad de que dos puntos sean vecinos.
+2. En el espacio reducido: Intenta reproducir esas probabilidades.
+
+Minimiza la divergencia KL entre ambas distribuciones.
+
+Preserva estructura local mejor que PCA.
+Pero distorsiona estructura global.
+
 :::
 
 ## Categorización de texto
 
-- Clasificación supervisada:
-	- Binaria: ser o no ser
-	- Multiclase: positivo, neutral o negativo
-	- Multi-etiqueta: Un documento puede tener una o más etiquetas o clases asociadas. 
-
-- Requiere un corpus de entrenamiento con etiquetas predefinidas
-	- El modelo aprende la frontera de decisión entre clases
-
-## Categorización de texto
-
-- Algoritmos frecuentes:
-	- Naive Bayes: Clasifica texto basado en evidencia vista en el set de entrenamiento
-	- Regresión Logística
-	- Random Forest
-	- SVM 
+La categorización de texto consiste en asignar una o más etiquetas a un documento
+a partir de su contenido.
 
 
-:::{.notes}
-Naive Bayes: It estimates the conditional probability of each feature of a given text for each class based on the occurrence of that feature in that class and multiplies the probabilities of all the features of a given text to compute the final probability of classification for each class. Finally, it chooses the class with maximum probability
-- Utilizado como baseline 
+### Tipos de clasificación supervisada:
 
+- **Binaria**: Dos clases posibles (ser o no ser)
+- **Multiclase**: Más de dos clases mutuamente excluyentes (positivo / neutral / negativo)
+- **Multi-etiqueta**: Un documento puede pertenecer a varias clases simultáneamente. 
+	- "Derecho penal" + "Corrupción" + "Procedimiento"
+
+## Aprendizaje supervisado en texto
+
+- Requiere un corpus de etiquetado
+
+El modelo aprende:
+
+$$f(x) = y$$
+
+Donde:
+
+- x = representación vectorial del texto
+- y = etiqueta
+
+
+El modelo estima una función que separa regiones del espacio vectorial.
+
+::: {.notes}
+En texto, ese espacio suele ser de alta dimensión (TF-IDF o embeddings).
 :::
 
+
+## Algoritmos frecuentes en clasificación de texto
+
+- **Naive Bayes**
+  - Basado en probabilidades condicionales
+  - Asume independencia entre palabras
+  - Rápido y buen baseline
+
+- **Regresión Logística**
+  - Modelo lineal discriminativo
+  - Muy fuerte en texto con TF-IDF
+
+- **Support Vector Machines (SVM)**
+  - Funciona muy bien en espacios de alta dimensión
+
+- **Random Forest**
+  - Captura interacciones no lineales
+
 ## Topic Modeling
 
-- Modela distribuciones internas. El objetivo es descubrir temas latentes que explican la co-ocurrencia de palabras en el corpus.
-- No requiere etiquetas.
-- Colección de métodos no supervisados para descubrir temas latentes en documentos
-	- latent Dirichlet allocation (LDA)
-	- LSA
-	- Probabilistic LSA
-- Utilizado para agrupar documentos y organizar largas colecciones de datos de dexto
-- Buscar algunas palabra que mejor describen el corpus
-- Identifica las palabras clave (tópicos) 
+Conjunto de métodos no supervisados cuyo objetivo es:
+
+- Descubrir los **temas latentes** en un corpus
+- Explicar la co-ocurrencia de palabras mediante *variables ocultas*
+- Identifica las palabras con mayor probabilidad dentro de cada tópico
+	- Identifica los temas principales	con una mezcla palabras clave
+	- Interpreta una estructura temática emergente
+
+## Métodos comunes de Topic Modeling
 
 
-- Mezcla de palabras clave con distribuciones de probabilidad
+- **LSA (Latent Semantic Analysis)**
+
+- **LDA (Latent Dirichlet Allocation)**
+  - Enfoque probabilístico para descubir los temas ocultos en el texto
+  - Cada documento es una mezcla de tópicos
+  - Cada tópico es una distribución sobre palabras
+  - El modelo estima las distribuciones documento–tópico y tópico–palabra
+mediante métodos aproximados 
+
+## Aplicaciones
+
+- Explorar grandes colecciones de texto
+- Organizar documentos por temática
+- Identificar patrones discursivos
+- Preprocesamiento para tareas supervisadas
+- Análisis exploratorio en investigación social
 
 
-## Topic Modeling
+## Interpretación de un tópico
 
-- Limitaciones, supuestos y validación
-	
+- Un tópico no es una etiqueta explícita.
+- Es un conjunto de palabras con alta probabilidad conjunta. Ejemplo:
+	- Tópico 1: `police, suspect, arrest, investigation`
+	- Tópico 2:  `container, terminal, yard, vessel`
+
+
+
+::: {.callout-warning}
+- Supone modelo Bag-of-Words (ignora orden)
+- Número de tópicos debe fijarse previamente
+- Los tópicos no son "verdades", son construcciones estadísticas
+- Sensible al preprocesamiento
+- Puede generar tópicos difíciles de interpretar
+:::
+
+
 ## Clustering de documentos
 
-- Agrupar documentos similares sin etiquetas predefinidas. 
+- Agrupar documentos similares (por proximidad geométrica).
+	- Basado en medidas de similitud (coseno, distancia euclídea).
 
-Métodos:
-- k-means
-- Hierarchical clustering
-- DBSCAN
+
+![](https://www.askpython.com/wp-content/uploads/2020/10/Final-clusters.jpeg)
+
+## Clustering de documentos
+
+### Métodos comunes:
+
+- **K-means**
+  - Requiere definir número de clusters (k)
+  - Asignación dura (cada documento pertenece a un solo grupo)
+
+- **Hierarchical clustering**
+  - Construye una jerarquía de agrupamientos
+  - No requiere fijar k inicialmente
+
+- **DBSCAN**
+  - Basado en densidad
+  - Detecta clusters de forma flexible
+  - Puede identificar ruido
+
+
+---
+
+### Clustering vs Topic Modeling vs t-SNE
+
+Clustering:
+
+- Agrupa (por distancia) documentos similares.
+- ¿Qué documentos están cerca entres sí?
+
+Topic Modeling:
+
+- Descubre temas latentes 
+- ¿Qué temas explican la co-ocurrencia de palabras?
+
+t-SNE:
+
+- Visualiza datos de alta dimensión en 2D/3D.
+- ¿Cómo puedo visualizar la estructura de alta dimensión?
+
+---
+
+### Clustering vs Topic Modeling vs t-SNE
+
+- Imagina 1000 documentos.
+	- Clustering: te dice que hay 5 grupos.
+	- Topic Modeling: te dice que existen 5 temas con ciertas palabras.
+	- t-SNE: te dibuja los 1000 documentos en 2D.
+
+-
+
+::: {.callout-warning}
+t-SNE no es un método de modelado solo transforma de $\mathbb{R}^{300} \rightarrow \mathbb{R}^{2}$
+:::
 
 ## Recuperación de información
 
-- Extraer información relevante de documento
-	- 
- 
-## Casos híbridos supervisado / no supervisado
 
-# Ejemplo {background-color="#fdede8"}
+- Objetivo: encontrar documentos relevantes dado un query.
+- No clasifica documentos, los ordena por relevancia.
+
+### Componentes clave:
+
+- Representación vectorial (TF-IDF, embeddings)
+- Medida de similitud (coseno, BM25)
+- Ranking de resultados
+
+- Modelos clásicos:
+	- TF-IDF + similitud coseno
+	- BM25
+
+
+# Ejemplo 1 {background-color="#fdede8"}
 - Clasificación del delito 
-- @bifari2024text
+
+## Clasificación del delito
+### Contexto
+
+- Artículo: *Text mining and machine learning for crime classification: using unstructured narrative court documents in police academic*
+	- @bifari2024text
+
+Objetivo: Desarrollar un sistema automático de clasificación de delitos utilizando:
+
+- Documentos narrativos judiciales
+- Texto no estructurado
+- Casos etiquetados por tipo de delito
+
+
+## Clasificación del delito
+
+Se construye un modelo de Machine Learning en dos fases.
+
+- Modelo 1: *Crime Scene Existence* (CSE)
+	- Determina si el documento contiene información sobre la escena del crimen.
+	- Es una clasificación binaria (sí / no).
+
+- Modelo 2: *Crime Type* (CT)
+	- Determina el tipo de delito cometido según el contexto del texto.
+	- Es una clasificación multiclase.
+
+Ambos modelos utilizan vectores TF-IDF como representación del texto.
+
+:::{.notes}
+- Entrenan clasificadores supervisados con sus respectivas etiquetas.
+
+Para el modelo CT:
+
+- Solo se utilizan los documentos que fueron clasificados como positivos por el modelo CSE.
+:::
 
 
 
+## Pipeline
+
+![@bifari2024text](imgs/pipe_crime.png)
+
+## Resultados
 
 
-# Ejemplo {background-color="#fdede8"}
-- Clasificación de la mercancia
+![@bifari2024text](imgs/resultados_crime.png)
+
+## Resultados
+
+
+![@bifari2024text](imgs/resultados_crime2.png)
+
+# Ejemplo 2
+
+- Buscadores de empleo
+
+
+## Modelo de recomendaciones de ofertas para buscadores de trabajo
+
+### Servicio Nacional del Empleo
+
+- Su portal permite:
+	- a las personas que están en busca de empleo registrar su perfil o competencias laborales, 
+	- y que las empresas puedan registrar sus ofertas de empleo.
+
+
+## Modelo de recomendaciones de ofertas para buscadores de trabajo
+### Objetivos
+- Generar **recomendaciones** de vacantes y de personas tanto a buscadores de trabajo como a empresas de acuerdo a sus intereses. 
+- Asignar puntajes a la afinidad entre cada recomendación y cada usuario del sistema. 
+
+
+
+![](imgs/empleo.png)
+
+## Implementación
+
+![](imgs/empleo1.png)
+
+## Implementación
+
+![](imgs/empleo2.png)
+
+## Implementación
+
+![](imgs/empleo3.png)
+
+## Implementación
+
+![](imgs/empleo4.png)
+
+# Ejemplo 3 {background-color="#fdede8"}
+
+- Clasificación de la mercancía
 
 ## Contexto
 
-- Campo de texto que se utiliza de manera libre de parte de los usuarios para describir la mercancía del contenedor
-- Descripción explícita o utilizando un código que se basa en un catálogo internacional
-- Relevancia descrita de parte del partner
+- Campo de texto que se utiliza de manera libre de parte de los usuarios para describir mercancía
+- Descripción explícita o utilizando un código que se basa en un catálogo internacional de aránceles
+- Se utilizó por la relevancia al proyecto
 
 ## Preprocesamiento
 
 ### Paso 1
 
 :::: {.columns}
-::: {.column style="width:30%; font-size: 0.6em;"}
+::: {.column style="width:30%; font-size: 0.8em;"}
 
 - Se encontraron varios idiomas
 - Se hizo traducción de palabras en español más repetidas, ej: papel, madera, aluminio, máquina, sales, etc.
@@ -133,18 +372,10 @@ Métodos:
 ::: {.column width="5%"}
 <!-- empty column to create gap -->
 :::
-::: {.column style="width:50%; font-size: 0.6em;"}
+::: {.column style="width:60%; font-size: 0.6em;"}
 
-| Paso | Descripción | Texto |
-|------|------------|-------|
-| 0 | Original | AZULEJERA JAMAM S.A. DE C.V. RFC AJA930308L64 |
-| 1 | Pasar todo el texto a minúsculas | azulejera jamam s.a. de c.v. rfc aja930308l64 |
-| 2 | Eliminar stop words (the, de, this, está, los, y, el, etc.) | azulejera jamam s.a. c.v. rfc aja930308l64 |
-| 3 | Quitar caracteres especiales y espacios adicionales | azulejera jamam sa cv rfc aja930308l64 |
-| 4 | Eliminar palabras de 2 caracteres o menos | azulejera jamam rfc aja930308l64 |
-| 5 | Eliminar números | azulejera jamam rfc aja |
-| 6 | Eliminar palabras sin valor | azulejera jamam |
 
+![](imgs/preprocesing_dm.png)
 
 :::
 ::::
