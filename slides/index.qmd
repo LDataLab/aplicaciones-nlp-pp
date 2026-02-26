@@ -40,19 +40,22 @@ Embeddings, similitud y espacio vectorial.
 - [Slides 04](s04-similitud-embeddings.html)
 
 
-## Working progress
 
 ### 05: Modelado con ML
 
 - [Slides 05](s05-modelado-ml.html)
 
-### 06: Record Linkage
 
-- [Slides 06](s06-record-linkage.html)
+## Working progress
 
-### 07: Deep Learning and NLP
+### 06: Deep Learning and NLP
 
 - [Slides 07](s07-deep-learning-nlp.html)
+
+
+### 07: Record Linkage
+
+- [Slides 06](s06-record-linkage.html)
 
 ### 08: Ética
 
