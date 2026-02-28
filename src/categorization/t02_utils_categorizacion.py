@@ -2,7 +2,7 @@ import re
 import pandas as pd
 
 import nltk
-#nltk.download('punkt_tab')
+nltk.download('punkt_tab')
 
 meaningless_descripcion_mercancia = ['weight', 'contain', 'said', 'pallets', 'freight', 'packages', 'kgs', 'lbs', 'like',
                                        'bags', 'container', 'total', 'containing', 'prepaid', 'gross', 'total', 'net',

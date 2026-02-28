@@ -59,7 +59,7 @@ bibliography: references.bib
 - Puede crear grupos visuales que no existen realmente
 - Sensible a hiperparámetros (perplexity, n_iter, init)
 - Es una herramienta **exploratoria, no inferencial**
-- Chequen: [**Misread T-sne**](/https://distill.pub/2016/misread-tsne/)
+- Chequen: [**Misread T-sne**](https://distill.pub/2016/misread-tsne/)
 - No es determinista
 :::
 
