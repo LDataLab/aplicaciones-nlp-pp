@@ -14,7 +14,7 @@ Pueden elegir una de las siguientes opciones:
 2. **Nueva clasificación:** Proponer nueva clasificación de la base de mercancías. 
 
 
-### Planteamiendo del problema (obligatorio)
+## 1. Planteamiendo del problema (obligatorio)
 
 Antes de modelar deben definir claramente: 
 
@@ -41,18 +41,18 @@ Antes de modelar deben definir claramente:
 
 Pueden utilizar uno o varios modelos, **pero deben justificar su elección**.
 
-### Entregable (Exposición)
+## 2. Entregable (Exposición)
 
 Presentación donde expliquen su pipeline completo:
 
 1. Problema o pregunta planteada
-2. Exploración del corpus (retomar exploración y comentarios de la tarea 2)
+2. Exploración del corpus 
 3. Preprocesamiento
 4. Modelos utilizados y justificación
 5. Resultados
 6. Interpretación
 
-### Criterios de evaluación para la presentación
+## 3. Criterios de evaluación para la presentación
 
 La evaluación se basará en:
 
@@ -63,9 +63,9 @@ La evaluación se basará en:
 
 2. Exploración y preprocesamiento  (25%)
 
-- Análisis del corpus.
-- Decisiones justificadas. 
-- Esto es presentar lo que ya hicieron en la tarea 2 (atendiendo los comentarios)
+- Básicamente, esto es retomar exploración y comentarios de la tarea 2
+    - Análisis del corpus en los diferentes momentos
+    - Decisiones justificadas. 
 
 3. Elección y uso del modelo (20%)
 
@@ -82,18 +82,22 @@ La evaluación se basará en:
 - Esquema del pipeline
 - Que sea entendible y reproducible.
 
-**IMPORTANTE:** Un modelo que no funcione perfectamente no afecta la calificación si el
+## 4. Tomen en cuenta
+
+- Un modelo que no funcione perfectamente no afecta la calificación si el
 análisis y la justificación son sólidos. Lo importante es el razonamiento
 detrás de las decisiones.
 
-- **Nota 1**: Los criterios de evaluación serán considerados durante la exposición. Posteriormente, para la evaluación de la tarea 3, revisaré que estos mismos lineamientos estén adecuadamente reflejados en el código y organización de su repositorio, una vez que hayan recibido retroalimentación sobre su presentación.
+- Los criterios de evaluación serán considerados durante la exposición. Posteriormente, para la evaluación de la **tarea 3**, revisaré que estos mismos lineamientos estén adecuadamente reflejados en el código y organización de su repositorio, una vez que hayan recibido retroalimentación sobre su presentación.
 
-- **Nota 2**: Pueden optar por utilizar modelos pre-entrenados o entrenar sus propios modelos. Ambas decisiones son válidas, siempre que estén justificadas en función del problema planteado y de los objetivos del análisis.
+- Pueden optar por utilizar modelos pre-entrenados o entrenar sus propios modelos. Ambas decisiones son válidas, siempre que estén justificadas en función del problema planteado y de los objetivos del análisis.
 
-- **Nota 3**: Estimen un tiempo de exposición máximo de 8 minutos. La presentación debe enfocarse en explicar las decisiones principales del pipeline y los hallazgos más relevantes.
+- Estimen un tiempo de exposición **máximo de 8 minutos**. La presentación debe enfocarse en explicar las decisiones principales del pipeline y los hallazgos más relevantes.
+
+- Y sobre todo: **sean curiosos**. Exploren los datos, cuestionen los resultados y utilicen los modelos como herramientas para entender mejor el problema.
 
 Me dicen si tienen dudas y ¡no lo dejen al último!
 
-Y sobre todo: **sean curiosos**. Exploren los datos, cuestionen los resultados y utilicen los modelos como herramientas para entender mejor el problema.
+
 
 :)
