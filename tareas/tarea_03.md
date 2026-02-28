@@ -1,4 +1,4 @@
-# Exposición 1 / Tarea 3
+# Exposición 1
 
 ## Modelado de texto
 
@@ -98,6 +98,38 @@ detrás de las decisiones.
 
 Me dicen si tienen dudas y ¡no lo dejen al último!
 
+---
 
+# Tarea 3
+
+Esta tarea tiene como objetivo revisar y consolidar su repositorio de trabajo con lo presentado en la exposición. Es decir, el repositorio debe reflejar de manera clara y consistente el trabajo que presentaron durante la exposición.
+
+Esto incluye:
+
+1. Código
+Código utilizado para el procesamiento y modelado.
+
+Scripts organizados, documentados y reproducibles.
+
+2. Documentación del pipeline
+Debe quedar claramente documentado:
+
+- Problema o pregunta planteada.
+- Exploración del corpus.
+- Preprocesamiento realizado.
+- Modelos utilizados y su justificación.
+- Resultados obtenidos.
+- Interpretación de los resultados.
+
+3. Decisiones metodológicas
+
+- Justificación de las decisiones tomadas durante el análisis.
+- Explicación de por qué eligieron ciertos enfoques o modelos.
+
+4. Incorporación de retroalimentación
+
+- Ajustes realizados a partir de los comentarios recibidos durante la exposición.
+
+Es necesario indicar explícitamente dónde se encuentra la documentación dentro del repositorio, o bien incluirla directamente en el README.
 
 :)
