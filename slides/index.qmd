@@ -40,7 +40,6 @@ Embeddings, similitud y espacio vectorial.
 - [Slides 04](s04-similitud-embeddings.html)
 
 
-
 ### 05: Modelado con ML
 
 - [Slides 05](s05-modelado-ml.html)

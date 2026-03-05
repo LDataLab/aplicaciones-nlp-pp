@@ -21,7 +21,7 @@ bibliography: references.bib
 ---
 
 
-# Modelado de texto con Machine Learning {background-color="#fdede8"}
+# Modelado de texto con *Machine Learning* {background-color="#fdede8"}
 
 ---
 
@@ -59,7 +59,7 @@ bibliography: references.bib
 - Puede crear grupos visuales que no existen realmente
 - Sensible a hiperparámetros (perplexity, n_iter, init)
 - Es una herramienta **exploratoria, no inferencial**
-- Chequen: [**Misread T-sne**](https://distill.pub/2016/misread-tsne/)
+- Chequen a: [@wattenberg2016how](https://distill.pub/2016/misread-tsne/) para una versión más detallada de cómo utilizar t-SNE bien
 - No es determinista
 :::
 
@@ -77,7 +77,7 @@ Pero distorsiona estructura global.
 
 :::
 
-## Categorización de texto
+## Clasificación de texto
 
 La categorización de texto consiste en asignar una o más etiquetas a un documento
 a partir de su contenido.
@@ -85,12 +85,14 @@ a partir de su contenido.
 
 ### Tipos de clasificación supervisada:
 
-- **Binaria**: Dos clases posibles (ser o no ser)
+- **Binaria**: Dos clases posibles (*ser o no ser*)
 - **Multiclase**: Más de dos clases mutuamente excluyentes (positivo / neutral / negativo)
 - **Multi-etiqueta**: Un documento puede pertenecer a varias clases simultáneamente. 
 	- "Derecho penal" + "Corrupción" + "Procedimiento"
 
-## Aprendizaje supervisado en texto
+## Clasificación de texto
+
+### *Aprendizaje supervisado en texto*
 
 - Requiere un corpus de etiquetado
 
@@ -111,24 +113,143 @@ En texto, ese espacio suele ser de alta dimensión (TF-IDF o embeddings).
 :::
 
 
-## Algoritmos frecuentes en clasificación de texto
+## Clasificación de texto
 
-- **Naive Bayes**
-  - Basado en probabilidades condicionales
-  - Asume independencia entre palabras
-  - Rápido y buen baseline
+### Algoritmos más utilizados
 
-- **Regresión Logística**
-  - Modelo lineal discriminativo
-  - Muy fuerte en texto con TF-IDF
 
-- **Support Vector Machines (SVM)**
-  - Funciona muy bien en espacios de alta dimensión
+:::: {.columns}
+::: {.column style="width:45%; font-size: 0.6em;"}
 
-- **Random Forest**
-  - Captura interacciones no lineales
+**Naive Bayes**
+
+- Teorema de Bayes para calcular la probabilidad de que un documento pertenezca a cada clase, y elige la más probable: 
+
+- *¿Cuál es la clase más probable dado que observé estas palabras*
+
+$$P(c|d) \propto P(c) \times P(d |c)$$
+
+- A pesar de su supuesto de independencia entre palabras funciona bien para clasificación de texto (ver notebook)
+- Rápido, robusto y es un buen baseline
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:45%; font-size: 0.6em;"}
+
+**Regresión Logística**
+
+- Aprende una frontera lineal que separa documento en el espacio de palabras
+- Funciona muy bien en texto con TF-IDF
+- Muchas palabras son altamente discriminativas por lo que se distingue bien entre clases
+
+
+![De AxMéxico](imgs/rl.png)
+
+:::
+::::
+
+
+
+## Clasificación de texto
+
+### Algoritmos más utilizados
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+
+**Support Vector Machines (SVM)**
+
+- Maximiza la distancia entre las clases
+	- Los puntos más cercanos al margen determinan la frontera
+
+![@vajjala2020practical](imgs/svd.png)
+
+:::
+::: {.column width="10%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:45%; font-size: 0.6em;"}
+
+
+**Random Forest**
+
+- Captura interacciones no lineales
+
+![Medium: [Random Forest In-Depth](https://medium.com/@fraidoonomarzai99/random-forest-in-depth-f0556817c40b)](imgs/rf.png)
+
+:::
+::::
+
+
+
+:::{.notes}
+
+- SVM aprende el límite óptimo que diferencia una categoría de otra de tal manera que la distancia entre puntos es el máximo entre clases. Es robusto en variaciones y ruido pero tarda mucho en entrenarse, y no se puede escalar en grandes cantidades de datos. 
+- En problemas de texto, los modelos lineales (Logistic, SVM) suelen ser muy competitivos,
+porque el espacio ya es altamente discriminativo cuando usamos TF-IDF.
+
+
+:::
+
+
+## Clasificación de texto
+
+### Consideraciones
+
+:::: {.columns}
+
+::: {.column style="width:45%; font-size:0.7em;"}
+
+**¿Por qué suele funcionar bien?**
+
+- Muchos temas utilizan vocabulario distintivo:
+
+  - Derecho: `juez, corte, evidencia`
+  - Puertos: `contenedor, terminal, patio`
+
+- TF-IDF reduce el peso de palabras comunes y resalta términos informativos.
+
+- En muchos casos bastan pocos datos etiquetados para aprender una frontera de decisión útil.
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column style="width:45%; font-size:0.7em;"}
+
+**¿Qué hace difícil la clasificación de texto?**
+
+- Alta dimensionalidad del espacio de palabras
+- Vocabulario grande y disperso
+- Clases desbalanceadas
+- Ambigüedad semántica: una palabra puede tener varios significados
+- Dependencia del dominio: el lenguaje cambia entre contextos
+
+:::
+
+::::
+
+:::{.notes}
+
+TF-IDF reduce ruido porque:
+- baja peso a palabras comunes
+- sube palabras discriminativas.
+- (`n_col=vocab`)
+
+- En NLP, muchas veces el éxito no viene del modelo, sino de cómo el lenguaje organiza naturalmente los datos.
+
+:::
+
+
 
 ## Topic Modeling
+### *Aprendizaje no supervisado en texto*
 
 Conjunto de métodos no supervisados cuyo objetivo es:
 
@@ -138,11 +259,13 @@ Conjunto de métodos no supervisados cuyo objetivo es:
 	- Identifica los temas principales	con una mezcla palabras clave
 	- Interpreta una estructura temática emergente
 
-## Métodos comunes de Topic Modeling
-
+## Topic Modeling
+### Métodos más comunes
 
 - **LSA (Latent Semantic Analysis)**
-
+  - SVD sobre matriz TF-IDF
+  - Produce representación aproximada con cierto número de dimensiones deseadas
+	
 - **LDA (Latent Dirichlet Allocation)**
   - Enfoque probabilístico para descubir los temas ocultos en el texto
   - Cada documento es una mezcla de tópicos
@@ -150,7 +273,9 @@ Conjunto de métodos no supervisados cuyo objetivo es:
   - El modelo estima las distribuciones documento–tópico y tópico–palabra
 mediante métodos aproximados 
 
-## Aplicaciones
+## Topic Modeling
+
+### Aplicaciones
 
 - Explorar grandes colecciones de texto
 - Organizar documentos por temática
@@ -159,7 +284,8 @@ mediante métodos aproximados
 - Análisis exploratorio en investigación social
 
 
-## Interpretación de un tópico
+## Topic Modeling
+### Interpretación de un tópico
 
 - Un tópico no es una etiqueta explícita.
 - Es un conjunto de palabras con alta probabilidad conjunta. Ejemplo:
@@ -179,6 +305,8 @@ mediante métodos aproximados
 
 ## Clustering de documentos
 
+### *Aprendizaje no supervisado en texto*
+
 - Agrupar documentos similares (por proximidad geométrica).
 	- Basado en medidas de similitud (coseno, distancia euclídea).
 
@@ -187,7 +315,7 @@ mediante métodos aproximados
 
 ## Clustering de documentos
 
-### Métodos comunes:
+### Métodos comunes
 
 - **K-means**
   - Requiere definir número de clusters (k)
@@ -308,7 +436,8 @@ Para el modelo CT:
 
 ![@bifari2024text](imgs/resultados_crime2.png)
 
-# Ejemplo 2
+# Ejemplo 2 {background-color="#fdede8"}
+
 
 - Buscadores de empleo
 
@@ -413,14 +542,12 @@ Para el modelo CT:
 
 
 ---
+
 ## Proceso de clasificación de la mercancía (75%)
 ### Paso 3
 
 
 ![-](imgs/dm.png)
-
-# Ejemplo {background-color="#fdede8"}
-- 
 
 
 

@@ -1,6 +1,6 @@
 ---
-title: Modelado de texto con Machine Learning
-subtitle: "Material 05"
+title: Deep Learning and NLP
+subtitle: "Material 06"
 format: clean-revealjs
 html-math-method:
   method: mathjax
@@ -22,6 +22,20 @@ bibliography: references.bib
 
 
 # Modelado de texto {background-color="#fdede8"}
+
+
+## Embedding modernos 
+
+- Más utilizados para similitud semántica
+
+- Sentence-BERT (SBERT)
+
+- Basado en BERT
+
+- Embeddings a nivel frase/documento
+- Genera embeddings
+- Modelo de secuencia (NN)
+- Predice etiquetas NER
 
 
 
