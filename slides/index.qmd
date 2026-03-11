@@ -42,19 +42,24 @@ Embeddings, similitud y espacio vectorial.
 
 ### 05: Modelado con ML
 
+Clasificación de texto, topic modeling, clustering, recuperación de información
+
+
 - [Slides 05](s05-modelado-ml.html)
+
+### 06: Deep Learning and NLP
+
+DL para NLP, aplicaciones
+
+- [Slides 06](s07-deep-learning-nlp.html)
 
 
 ## Working progress
 
-### 06: Deep Learning and NLP
-
-- [Slides 07](s07-deep-learning-nlp.html)
-
 
 ### 07: Record Linkage
 
-- [Slides 06](s06-record-linkage.html)
+- [Slides 07](s06-record-linkage.html)
 
 ### 08: Ética
 

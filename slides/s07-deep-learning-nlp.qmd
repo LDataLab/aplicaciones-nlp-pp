@@ -20,23 +20,477 @@ execute:
 bibliography: references.bib
 ---
 
+# *Deep learning* {background-color="#fdede8"}
 
-# Modelado de texto {background-color="#fdede8"}
+Panorama general
+
+## Recapitulando
+
+### Hasta ahora vimos:
+
+:::: {.columns}
+::: {.column style="width:60%; font-size: 0.8em;"}
 
 
-## Embedding modernos 
+- BoW
+- TF-IDF
+- Word embeddings clásicos
+	- Word2Vec
+	- GloVe
+	- FastText
 
-- Más utilizados para similitud semántica
+Estos modelos representan palabras individuales como vectores *estáticos*. 
 
-- Sentence-BERT (SBERT)
+- Una palabra un vector fijo
+	- El vector refleja el **contexto promedio** de todas las veces que apareció en el corpus de entrenamiento.
 
-- Basado en BERT
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:35%; font-size: 0.8em;"}
 
-- Embeddings a nivel frase/documento
-- Genera embeddings
-- Modelo de secuencia (NN)
-- Predice etiquetas NER
 
+**Limitaciones**: 
+
+- No representan bien oraciones completas
+- El significado depende del contexto
+- La palabra tiene un solo embedding
+ 
+
+:::
+::::
+
+
+:::{.notes}
+
+
+:::
+
+
+
+## *Deep learning*
+
+- Basada en arquitecturas de redes neuronales con múltiples capas. 
+- El modelo aprende patrones, relaciones, representaciones útiles directamente a partir de los datos.
+
+	> En lugar de que nosotros decidamos qué features son relevantes, la red neuronal las aprende sola directamente de los datos.
+
+
+:::{.notes}
+
+
+:::
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+![](imgs/dl_1.png)
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+![](https://www.prohealth.com/cdn/shop/articles/pretty_brain_neurons_sized.jpg?v=1628101387)
+:::
+::::
+
+## Neurona
+
+
+:::: {.columns}
+::: {.column style="width:35%; font-size: 0.6em;"}
+
+Unidad fundamental del cerebro
+
+- Dentritas: Son receptores
+- Axomas: Son transmisores de señales
+- Sinapsis: Conexión con otras neuronas
+
+El información viene de la vista, olfato, ojos, etc, y se procesa en nuestro cerebro. 
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+
+
+![](imgs/neurona.png)
+
+:::
+::::
+
+
+
+
+## Perceptrón
+
+:::: {.columns}
+::: {.column style="width:35%; font-size: 0.6em;"}
+
+
+Unidad básica de una red neuronal artificial
+
+- Mimetiza la estructura y funcionalidad de neurona.
+- Clasificador binario que combina features con pesos, aplica sesgo y para el resultado a una función de activación para hacer la predicción
+
+$$y = f(w_1 x_1 + w_2 x_2 + ... + w_n x_n + b)$$
+
+Donde: 
+
+- $w_i$ →  son pesos que se aprenden
+- $x_i$ →  input features         
+- $b$ → sesgo
+- $f$ → función de activación
+
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:60%; font-size: 0.6em;"}
+
+
+![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Guw3Xjy9X1frUoQAex2J7w.jpeg)
+
+```
+inputs:  [0.5, 0.8, 0.2]
+pesos:   [0.3, 0.9, 0.1]
+suma:    (0.5×0.3) + (0.8×0.9) + (0.2×0.1) = 0.89
+output:  f(0.89)  ← función de activación
+```
+
+
+
+:::
+::::
+
+:::{.notes}
+
+DL se inspiró por la estructura y funcionamiento del cerebro humano, en particular cómo funcionan las neuronas. Éstas, están intercontectadas dentro del cerebro y procesan información a través de señales eléctricas y químicas. Así las neuronas artificiales, están interconectadas y procesan información pasando señales entre ellas. 
+
+
+:::
+
+
+## *Why Deep?*
+
+Una red neuronal profunda tiene múltiples capas apiladas. Cada capa aprende a detectar patrones cada vez más abstractos
+
+
+
+
+
+
+
+## *Deep Learning* para NLP
+
+### Panorama general
+
+
+
+- En NLP estas redes aprenden representaciones de texto
+- Las nuevas arquitecturas evolucionaron para resolver el problema del contexto
+
+	- RNN → LSTM → CNN (para clasificación) → Transformers
+
+
+## Redes Recurrentes
+
+### RNN
+
+- Procesan texto de forma secuencial (izquierda a derecha)
+- Tienen memoria temporal: cada paso actualiza el estado oculto con la palabra nueva
+- Cada paso depende del anterior
+
+```
+The → cat → sat → on → the → mat
+```
+
+- **Problema**: memoria de corto alcance - en textos largos "olvidan" el contexto inicial (*vanishing gradient*)
+
+
+
+
+:::{.notes}
+
+- Las oraciones se leen de izquierda y derecha (varios idiomas). Un modelo que progresivamente pueda 
+leer un texto de la misma manera puede ser muy útil..
+- RNNs fueron especialmente diseñadas para mantener el aprendizaje y procesamiento de manera secuencial. 
+- Tienen unidades neuronales que son capaces de recordar lo que han procesado hasta ese momento. 
+- La memoria es temporal y la información se almacena y se actualiza con cada paso conforme la RNN lee la 
+siguiente palabra en el input. 
+- El problema de las RNN es que no pueden recordar contextos más largos (olvidadizas), por lo que en texto
+muy largos no tienen buen desempeño. 
+
+
+:::
+
+## Long short-term memory
+
+### LSTM
+
+- Inventadas para mitigar el olvido de las RNN
+- Agregar mecanismos de memoria que decidan:
+	- qué información guardar 
+	- qué información olvidar
+- Introducen puertas (forget gate, input gate, output gate) deciden qué recordar y qué desechar
+- Mucho mejor con dependencias de largo plazo, pero siguen siendo secuenciales (lentas de entrenar)
+
+Ventajas: 
+	- Mejor manejo de contexto largo
+	- Mejor desempeño de texto
+
+:::{.notes}
+
+- Se creo la LSTMs, se inventaron para mitigar lo olvidadizas de las RNN. 
+- Las LSTMs dejan ir contexto irrelevante y solo recuerdan la parte del texto que se necesita para resolver las tareas.
+
+:::
+
+## Gated Recurrent Unit
+
+### GRU
+
+- Versión simplificada de LSTM, muy usada en la práctica.
+
+
+
+
+## Convolutional Neural Networks
+### CNN
+
+- Originalmente diseñadas para imágenes, adaptadas para NLP
+- Cada palabra se reemplaza por su embedding, aplicando filtros sobre ventanas de palabras
+- Aplican **filtros sobre secuencias de palabras**
+- Muy buenas para clasificación de texto (captura n-gramas locales)
+- Ventaja computacional sobre RNN: paralelizables
+- Limitación: no capturan dependencias de largo alcance
+
+Proceso: 
+	1. Convertir cada palabra en un embedding
+	2. Aplicar filtros que detectan patrones locales
+
+
+## Limitaciones de RNN/LSTM/CNN
+
+Todos estos modelos tienen problemas importantes:
+
+1. Procesan texto secuencialmente
+
+2. Son difíciles de paralelizar
+
+3. No capturan bien relaciones entre palabras distantes
+
+Esto llevó al desarrollo de una nueva arquitectura:
+
+**Transformers**
+
+## Transformers 
+
+> Attention is All you Need (2017)
+
+En lugar de leer el texto secuencialmente, el modelo puede mirar todas las palabras al mismo tiempo.
+
+Esto se logra con el mecanismo de:
+
+self-attention
+
+- No procesan el texto de forma secuencial - ven toda la secuencia a la vez
+- Cada palabra se representa en función de todas las demás palabras en la oración
+- Esto se logra con self-attention: para cada palabra, el modelo aprende a cuánta atención ponerle a cada otra palabra del contexto
+
+
+- Los modelos basados en transformers producen embeddings contextuales.
+
+- Esto significa que el embedding de una palabra se recalcula dependiendo de la oración.
+
+
+:::{.notes}
+
+- Modelan el contexto textual pero no en una manera secuencial
+- Dada una palabra en un corpus, observa todas las palabras alrededor y representan cada palabra con respecto a su contexto. 
+	- Mirar a las palabras alrededor se conoce como *self-attention*
+
+Cada palabra sigue teniendo su propio vector, pero ese vector se recalcula dinámicamente según las otras palabras de la oración.
+
+
+Es decir, "banco" empieza con un vector inicial, pero al pasar por las capas de self-attention, ese vector se mezcla y ajusta con la información de las palabras que lo rodean.
+En la oración "fui al banco a depositar dinero", la palabra "banco" termina con un vector parecido al de conceptos financieros porque "depositar" y "dinero" le aportan ese contexto.
+En "me senté en el banco del parque", el mismo "banco" termina con un vector completamente distinto porque "senté" y "parque" jalan el vector hacia otro espacio semántico.
+
+:::
+
+
+## Transformers
+### Self-attention
+
+- Genera tres vectores por cada palabra: Query, Key, Value
+- El score de atención entre dos palabras = similitud entre su Q y su K
+- El output es una suma ponderada de los Values que es una representación contextualizada
+
+- Permite que cada palabra observe todas las demás palabras de la oración
+
+- Cada palabra obtiene una representación basada en todo el contexto
+
+> "¿A cuáles de las otras palabras de esta oración le debo prestar atención para entender qué significa esta palabra aquí?"
+
+Y el vector final de esa palabra es una combinación ponderada de todas las demás palabras, donde el peso de cada una depende de qué tan relevante es para el contexto.
+
+
+## Transformers
+### Un poco del proceso
+
+El proceso es algo así:
+
+1. Cada palabra empieza con un embedding inicial
+(similar a word2vec)
+
+bank → vector inicial
+river → vector inicial
+
+2. Luego el transformer actualiza esos vectores usando self-attention.
+
+3. Después de varias capas del transformer, el embedding de cada palabra se vuelve dependiente del contexto.
+
+## Transformers
+### Positional encoding
+
+- Los tranformers no tienen noción de orden inherente, hay que dársela explícitamente
+
+
+## Tranformers
+### Arquitectura encoder-decoder 
+
+ Autoencoders
+
+- Es un tipo diferente de red que se utiliza para comprimir un embedding.
+
+
+- Encoder models
+	- Bert
+- decoder models
+	- GPT
+
+
+## Transformers
+### Multi-head attention 
+
+- Correr self-attention varias veces en paralelo para caputrar distintos tipos de relaciones
+
+
+## Transfer learning
+
+Tomar un modelo que preentrenado en otro conjunto de datos grande y ajustarlo (fine-tune) para que se adapte a tu nuevo conjunto de datos. 
+
+- Es menos costoso que entrenar desde cero. 
+
+- Pretrain luego fine-tune
+	- Pretrain: el modelo aprende representaciones generales del lenguaje (enormes corpus)
+	- Fine-tune: se ajusta con tus datos etiquetados para tu tarea concreta
+
+
+- Transfieres aprendizaje de un modelo a otro modelo
+
+- ¿¿¿¿¿¿¿ por qué fue revolucionario??????
+
+- Los transformers permitieron crear modelos preentrenados como:
+	- BERT
+	- GPT
+	- ROBERTA
+	- T5
+
+Estos modelos se entrenan con grandes cantidaades de texto. 
+
+- Luego se pueden adaptar a tareas específicas
+
+
+
+
+# Modelos de lenguaje {background-color="#fdede8"}
+
+
+
+## ¿Qué es un modelo de lengauje?
+
+Un modelo de lenguaje aprende:
+
+> P(next word | previous words)
+
+- La probabilidad de la siguiente palabra dada la secuencia anterior
+
+```
+
+El gato se sentó en el ___
+
+```
+
+- tapete
+- silla
+- piso
+
+
+Es básicamente un modelo estadístco que adivina la siguiente palabra (token) basado en todo lo que ha visto hasta el momento. 
+
+El mecanismo de atención es el componente que se entrena de un LLM que decide cuáles en cuales tokens enfocarse cuando se va a generar la siguiente palabra. 
+
+
+## Tokenización moderna
+
+- BPE
+- WordPiece
+- SentencePiece
+
+## LLMs
+### Large Language Models 
+
+Son modelos de lenguaje basados en transformers entrenados con enormes corpus
+
+> Predecir el siguiente token dado el contexto previo.
+
+
+Un modelo de lenguaje es una función que toma una secuencia de palabras y regresa una distribución de probabilidad sobre todas las posibles palabras consiguientes en esa oración. 
+
+## Atención en LLMs
+
+El mecanismo de attention es el componente entrenable que decide:
+
+> qué tokens del contexto son más importantes para generar el siguiente token.
+
+Cada palabra recibe un peso de atención respecto a las demás.
+
+Esto permite modelar relaciones complejas dentro del texto.
+
+
+
+
+:::{.notes}
+
+
+
+
+
+
+:::
+
+
+
+https://jalammar.github.io/illustrated-transformer/
+
+https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+
+
+https://jalammar.github.io/illustrated-bert/
+
+https://language-agent-tutorial.github.io/
 
 
 
