@@ -55,8 +55,14 @@ Estos modelos representan palabras individuales como vectores *estáticos*.
 
 - No representan bien oraciones completas
 - El significado depende del contexto
-- La palabra tiene un solo embedding
- 
+- Una misma palabra siempre tiene el mismo vector 
+	- polisemia
+
+
+```
+bank (financial institution)
+bank (river bank)
+```
 
 :::
 ::::
@@ -72,15 +78,9 @@ Estos modelos representan palabras individuales como vectores *estáticos*.
 ## *Deep learning*
 
 - Basada en arquitecturas de redes neuronales con múltiples capas. 
-- El modelo aprende patrones, relaciones, representaciones útiles directamente a partir de los datos.
+	- El modelo aprende patrones, relaciones y/o representaciones útiles directamente de los datos.
 
-	> En lugar de que nosotros decidamos qué features son relevantes, la red neuronal las aprende sola directamente de los datos.
-
-
-:::{.notes}
-
-
-:::
+	> En lugar de que nosotros decidamos qué features son relevantes, la red neuronal las aprende sola esa *relevancia* de los datos.
 
 :::: {.columns}
 ::: {.column style="width:40%; font-size: 0.6em;"}
@@ -97,21 +97,23 @@ Estos modelos representan palabras individuales como vectores *estáticos*.
 :::
 ::::
 
+	Su planteamiento se basa en el funcionamiento del cerebro humano.
+
+
+
 ## Neurona
 
-
 :::: {.columns}
-::: {.column style="width:35%; font-size: 0.6em;"}
 
-Unidad fundamental del cerebro
+::: {.column style="width:35%; font-size: 0.7em;"}
 
-- Dentritas: Son receptores
-- Axomas: Son transmisores de señales
-- Sinapsis: Conexión con otras neuronas
+Unidad fundamental del sistema nervioso.
 
-El información viene de la vista, olfato, ojos, etc, y se procesa en nuestro cerebro. 
+- **Dendritas:** reciben señales de otras neuronas.  
+- **Axones:** transmiten señales hacia otras neuronas.  
+- **Sinapsis:** conexión a través de la cual las neuronas se comunican.
 
-
+La información proveniente de nuestros sentidos (vista, oído, olfato, etc.) se transmite entre neuronas y se procesa en el cerebro.
 
 :::
 ::: {.column width="5%"}
@@ -137,17 +139,19 @@ El información viene de la vista, olfato, ojos, etc, y se procesa en nuestro ce
 
 Unidad básica de una red neuronal artificial
 
-- Mimetiza la estructura y funcionalidad de neurona.
-- Clasificador binario que combina features con pesos, aplica sesgo y para el resultado a una función de activación para hacer la predicción
+- Está inspirado en el funcionamiento de una neurona
+- Funciona como un clasificador binario
+- Combina features de entradas con pesos, aplica sesgo y pasa el resultado a una función de activación para producir una predicción
+- Word2Vec y FastText utilizan redes neuronales muy simples
 
 $$y = f(w_1 x_1 + w_2 x_2 + ... + w_n x_n + b)$$
 
 Donde: 
 
-- $w_i$ →  son pesos que se aprenden
 - $x_i$ →  input features         
+- $w_i$ →  son pesos que se aprenden durante el entrenamiento
 - $b$ → sesgo
-- $f$ → función de activación
+- $f$ → función de activación 
 
 
 
@@ -159,7 +163,7 @@ Donde:
 ::: {.column style="width:60%; font-size: 0.6em;"}
 
 
-![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Guw3Xjy9X1frUoQAex2J7w.jpeg)
+![](https://miro.medium.com/v2/resize:fit:4800/format:webp/1*R4URwrvWIH2MjzrI2vI7dA.png)
 
 ```
 inputs:  [0.5, 0.8, 0.2]
@@ -177,30 +181,122 @@ output:  f(0.89)  ← función de activación
 
 DL se inspiró por la estructura y funcionamiento del cerebro humano, en particular cómo funcionan las neuronas. Éstas, están intercontectadas dentro del cerebro y procesan información a través de señales eléctricas y químicas. Así las neuronas artificiales, están interconectadas y procesan información pasando señales entre ellas. 
 
+Word2Vec y FastText usan redes neuronales muy simples, mientras que GloVe ni siquiera es realmente una red neuronal, sino un método de factorización basado en conteos globales.
 
+
+![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Guw3Xjy9X1frUoQAex2J7w.jpeg)
 :::
 
 
 ## *Why Deep?*
 
-Una red neuronal profunda tiene múltiples capas apiladas. Cada capa aprende a detectar patrones cada vez más abstractos
+
+
+Una red neuronal profunda es una red neuronal artificial con múltiples capas
+
+![](imgs/multicapa.png)
 
 
 
+> Las redes neuronales son funciones muy flexibles capaces de aprender representaciones complejas de los datos.
+
+:::{.notes}
+
+Cada capa aprende representaciones progresivamente más complejas.
+
+Intuitivamente, en texto podríamos pensar en algo así:
+
+- capa 1 → palabras  
+- capa 2 → frases o combinaciones de palabras  
+- capa 3 → significado contextual  
+
+Las capas intermedias aprenden **representaciones útiles para la tarea final**.
+
+:::
+
+---
+
+### ¿Cómo aprende una red?
+
+![](imgs/backProp.png)
+
+	0. La red hace una predicción con sus pesos actuales (al inicio, aleatorios)
+	1. Se calcula el error entre la predicción y la respuesta correcta → loss
+	2. Ese error se propaga hacia atrás por toda la red → backpropagation
+	3. Cada peso se ajusta un poco para reducir el error → gradient descent
+	4. Se repite miles de veces
+	
+
+
+---
+
+### Ventajas
+
+Las redes neuronales profundas permiten:
+
+- aprender representaciones del texto directamente a partir de los datos
+- capturar dependencias entre palabras
+- generalizar mejor a ejemplos nuevos
+- escalar mejor con más datos y modelos más grandes, lo que con frecuencia mejora el desempeño
+
+> Las distintas arquitecturas de deep learning (RNN, CNN, transformers) son distintas formas de organizar estas capas para procesar datos y capturar diferentes tipos de patrones.
+
+---
+
+### ¿Por qué si es tan poderoso DL, no siempre se usa en organizaciones?
+
+1. Tamaño de datos: DL funciona mejor con muchos datos
+	- Cientos de miles o millones
+
+2. Costo computacional:
+	- GPUs (procesamiento paralelo, con muchos núcleos pequeños para tareas simultáneas)
+		- CPU: Tareas secuenciales complejas con pocos núcleos (RL)
+	- Infraestructura especializada
+	- Más tiempo de entrenamiento
+
+3. Mantenimiento difícil
+	- Los modelos simples son más fáciles de mantener, desplegar, monitorear
+
+4. Difícil de intrepretar porque mucho de los pesos se queda en las capas ocultas
+
+
+---
+
+### Regla práctica
+
+Empieza con modelos simples y justifica la complejidad solo si los resultados la requieren.
+
+DL suele ser más útil cuando:
+
+- el volumen de datos lo justifica
+- la tarea realmente lo requiere
+- el lenguaje es complejo, ambiguo o multilingüe
+- la mejora en desempeño tiene suficiente impacto para justificar el costo
 
 
 
-
-## *Deep Learning* para NLP
-
-### Panorama general
-
+# *Deep Learning* para NLP {background-color="#fdede8"}
 
 
 - En NLP estas redes aprenden representaciones de texto
-- Las nuevas arquitecturas evolucionaron para resolver el problema del contexto
+- Las nuevas arquitecturas evolucionaron para modelar mejor el contexto
 
-	- RNN → LSTM → CNN (para clasificación) → Transformers
+> La diferencia entre estas arquitecturas no está solo en que usan embeddings, sino en **cómo procesan la secuencia y cómo incorporan el contexto**.
+
+
+
+
+
+:::{.notes}
+
+
+La representación interna del embéding aunque sea estático sí depende del contexto previo. 
+
+- Es decir lo que cambia con respecto a w2v es cómo se procesa la secuencia de embeddings para llegar a la representación final. 
+
+:::
+
+
 
 
 ## Redes Recurrentes
@@ -208,14 +304,20 @@ Una red neuronal profunda tiene múltiples capas apiladas. Cada capa aprende a d
 ### RNN
 
 - Procesan texto de forma secuencial (izquierda a derecha)
-- Tienen memoria temporal: cada paso actualiza el estado oculto con la palabra nueva
-- Cada paso depende del anterior
+- La memoria es temporal y la información se almacena y se actualiza con cada paso conforme la RNN lee la siguiente palabra en el input. 
+- Estado actual: $h_t = f(h_{t-1}, x_t)$
+- Ejemplo: 
 
 ```
-The → cat → sat → on → the → mat
+"El banco cerró tarde"
+→ lee "El" → estado 1
+→ lee "banco" + estado 1 → estado 2
+→ lee "cerró" + estado 2 → estado 3 ...
+
 ```
 
 - **Problema**: memoria de corto alcance - en textos largos "olvidan" el contexto inicial (*vanishing gradient*)
+	- Como un teléfono descompuesto: las palabras del inicio se van diluyendo
 
 
 
@@ -226,33 +328,33 @@ The → cat → sat → on → the → mat
 leer un texto de la misma manera puede ser muy útil..
 - RNNs fueron especialmente diseñadas para mantener el aprendizaje y procesamiento de manera secuencial. 
 - Tienen unidades neuronales que son capaces de recordar lo que han procesado hasta ese momento. 
-- La memoria es temporal y la información se almacena y se actualiza con cada paso conforme la RNN lee la 
-siguiente palabra en el input. 
 - El problema de las RNN es que no pueden recordar contextos más largos (olvidadizas), por lo que en texto
 muy largos no tienen buen desempeño. 
 
 
 :::
 
-## Long short-term memory
+## Long Short-Term Memory
 
 ### LSTM
 
-- Inventadas para mitigar el olvido de las RNN
-- Agregar mecanismos de memoria que decidan:
+- Igual que RNN, sus embeddings son estáticos y su procesamiento secuencial
+- La diferencia es que tiene *compuertas* como mecanismos que deciden:
 	- qué información guardar 
 	- qué información olvidar
-- Introducen puertas (forget gate, input gate, output gate) deciden qué recordar y qué desechar
-- Mucho mejor con dependencias de largo plazo, pero siguen siendo secuenciales (lentas de entrenar)
-
-Ventajas: 
+	- qué actualizar
+- Inventadas para mitigar el olvido de las RNN
 	- Mejor manejo de contexto largo
 	- Mejor desempeño de texto
+
+- Las LSTMs dejan ir contexto irrelevante y solo recuerdan la parte del texto que se necesita para resolver las tareas.
 
 :::{.notes}
 
 - Se creo la LSTMs, se inventaron para mitigar lo olvidadizas de las RNN. 
-- Las LSTMs dejan ir contexto irrelevante y solo recuerdan la parte del texto que se necesita para resolver las tareas.
+
+- Mucho mejor con dependencias de largo plazo, pero siguen siendo secuenciales (lentas de entrenar)
+
 
 :::
 
@@ -260,7 +362,11 @@ Ventajas:
 
 ### GRU
 
-- Versión simplificada de LSTM, muy usada en la práctica.
+- Versión simplificada de LSTM, que intenta resolver el mismo problema (el olvido de las RNN) pero con menos complejidad.
+
+- Muy usada en la práctica.
+
+- GRU es básicamente el último refinamiento antes de que los Transformers cambiaran el paradigma completo.
 
 
 
@@ -269,40 +375,52 @@ Ventajas:
 ### CNN
 
 - Originalmente diseñadas para imágenes, adaptadas para NLP
-- Cada palabra se reemplaza por su embedding, aplicando filtros sobre ventanas de palabras
 - Aplican **filtros sobre secuencias de palabras**
 - Muy buenas para clasificación de texto (captura n-gramas locales)
 - Ventaja computacional sobre RNN: paralelizables
-- Limitación: no capturan dependencias de largo alcance
-
-Proceso: 
-	1. Convertir cada palabra en un embedding
-	2. Aplicar filtros que detectan patrones locales
+- Toma los embeddings de todas las palabras a la vez (como una matriz)
+- Desliza filtros sobre ventanas de 2, 3, 4 palabras para detectar patrones locales
+- Muy buena para capturar frases cortas relevantes ("no me gustó", "muy bueno")
+- Limitación: no tiene noción de dependencias largas ni de orden global
 
 
 ## Limitaciones de RNN/LSTM/CNN
 
 Todos estos modelos tienen problemas importantes:
 
-1. Procesan texto secuencialmente
+1. Procesan texto secuencialmente (palabra por palabra) `w1 → w2 → w3 → w4 → w5`
+	- Son difíciles de paralelizar
+	- Entrenamiento lento
 
-2. Son difíciles de paralelizar
+2. Dependencias largas:
 
-3. No capturan bien relaciones entre palabras distantes
+	- No capturan bien relaciones entre palabras distantes
 
-Esto llevó al desarrollo de una nueva arquitectura:
+```
+The book that I bought yesterday at the store was very interesting
+```
 
-**Transformers**
+	- Book lejos de interesting 
 
-## Transformers 
+
+Esto llevó al desarrollo de una nueva arquitectura: **Transformers**
+
+
+- Cada palabra puede mirar todas las palabras de la oración al mismo tiempo, procesan la información en paralelo
+
+
+---
+
+# Transformers {background-color="#fdede8"}
+
 
 > Attention is All you Need (2017)
 
+## Transformers
+
 En lugar de leer el texto secuencialmente, el modelo puede mirar todas las palabras al mismo tiempo.
 
-Esto se logra con el mecanismo de:
-
-self-attention
+Esto se logra con el mecanismo de self-attention
 
 - No procesan el texto de forma secuencial - ven toda la secuencia a la vez
 - Cada palabra se representa en función de todas las demás palabras en la oración
@@ -361,6 +479,13 @@ river → vector inicial
 
 3. Después de varias capas del transformer, el embedding de cada palabra se vuelve dependiente del contexto.
 
+Los transformer calculan los embeddings contextuales para cada palabra (cada palabra tienen un vector distinto dependiendo de la oración y luego pueden producir un embedding de la oración (producen un vector que representa toda la oración. 
+
+```
+word + context → vector contextual
+```
+
+
 ## Transformers
 ### Positional encoding
 
@@ -402,6 +527,8 @@ Tomar un modelo que preentrenado en otro conjunto de datos grande y ajustarlo (f
 
 - ¿¿¿¿¿¿¿ por qué fue revolucionario??????
 
+## Transfer learning
+
 - Los transformers permitieron crear modelos preentrenados como:
 	- BERT
 	- GPT
@@ -413,17 +540,25 @@ Estos modelos se entrenan con grandes cantidaades de texto.
 - Luego se pueden adaptar a tareas específicas
 
 
+---
+
+
+- BERTopic
+
+- BERT para clasificar
+
+- Roberta
+
+---
+
 
 
 # Modelos de lenguaje {background-color="#fdede8"}
 
 
-
 ## ¿Qué es un modelo de lengauje?
 
-Un modelo de lenguaje aprende:
-
-> P(next word | previous words)
+Un modelo de lenguaje aprende: `P(next word | previous words)`
 
 - La probabilidad de la siguiente palabra dada la secuencia anterior
 
@@ -442,6 +577,91 @@ Es básicamente un modelo estadístco que adivina la siguiente palabra (token) b
 
 El mecanismo de atención es el componente que se entrena de un LLM que decide cuáles en cuales tokens enfocarse cuando se va a generar la siguiente palabra. 
 
+## Embeddings modernos
+
+- Embeddings modernos son a nivel frase o documento, vectores que representan:
+	- frases, párrafos o incluso documentos completos
+
+- Se calculan embedding de cada palabra condicionados por el contexto de la oración
+
+- Los modelos basado en transformers producen embeddings contextuales
+
+- El embedding de una palabra se recalcula dependiendo de la oración
+
+- La misma palabra produce vectores diferentes
+
+:::: {.columns}
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+Oración 1: 
+
+```
+I deposited money in the bank
+```
+
+embedding de bank cercano a: 
+
+```
+money
+loan
+finance
+```
+
+
+
+:::
+::: {.column width="5%"}
+<!-- empty column to create gap -->
+:::
+::: {.column style="width:40%; font-size: 0.6em;"}
+
+Cada palabra mira todas las demás palabras y decide cuáles son relevantes
+
+```
+We sat on the river bank
+
+```
+
+Por lo que presta más atención a estas palabras
+
+```
+river
+sat
+```
+
+:::
+::::
+
+
+## Lo que ocurre dentro del modelo
+
+1. Cada palabra empieza con un embedding inicial (similar a word2Vec)
+
+2. Luego el transformer actualiza esos vectores usando self-attention
+
+3. Después de varias capas del transformer, el embedding de cada palabra se vuele dependiente del contexto
+
+| palabra                   | embedding contextual |
+| ------------------------- | -------------------- |
+| bank (financial sentence) | vector A             |
+| bank (river sentence)     | vector B             |
+
+
+
+:::{.notes}
+
+
+Los embeddings modernos son la base de:
+
+búsqueda semántica
+
+RAG (Retrieval Augmented Generation)
+
+sistemas de recomendación
+
+agentes con LLMs
+
+:::
 
 ## Tokenización moderna
 
@@ -477,11 +697,15 @@ Esto permite modelar relaciones complejas dentro del texto.
 
 
 
+La diferencia clave con Transformers es que el contexto no queda guardado en un estado oculto separado, sino que modifica directamente el vector de la palabra. Por eso se dice que los embeddings de BERT son contextualizados: el vector de "banco" que sale de BERT ya "sabe" en qué contexto está, mientras que en una LSTM, "banco" siempre entra con el mismo vector y es el estado oculto el que intenta compensar eso.
 
 
 :::
 
 
+
+
+---
 
 https://jalammar.github.io/illustrated-transformer/
 
@@ -492,21 +716,6 @@ https://jalammar.github.io/illustrated-bert/
 
 https://language-agent-tutorial.github.io/
 
-
-
----
-
-### Medición de características
-
-- Score: 38/100 
-
-::: {.columns}
-
-![Tomado de @alammar2019illustrated](imgs/s1.png)
-
-:::
-
----
 
 
 ## Referencias

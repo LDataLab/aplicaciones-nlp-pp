@@ -586,20 +586,6 @@ La red aprende que "gato" y "perro" deben tener embeddings similares porque apar
 - Hay un tamaño del embedding 
  
 
-## GloVe (2014)
-
-### Global Vectors for Word Representation
-
-- Combina **estadísticas globales** del corpus (co-ocurrencias) con aprendizaje local 
-- Construye una matriz de co-ocurrencia palabra-palabra
-- Factoriza esta matriz para obtener embeddings densos
-
-### Ventaja principal
-Aprovecha información estadística de **todo el corpus** simultáneamente, no solo ventanas locales como Word2Vec
-
-**Resultado**: Embeddings más estables y consistentes
-
-
 ## FastText (2017)
 
 ### Embeddings a nivel de sub-palabras
@@ -615,6 +601,50 @@ Aprovecha información estadística de **todo el corpus** simultáneamente, no s
 **Ideal para**: Textos con errores tipográficos, neologismos, o lenguaje informal
 
 
+
+## GloVe (2014)
+
+### Global Vectors for Word Representation
+
+- Combina **estadísticas globales** del corpus (co-ocurrencias) con aprendizaje local 
+- Construye una matriz de co-ocurrencia palabra-palabra
+- Factoriza esta matriz para obtener embeddings densos
+
+### Ventaja principal
+Aprovecha información estadística de **todo el corpus** simultáneamente, no solo ventanas locales como Word2Vec
+
+**Resultado**: Embeddings más estables y consistentes
+
+## GloVe (2014)
+
+Se contruye una matriz:
+
+| palabra i | palabra j | frecuencia |
+| --------- | --------- | ---------- |
+| bank      | money     | 120        |
+| bank      | loan      | 85         |
+| bank      | river     | 30         |
+
+
+Luego se busca enconrar vectores que reproduzcan esas relaciones. Utilizando factorización de matrices, aproximando:
+
+$$ w_i^T w_j \approx log (X_{ij})$$
+
+Donde $X_{ij}$ es cuántas veces aparecen juntas las palabras. 
+
+
+:::{.notes}
+
+Word2Vect usa una red neuronal `capa de entrada → capa oculta (embedding)  → capa salids`. En el entrenamiento ajusta los pesos de la rede para que palabras que aparecen juntas tengan vectores similares. 
+
+FastTex es, básicamente, una extensión de Word2Vec. La diferencia es que se representan las palabras como n-gramas. Entonces el embedding de la palabra es la combinación de sus subcomponentes. 
+
+
+Glove: Estadísticas globales de co-ocurrencia. 
+
+
+
+:::
 
 
 ## Referencias
