@@ -68,12 +68,6 @@ bank (river bank)
 ::::
 
 
-:::{.notes}
-
-
-:::
-
-
 
 ## *Deep learning*
 
@@ -290,7 +284,7 @@ DL suele ser más útil cuando:
 :::{.notes}
 
 
-La representación interna del embéding aunque sea estático sí depende del contexto previo. 
+La representación interna del embedding aunque sea estático sí depende del contexto previo. 
 
 - Es decir lo que cambia con respecto a w2v es cómo se procesa la secuencia de embeddings para llegar a la representación final. 
 
@@ -324,13 +318,12 @@ La representación interna del embéding aunque sea estático sí depende del co
 
 :::{.notes}
 
-- Las oraciones se leen de izquierda y derecha (varios idiomas). Un modelo que progresivamente pueda 
-leer un texto de la misma manera puede ser muy útil..
+- Las oraciones se leen de izquierda y derecha (varios idiomas). 
+- Un modelo que progresivamente pueda leer un texto de la misma manera puede ser muy útil..
 - RNNs fueron especialmente diseñadas para mantener el aprendizaje y procesamiento de manera secuencial. 
 - Tienen unidades neuronales que son capaces de recordar lo que han procesado hasta ese momento. 
 - El problema de las RNN es que no pueden recordar contextos más largos (olvidadizas), por lo que en texto
 muy largos no tienen buen desempeño. 
-
 
 :::
 
@@ -352,9 +345,7 @@ muy largos no tienen buen desempeño.
 :::{.notes}
 
 - Se creo la LSTMs, se inventaron para mitigar lo olvidadizas de las RNN. 
-
 - Mucho mejor con dependencias de largo plazo, pero siguen siendo secuenciales (lentas de entrenar)
-
 
 :::
 
@@ -389,206 +380,196 @@ muy largos no tienen buen desempeño.
 Todos estos modelos tienen problemas importantes:
 
 1. Procesan texto secuencialmente (palabra por palabra) `w1 → w2 → w3 → w4 → w5`
-	- Son difíciles de paralelizar
-	- Entrenamiento lento
+	- Son difíciles de paralelizar y su entrenamiento es lento
 
 2. Dependencias largas:
-
-	- No capturan bien relaciones entre palabras distantes
-
-```
-The book that I bought yesterday at the store was very interesting
-```
-
-	- Book lejos de interesting 
-
+	- No capturan bien relaciones entre palabras distantes 
+		- `The book that I bought yesterday at the store was very interesting`
 
 Esto llevó al desarrollo de una nueva arquitectura: **Transformers**
 
-
-- Cada palabra puede mirar todas las palabras de la oración al mismo tiempo, procesan la información en paralelo
-
-
----
 
 # Transformers {background-color="#fdede8"}
 
 
 > Attention is All you Need (2017)
 
-## Transformers
 
-En lugar de leer el texto secuencialmente, el modelo puede mirar todas las palabras al mismo tiempo.
+## ¿Qué cambia con Transformers?
 
-Esto se logra con el mecanismo de self-attention
+En lugar de procesar el texto de forma secuencial, el modelo puede mirar todas las palabras al mismo tiempo.
 
-- No procesan el texto de forma secuencial - ven toda la secuencia a la vez
 - Cada palabra se representa en función de todas las demás palabras en la oración
-- Esto se logra con self-attention: para cada palabra, el modelo aprende a cuánta atención ponerle a cada otra palabra del contexto
+- Esto se logra mediante el mecanismo de **self-attention**
+	- Para cada palabra, el modelo aprende a cuánta atención prestar a las demás palabras del contexto
+- Los modelos basados en transformers producen **embeddings contextuales**. Esto significa que:
 
+> El embedding de una palabra depende de la oración en la que aparece
 
-- Los modelos basados en transformers producen embeddings contextuales.
-
-- Esto significa que el embedding de una palabra se recalcula dependiendo de la oración.
 
 
 :::{.notes}
 
 - Modelan el contexto textual pero no en una manera secuencial
 - Dada una palabra en un corpus, observa todas las palabras alrededor y representan cada palabra con respecto a su contexto. 
-	- Mirar a las palabras alrededor se conoce como *self-attention*
-
-Cada palabra sigue teniendo su propio vector, pero ese vector se recalcula dinámicamente según las otras palabras de la oración.
-
-
-Es decir, "banco" empieza con un vector inicial, pero al pasar por las capas de self-attention, ese vector se mezcla y ajusta con la información de las palabras que lo rodean.
-En la oración "fui al banco a depositar dinero", la palabra "banco" termina con un vector parecido al de conceptos financieros porque "depositar" y "dinero" le aportan ese contexto.
-En "me senté en el banco del parque", el mismo "banco" termina con un vector completamente distinto porque "senté" y "parque" jalan el vector hacia otro espacio semántico.
+- Cada palabra sigue teniendo su propio vector, pero ese vector se recalcula dinámicamente según las otras palabras de la oración.
 
 :::
 
 
-## Transformers
-### Self-attention
+## ¿Cómo funciona (intuición)?
 
-- Genera tres vectores por cada palabra: Query, Key, Value
-- El score de atención entre dos palabras = similitud entre su Q y su K
-- El output es una suma ponderada de los Values que es una representación contextualizada
+1. Cada palabra comienza con un embedding inicial (similar a Word2Vec)
+
+
+	```
+	busquemos → vector inicial   un     → vector inicial
+	banco     → vector inicial   en     → vector inicial
+	el        → vector inicial   parque → vector inicial
+	```
+
+
+2. El transformer actualiza estos vectores usando **self-attention**
+
+	```
+	busquemos → vector ajustado   un     → vector ajustado
+	banco     → vector ajustado   en     → vector ajustado
+	el        → vector ajustado   parque → vector ajustado
+	```
+
+3. Después de varias capas, cada palabra tiene una representación que depende del contexto
+
+	```
+	palabra + contexto → vector contextual
+	```
+
+:::{.notes}
+
+1. Es decir, "banco" empieza con un vector inicial, pero al pasar por las capas de self-attention, ese vector se mezcla y ajusta con la información de las palabras que lo rodean.
+2. En la oración "fui al banco a depositar dinero", la palabra "banco" termina con un vector parecido al de conceptos financieros porque "depositar" y "dinero" le aportan ese contexto.
+3. En "me senté en el banco del parque", el mismo "banco" termina con un vector completamente distinto porque "senté" y "parque" jalan el vector hacia otro espacio semántico.
 
 - Permite que cada palabra observe todas las demás palabras de la oración
-
 - Cada palabra obtiene una representación basada en todo el contexto
+- ¿A cuáles de las otras palabras de esta oración le debo prestar atención para entender qué significa esta palabra aquí?
+- El vector final de esa palabra es una combinación ponderada de todas las demás palabras, donde el peso de cada una depende de qué tan relevante es para el contexto.
 
-> "¿A cuáles de las otras palabras de esta oración le debo prestar atención para entender qué significa esta palabra aquí?"
+Los transformers calculan los embeddings contextuales para cada palabra (cada palabra tienen un vector distinto dependiendo de la oración y luego pueden producir un embedding de la oración (producen un vector que representa toda la oración. 
 
-Y el vector final de esa palabra es una combinación ponderada de todas las demás palabras, donde el peso de cada una depende de qué tan relevante es para el contexto.
+:::
 
+## Self-attention
 
-## Transformers
-### Un poco del proceso
+Responde dos preguntas:
 
-El proceso es algo así:
+1. ¿A qué palabras debo poner atención?
+2. ¿Cuánta atención debo ponerles?
 
-1. Cada palabra empieza con un embedding inicial
-(similar a word2vec)
+Para entender `banco` en `Nos sentamos en el banco del río`
 
-bank → vector inicial
-river → vector inicial
-
-2. Luego el transformer actualiza esos vectores usando self-attention.
-
-3. Después de varias capas del transformer, el embedding de cada palabra se vuelve dependiente del contexto.
-
-Los transformer calculan los embeddings contextuales para cada palabra (cada palabra tienen un vector distinto dependiendo de la oración y luego pueden producir un embedding de la oración (producen un vector que representa toda la oración. 
-
-```
-word + context → vector contextual
-```
+- Qué palabras ayudan:
+	- `río` y `sentamos`
 
 
-## Transformers
-### Positional encoding
-
-- Los tranformers no tienen noción de orden inherente, hay que dársela explícitamente
-
-
-## Tranformers
-### Arquitectura encoder-decoder 
-
- Autoencoders
-
-- Es un tipo diferente de red que se utiliza para comprimir un embedding.
-
-
-- Encoder models
-	- Bert
-- decoder models
-	- GPT
-
-
-## Transformers
-### Multi-head attention 
-
-- Correr self-attention varias veces en paralelo para caputrar distintos tipos de relaciones
-
-
-## Transfer learning
-
-Tomar un modelo que preentrenado en otro conjunto de datos grande y ajustarlo (fine-tune) para que se adapte a tu nuevo conjunto de datos. 
-
-- Es menos costoso que entrenar desde cero. 
-
-- Pretrain luego fine-tune
-	- Pretrain: el modelo aprende representaciones generales del lenguaje (enormes corpus)
-	- Fine-tune: se ajusta con tus datos etiquetados para tu tarea concreta
-
-
-- Transfieres aprendizaje de un modelo a otro modelo
-
-- ¿¿¿¿¿¿¿ por qué fue revolucionario??????
-
-## Transfer learning
-
-- Los transformers permitieron crear modelos preentrenados como:
-	- BERT
-	- GPT
-	- ROBERTA
-	- T5
-
-Estos modelos se entrenan con grandes cantidaades de texto. 
-
-- Luego se pueden adaptar a tareas específicas
-
+Cada palabra genera tres vectores distintos:
+ 
+	- Query (Q): ¿qué palabras me ayudan a entender mi significado?
+	- Key (K): representación de la palabra para describir si es relevante o no en el contexto
+	- Value (V): información que una palabra aporta al contexto
 
 ---
 
+### Intuición de self-attention
 
-- BERTopic
+1.  Comparamos Query con Keys para ver qué tan relevantes son las otras palabras
 
-- BERT para clasificar
+```
+Q_banco ⋅ K_nos
+Q_banco ⋅ K_sentamos
+Q_banco ⋅ K_río
+...
+```
 
-- Roberta
+2. Convertimos en pesos y normalizamos
+
+```
+[0.05, 0.10, 0.60, ...]
+```
+
+- Banco le presta más atención a río
+
+
+3. Combinamos valores y así generamos un vector contextual
+
+```
+embedding_bank =
+0.05 * V_we
++ 0.10 * V_sat
++ 0.60 * V_river
++ ...
+
+```
+
+:::{.notes}
+
+Cuando buscas en Google, tu búsqueda (Q) se compara contra las etiquetas de cada página (K), y los resultados que te regresan son el contenido (V) ponderado por qué tan bien hizo match.
+
+Q, K, V son proyecciones lineales del embedding
+
+- Query es una pregunta interna de cada palabra dentro del modelo.
+
+- se comparan con producto punto
+- se normalizan con softmax
+- se usan para combinar información
+
+1. Cada palabra genera:
+   - Query (Q)
+   - Key (K)
+   - Value (V)
+
+2. Se calcula:
+   Q · K → relevancia
+
+3. Se normaliza (softmax)
+
+4. Se combinan los Values
+:::
 
 ---
 
+### ¿Qué palabras ayudan a entender *learned*?
 
 
-# Modelos de lenguaje {background-color="#fdede8"}
+![](imgs/self-attention.png)
 
+---
 
-## ¿Qué es un modelo de lengauje?
+## Tokenización moderna (subwords)
 
-Un modelo de lenguaje aprende: `P(next word | previous words)`
-
-- La probabilidad de la siguiente palabra dada la secuencia anterior
-
-```
-
-El gato se sentó en el ___
+En lugar de palabras completas, se usan **sub-palabras**:
 
 ```
+"playing" → ["play", "ing"]
+"increíble" → ["in", "cre", "íble"]
+```
 
-- tapete
-- silla
-- piso
+.
+
+### Métodos comunes
+
+- BPE (Byte Pair Encoding): Empieza con caracteres y va combinando los pares más frecuentes `l o w`
+- WordPiece (BERT):  Calcula scores para los pares y selecciona el más alto
 
 
-Es básicamente un modelo estadístco que adivina la siguiente palabra (token) basado en todo lo que ha visto hasta el momento. 
+## Embeddings contextuales/modernos
 
-El mecanismo de atención es el componente que se entrena de un LLM que decide cuáles en cuales tokens enfocarse cuando se va a generar la siguiente palabra. 
+Los modelos basados en transformers producen **embeddings contextuales**.
 
-## Embeddings modernos
+Esto significa que:
 
-- Embeddings modernos son a nivel frase o documento, vectores que representan:
-	- frases, párrafos o incluso documentos completos
+- El embedding de una palabra depende de la oración en la que aparece  
+- La misma palabra puede tener distintos vectores según el contexto  
 
-- Se calculan embedding de cada palabra condicionados por el contexto de la oración
-
-- Los modelos basado en transformers producen embeddings contextuales
-
-- El embedding de una palabra se recalcula dependiendo de la oración
-
-- La misma palabra produce vectores diferentes
 
 :::: {.columns}
 ::: {.column style="width:40%; font-size: 0.6em;"}
@@ -615,14 +596,14 @@ finance
 :::
 ::: {.column style="width:40%; font-size: 0.6em;"}
 
-Cada palabra mira todas las demás palabras y decide cuáles son relevantes
+Oración 2:
 
 ```
 We sat on the river bank
 
 ```
 
-Por lo que presta más atención a estas palabras
+Presta más atención a estas palabras
 
 ```
 river
@@ -633,51 +614,187 @@ sat
 ::::
 
 
-## Lo que ocurre dentro del modelo
 
-1. Cada palabra empieza con un embedding inicial (similar a word2Vec)
-
-2. Luego el transformer actualiza esos vectores usando self-attention
-
-3. Después de varias capas del transformer, el embedding de cada palabra se vuele dependiente del contexto
-
-| palabra                   | embedding contextual |
-| ------------------------- | -------------------- |
-| bank (financial sentence) | vector A             |
-| bank (river sentence)     | vector B             |
+Esto permite construir una representación dependiente del contexto.
 
 
+
+## Positional Encoding
+
+- Los transformers no tienen noción de orden de forma inherente
+	- Procesan la información en paralelo
+
+Esto se hace mediante **positional encoding**, que genera un embedding de psiciión
+
+```
+El    + pos(1)
+perro + pos(2)
+corre + pos(3)
+```
+
+- introduce información de orden
+- permite que self-attention considere posición
+- ayuda a diferenciar estructuras sintácticas
+
+
+## Atención
+
+### Encoder:
+
+  - Procesa el texto completo y usa atención bidireccional
+  - Ejemplo: BERT
+  - Se usa para entender texto
+
+### Decoder:
+
+  - Genera texto paso a paso y solo ve el pasado (masked attention)
+  - Ejemplo: GPT
+  - Se usa para generar texto
+
+> Encoder = entender  
+> Decoder = generar
+
+## Ejemplo en traducción
+
+![](https://3.bp.blogspot.com/-aZ3zvPiCoXM/WaiKQO7KRnI/AAAAAAAAB_8/7a1CYjp40nUg4lKpW7covGZJQAySxlg8QCLcBGAs/s1600/transform20fps.gif)
+
+[Tomado de Research Google](https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/)
+
+## Ejemplo en traducción
+
+![](https://2.bp.blogspot.com/-2yoN-i1w6M4/WaiBaF3cEOI/AAAAAAAAB_I/okirZsIxxeQe9Rzh7cl3INMpdqgzvSPXQCLcBGAs/s1600/Screen%2BShot%2B2017-08-31%2Bat%2B2.35.34%2BPM.png)
+
+## Ejemplo en traducción
+
+![](https://1.bp.blogspot.com/-AVGK0ApREtk/WaiAuzddKVI/AAAAAAAAB_A/WPV5ropBU-cxrcMpqJBFHg73K9NX4vywwCLcBGAs/s1600/image2.png)
+
+## Atención
+### Multi-head attention
+
+- Ejecuta **self-attention varias veces en paralelo**
+- Cada “head” puede capturar distintos tipos de relaciones entre palabras
+
+Ejemplo:
+
+- una head puede capturar relaciones gramaticales  
+- otra puede capturar relaciones semánticas  
+
+## Atención
+### Multi-head attention
+
+
+
+![](imgs/multi-attention.png)
+
+
+## Transfer Learning
+
+Tomar un modelo preentrenado en un gran corpus de texto y ajustarlo (*fine-tune*) para una tarea específica.
+
+- Es mucho menos costoso que entrenar desde cero
+- Permite aprovechar conocimiento lingüístico ya aprendido
+
+---
+
+### ¿Cómo funciona?
+
+1. **Pretraining**
+   - El modelo aprende representaciones generales del lenguaje
+   - Se entrena con grandes cantidades de texto (no necesariamente etiquetado)
+
+2. **Fine-tuning**
+   - Se ajusta el modelo con datos específicos de tu tarea
+   - Ejemplo: clasificación, NER, análisis de sentimiento
+
+---
+
+### ¿Por qué fue revolucionario?
+
+Antes:
+
+- Se entrenaban modelos desde cero para cada tarea
+- Se requerían muchos datos etiquetados
+
+Ahora:
+
+- Un mismo modelo se puede reutilizar para muchas tareas
+- Se necesita menos data etiquetada
+- Mejora el desempeño en tareas complejas
+
+> Pasamos de entrenar modelos para cada problema  
+> a adaptar modelos generales del lenguaje
+
+## Modelos basados en Transformers
+
+Los transformers permitieron crear modelos preentrenados como:
+
+- BERT
+- GPT
+- RoBERTa
+- T5
+
+Estos modelos:
+
+- Se entrenan con grandes cantidades de texto
+- Aprenden representaciones generales del lenguaje
+- Se pueden adaptar a tareas específicas mediante fine-tuning
+
+
+## Ejemplos de uso
+
+- **Clasificación de texto**
+  - BERT / RoBERTa
+
+- **Embeddings y similitud semántica**
+  - SBERT
+  - BERTopic
+
+- **Generación de texto**
+  - GPT
+
+- **Topic modeling moderno**
+  - BERTopic (embeddings + clustering)
+
+# Modelos de lenguaje {background-color="#fdede8"}
+
+
+## ¿Qué es un modelo de lengauje?
+
+Un modelo de lenguaje aprende: `P(next word | previous words)`
+
+- La probabilidad de la siguiente palabra dada la secuencia anterior
+
+	```
+	El gato se sentó en el ______
+	
+	- tapete
+	- silla
+	- piso
+	```
+	
+Un modelo de lenguaje es una función que toma una secuencia de palabras y regresa una distribución de probabilidad sobre todas las posibles palabras consiguientes en esa oración. **Predice el siguiente token** basándose en el contexto previo.
 
 :::{.notes}
 
+Es básicamente un modelo estadístco que adivina la siguiente palabra (token) basado en todo lo que ha visto hasta el momento. 
 
-Los embeddings modernos son la base de:
-
-búsqueda semántica
-
-RAG (Retrieval Augmented Generation)
-
-sistemas de recomendación
-
-agentes con LLMs
+El mecanismo de atención es el componente que se entrena de un LLM que decide cuáles en cuales tokens enfocarse cuando se va a generar la siguiente palabra. 
 
 :::
 
-## Tokenización moderna
 
-- BPE
-- WordPiece
-- SentencePiece
+## ¿Qué es un LLM?
 
-## LLMs
-### Large Language Models 
+Un Large Language Model (LLM) es un modelo de lenguaje basado en transformers, entrenado con grandes cantidades de texto.
 
-Son modelos de lenguaje basados en transformers entrenados con enormes corpus
+- Aprende patrones del lenguaje a gran escala  
+- Genera texto palabra por palabra (token por token)  
+- Utiliza **self-attention** para decidir qué partes del contexto son más relevantes  
 
-> Predecir el siguiente token dado el contexto previo.
+> El mecanismo de atención permite al modelo decidir en qué palabras enfocarse al generar la siguiente.
 
 
-Un modelo de lenguaje es una función que toma una secuencia de palabras y regresa una distribución de probabilidad sobre todas las posibles palabras consiguientes en esa oración. 
+
 
 ## Atención en LLMs
 
@@ -694,11 +811,71 @@ Esto permite modelar relaciones complejas dentro del texto.
 
 :::{.notes}
 
+Cada palabra mira todas las demás palabras y decide cuáles son relevantes
 
+- Embeddings modernos son a nivel frase o documento, vectores que representan:
+	- frases, párrafos o incluso documentos completos
+
+- Se calculan embedding de cada palabra condicionados por el contexto de la oración
+
+- Los modelos basado en transformers producen embeddings contextuales
+
+- El embedding de una palabra se recalcula dependiendo de la oración
+
+- La misma palabra produce vectores diferentes
+
+Embeddings modernos
+
+Los embeddings modernos representan:
+
+- frases  
+- párrafos  
+- documentos completos  
+
+Se utilizan para:
+
+- búsqueda semántica  
+- clustering  
+- clasificación  
+- sistemas de recomendación  
+
+A diferencia de Word2Vec o GloVe:
+
+> Los embeddings ya no son estáticos, sino dependientes del contexto.
+
+
+Lo que ocurre dentro del modelo
+
+1. Cada palabra empieza con un embedding inicial (similar a word2Vec)
+
+2. Luego el transformer actualiza esos vectores usando self-attention
+
+3. Después de varias capas del transformer, el embedding de cada palabra se vuele dependiente del contexto
+
+| palabra                   | embedding contextual |
+| ------------------------- | -------------------- |
+| bank (financial sentence) | vector A             |
+| bank (river sentence)     | vector B             |
+
+
+Los embeddings modernos son la base de:
+
+búsqueda semántica
+
+RAG (Retrieval Augmented Generation)
+
+sistemas de recomendación
+
+agentes con LLMs
+
+:::
+
+
+
+:::{.notes}
 
 
 La diferencia clave con Transformers es que el contexto no queda guardado en un estado oculto separado, sino que modifica directamente el vector de la palabra. Por eso se dice que los embeddings de BERT son contextualizados: el vector de "banco" que sale de BERT ya "sabe" en qué contexto está, mientras que en una LSTM, "banco" siempre entra con el mismo vector y es el estado oculto el que intenta compensar eso.
-
 
 :::
 
