@@ -139,10 +139,6 @@ Su objetivo es identificar cuándo dos o más registros hacen referencia a la mi
 ## Score
 ### Creación
 
-- Sumar las métricas de similitud ($m$) y *asignarles* un peso ($w$)
-
-$$score = \sum_i w_i \cdot m_i$$
-
 :::: {.columns}
 
 ::: {.column style="width:30%; font-size: 0.6em;"}
