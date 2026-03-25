@@ -1,222 +1,240 @@
-# Record Linkage: guía de ejecución
+# Record Linkage Pipeline
 
-Este material muestra un pipeline básico de **record linkage** con dos opciones:
+Este repositorio contiene una implementación modular de un pipeline de **record linkage** (vinculación de registros) en:
 
-- **SQL**: recomendable correrlo por pasos separados
-- **Python**: se puede correr de principio a fin en un solo script
+- SQL: ejecución paso a paso  
+- Python: ejecución completa mediante un script orquestador  
 
-La base de datos de trabajo se llama `several_db`. Por ahora puede estar vacía; la idea es dejar listo el código y después cargar una base para practicar.
-
----
-
-## Estructura general del pipeline
-
-El pipeline sigue estos pasos:
-
-1. **Bloqueo**
-   - Construir una tabla base limpia
-   - Generar pares candidatos dentro de cada bloque
-
-2. **Comparación**
-   - Calcular similitudes entre nombres
-   - Comparar género
-   - Aproximar fecha de nacimiento a partir de edad y fecha de captura
-   - Comparar fechas aproximadas de nacimiento
-
-3. **Score**
-   - Construir un score final por par candidato
-
-4. **Filtrado de aristas**
-   - Conservar solo pares con score alto
-   - Mantener top-k vecinos por nodo
-   - Conservar solo aristas mutuas
-
-5. **Componentes conectadas**
-   - Construir el grafo final
-   - Identificar grupos de registros conectados
+El objetivo es entender el proceso completo: desde datos crudos hasta la identificación de posibles entidades duplicadas.
 
 ---
 
-## Recomendación para SQL
+## Idea general
 
-En SQL es preferible correr cada paso por separado para poder:
+El pipeline sigue esta lógica:
 
-- revisar resultados intermedios
-- validar que las tablas se ven bien
-- ajustar umbrales
-- depurar fácilmente
+1. Reducir comparaciones (bloqueo)  
+2. Comparar registros (similitudes)  
+3. Asignar un score  
+4. Filtrar conexiones fuertes  
+5. Construir un grafo  
+6. Encontrar componentes conectadas  
 
-### Orden sugerido en SQL
-
-1. Crear funciones auxiliares
-   - limpieza de texto
-   - comparaciones
-
-2. Crear tabla base para bloqueo
-   - `rl.blocking_base`
-
-3. Crear pares candidatos
-   - `rl.blocking_candidate_pairs`
-
-4. Crear variables de comparación
-   - `rl.comparison_features`
-
-5. Crear score final
-   - `rl.match_scores`
-
-6. Filtrar aristas
-   - `rl.filtered_edges`
-
-7. Encontrar componentes conectadas
-   - `rl.entity_members`
-   - `rl.entity_components`
+Cada componente conectada representa un grupo de registros que podrían referirse a la misma entidad.
 
 ---
 
-## Recomendación para Python
+## Estructura del proyecto
 
-En Python sí conviene correr todo como un solo pipeline, porque:
-
-- el código queda más compacto
-- ayuda a ver la lógica completa
-- es útil para practicar fuera de SQL
-- permite probar con un DataFrame pequeño
-
----
-
-## Insumos esperados
-
-El pipeline en Python espera un `DataFrame` con estas columnas:
-
-- `name`
-- `first_surname`
-- `second_surname`
-- `gender`
-- `age`
-- `capture_date`
-
-Ejemplo:
-
-| name | first_surname | second_surname | gender | age | capture_date |
-|------|---------------|----------------|--------|-----|--------------|
-| Ana  | López         | Pérez          | F      | 30  | 2024-01-15   |
-| Anna | Lopez         | Perez          | F      | 31  | 2024-01-15   |
-
----
-
-## Salidas principales del pipeline
-
-### 1. `blocking_base`
-Tabla limpia para bloqueo.
-
-### 2. `blocking_candidate_pairs`
-Pares candidatos generados por bloqueo.
-
-### 3. `comparison_features`
-Variables de comparación por par.
-
-Columnas principales:
-
-- `left_person_id`
-- `right_person_id`
-- `name_trigram_score`
-- `name_levenshtein_score`
-- `gender_match`
-- `birth_date_difference`
-
-### 4. `match_scores`
-Score final por par.
-
-Columnas:
-
-- `left_person_id`
-- `right_person_id`
-- `match_score`
-
-### 5. `filtered_edges`
-Aristas filtradas del grafo.
-
-Columnas:
-
-- `node_left`
-- `node_right`
-- `match_score`
-
-### 6. `entity_members`
-Membresía de cada nodo a una componente.
-
-Columnas:
-
-- `component_id`
-- `person_id`
-
-### 7. `entity_components`
-Resumen de componentes conectadas.
-
-Columnas:
-
-- `component_id`
-- `component_size`
-- `component_members`
-
----
-
-## Parámetros importantes
-
-### `k`
-Número máximo de vecinos que se conservan por nodo después del score.
-
-Ejemplo:
-- `k = 3`
-
-### `tau`
-Umbral mínimo de score para conservar una arista.
-
-Ejemplo:
-- `tau = 0.95`
-
-Estos parámetros dependen del problema y pueden ajustarse.
-
----
-
-## Cómo correr el script de Python
-
-Guardar el archivo como, por ejemplo:
-
-```bash
-python record_linkage_pipeline.py
-```
-
-Si se quiere usar desde otro notebook o script:
 
 ```
-from record_linkage_pipeline import run_record_linkage_pipeline
+sql/
+t01_bloqueo.sql
+t02_funciones_comparacion.sql
+t03_comparaciones.sql
+t04_creacion_score.sql
+t05_scores_cercanos.sql
+t06_grafo.sql
+
+src/
+t01_bloqueo.py
+t02_funciones_comparacion.py
+t03_comparaciones.py
+t04_creacion_score.py
+t05_scores_cercanos.py
+t06_grafo.py
+run_pipeline.py
 ```
 
 
-y luego
+
+---
+
+## Pipeline (alto nivel)
+
+| Paso | Descripción | Output principal |
+|------|------------|----------------|
+| 1 | Bloqueo | blocking_base, blocking_candidate_pairs |
+| 2 | Comparaciones | comparison_features |
+| 3 | Score | match_scores |
+| 4 | Filtrado | filtered_edges |
+| 5 | Grafo | entity_members, entity_components |
+
+---
+
+## Uso en SQL
+
+En SQL se recomienda ejecutar cada archivo por separado.
+
+### Orden sugerido
 
 ```
+t02_funciones_comparacion.sql
+t01_bloqueo.sql
+t03_comparaciones.sql
+t04_creacion_score.sql
+t05_scores_cercanos.sql
+t06_grafo.sql
+```
+
+
+### Por qué paso a paso
+
+- Permite validar resultados intermedios  
+- Facilita debugging  
+- Hace visible la lógica del pipeline  
+
+---
+
+## Uso en Python
+
+Para correr todo el pipeline:
+
+```
+python run_pipeline.py
+```
+
+
+O desde otro script o notebook:
+
+```
+from run_pipeline import run_record_linkage_pipeline
+
 results = run_record_linkage_pipeline(df_involved, k=3, tau=0.95)
 ```
 
-Objeto de salida de Python:
 
-La función principal regresa un diccionario con:
+---
 
-- blocking_base
-- blocking_candidate_pairs
-- comparison_features
-- match_scores
-- filtered_edges
-- entity_members
-- entity_components
+## Input esperado
+
+El pipeline requiere un DataFrame con las siguientes columnas:
+
+```
+name
+first_surname
+second_surname
+gender
+age
+capture_date
+```
 
 
 Ejemplo:
 
 ```
-results = run_record_linkage_pipeline(df_involved)
+import pandas as pd
 
-results["entity_components"].head()
+df = pd.DataFrame([
+{
+"name": "Ana",
+"first_surname": "López",
+"second_surname": "Pérez",
+"gender": "F",
+"age": 30,
+"capture_date": "2024-01-15",
+}
+])
 ```
+
+
+---
+
+## Outputs principales
+
+El pipeline regresa un diccionario con:
+
+
+```
+{
+"blocking_base": ...,
+"blocking_candidate_pairs": ...,
+"comparison_features": ...,
+"match_scores": ...,
+"filtered_edges": ...,
+"entity_members": ...,
+"entity_components": ...
+}
+```
+
+
+### Interpretación
+
+- match_scores: similitud entre pares  
+- filtered_edges: conexiones confiables  
+- entity_members: pertenencia a grupo  
+- entity_components: grupos finales  
+
+---
+
+## Parámetros clave
+
+### k
+
+Número máximo de vecinos por nodo:
+
+
+```
+k=3
+
+```
+
+
+### tau
+
+Umbral mínimo de score:
+
+
+```
+tau = 0.95
+```
+
+
+---
+
+## Lógica del pipeline
+
+```
+Datos originales
+↓
+Bloqueo
+↓
+Pares candidatos
+↓
+Comparaciones
+↓
+Score
+↓
+Filtrado (top-k + umbral)
+↓
+Grafo
+↓
+Componentes conectadas
+↓
+Grupos de registros
+```
+
+
+---
+
+## Notas
+
+- El score no es universal  
+- Los pesos dependen del problema  
+- Este pipeline es intencionalmente simple y transparente  
+- En un caso real se recomienda:
+  - validación manual  
+  - datos etiquetados  
+  - ajuste de umbrales  
+
+---
+
+## Resultado final
+
+El pipeline transforma registros individuales en:
+
+grupos de registros que probablemente representan la misma entidad
+
+
+
+
