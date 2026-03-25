@@ -54,17 +54,19 @@ DL para NLP, aplicaciones
 - [Slides 06](s07-deep-learning-nlp.html)
 
 
-## Working progress
-
 
 ### 07: Record Linkage
+
+Proceso para deduplicación o linkage de entidades
+
 
 - [Slides 07](s06-record-linkage.html)
 
 ### 08: Ética
 
-- [Slides 08](s08-etica.html)
+Lecturas:
 
+1. 
 
 ## Materiales adicionales
 
