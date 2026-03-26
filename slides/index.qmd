@@ -62,11 +62,6 @@ Proceso para deduplicación o linkage de entidades
 
 - [Slides 07](s06-record-linkage.html)
 
-### 08: Ética
-
-Lecturas:
-
-1. 
 
 ## Materiales adicionales
 

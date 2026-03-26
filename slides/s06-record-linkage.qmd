@@ -97,9 +97,13 @@ Su objetivo es identificar cuándo dos o más registros hacen referencia a la mi
 
 - Medir qué tan parecidos son los registros dentro de cada bloque.
 - ¿Qué otra información tenemos para comparar?
-	- Edad, género, etnicidad
+	- Edad, lugar de nacimiento, dirección, género, etnicidad
 	- Saber la distribución de las otras características a comparar
 - ¿Qué se debe de hacer con los nulos?
+
+
+
+**Tener estadísticas de toda la información que se utilizará para comparar**
 
 ---
 
@@ -139,6 +143,12 @@ Su objetivo es identificar cuándo dos o más registros hacen referencia a la mi
 ## Score
 ### Creación
 
+
+
+- Sumar las métricas de similitud ($m$) y *asignarles* un peso ($w$)
+
+$$score = \sum_i w_i \cdot m_i$$
+
 :::: {.columns}
 
 ::: {.column style="width:30%; font-size: 0.6em;"}
@@ -172,13 +182,12 @@ Su objetivo es identificar cuándo dos o más registros hacen referencia a la mi
 
 ####  Atributos adicionales (0.10)
 
-- 0.02 — Género
 - 0.02 - Nacionalidad  
-- 0.01 — Escolaridad
+- 0.02 - Grupo étnico
+- 0.02 - Lugar de nacimiento
+- 0.02 - Género
+- 0.01 - Escolaridad
 - 0.01 - Estado civil  
-- 0.02 — Grupo étnico
-- 0.02 - Condición migrante
-
 
 **Total = 1**
 
@@ -188,6 +197,26 @@ Su objetivo es identificar cuándo dos o más registros hacen referencia a la mi
 
 ---
 
+## Score
+### Ejemplo
+
+```
+score = 0.15*(first_surname_comp_trg + first_surname_comp_lev)/2
+          + 0.15*(second_surname_comp_trg + second_surname_comp_lev)/2
+          + 0.15*(name_comp_trg + name_comp_lev)/2
+          + 0.30*(full_name_comp_trg + full_name_comp_lev)/2
+          + CASE
+                WHEN birth_compa = 0 THEN 0.15
+                WHEN birth_compa <= 1 THEN 0.05
+                ELSE 0
+            END
+          + 0.02*CAST(gender_compa AS int)
+          + 0.02*CAST(nationality_compa AS int)
+          + 0.01*CAST(schooling_compa AS int)
+          + 0.01*CAST(marital_status_compa AS int)
+          + 0.02*CAST(ethnic_group_compa AS int)
+          + 0.02*CAST(migrant_status_compa AS int)
+```
 
 ## Score
 ### Distribución 
@@ -534,7 +563,7 @@ Name: count, dtype: int64
 ### Grafo sin filtrar
 
 
-![](imgs/grafo.png){width="600px"}
+![](imgs/grafo_nofil.png){width="600px"}
 
 :::
 ::: {.column style="width:50%; font-size: 1em;"}
@@ -542,7 +571,7 @@ Name: count, dtype: int64
 
 ### Grafo final
 
-![](imgs/grafo_nofil.png){width="600px"}
+![](imgs/grafo.png){width="600px"}
 
 :::
 ::::
