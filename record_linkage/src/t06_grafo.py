@@ -110,36 +110,20 @@ def build_connected_components(filtered_edges):
     return entity_members, entity_components
 
 
-# Ejemplo de uso
+def run_graph_components(filtered_edges):
+    """
+    Wrapper que ejecuta la detección de componentes conectadas.
 
-entity_members, entity_components = build_connected_components(filtered_edges)
+    Regresa
+    -------
+    dict
+        Diccionario con:
+        - entity_members
+        - entity_components
+    """
+    entity_members, entity_components = build_connected_components(filtered_edges)
 
-print(entity_members.head())
-print(entity_components.head())
-
-# Resumen general
-
-summary = {
-    "total_components": len(entity_components),
-    "total_nodes": entity_components["component_size"].sum(),
-    "largest_component": entity_components["component_size"].max(),
-    "components_over_50": (entity_components["component_size"] > 50).sum(),
-}
-
-print(summary)
-
-# Componentes más grandes
-
-print(entity_components[["component_id", "component_size"]].head(10))
-
-# Distribución por tamaño
-
-size_distribution = (
-    entity_components["component_size"]
-    .value_counts()
-    .sort_index(ascending=False)
-    .reset_index()
-)
-size_distribution.columns = ["component_size", "number_of_components"]
-
-print(size_distribution.head(15))
+    return {
+        "entity_members": entity_members,
+        "entity_components": entity_components,
+    }
