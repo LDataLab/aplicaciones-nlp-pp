@@ -90,22 +90,6 @@ def compare_names_levenshtein(text_left, text_right):
     return 1 - (distance / max_length)
 
 
-def compare_gender(gender_left, gender_right):
-    """
-    Regresa True si:
-    - coinciden
-    - alguno es NI
-    - alguno es nulo
-    """
-    if pd.isna(gender_left) or pd.isna(gender_right):
-        return True
-
-    if gender_left == "NI" or gender_right == "NI":
-        return True
-
-    return gender_left == gender_right
-
-
 def estimate_birth_date(age_years, capture_date):
     """
     Aproxima fecha de nacimiento a partir de edad y fecha de captura.

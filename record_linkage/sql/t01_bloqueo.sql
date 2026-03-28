@@ -32,7 +32,7 @@ SELECT
     i.gender,
     i.age,
     i.capture_date
-FROM raw.involved AS i;
+FROM raw.entidades_rl AS i;
 
 -- Índice para acelerar el bloqueo
 CREATE INDEX idx_blocking_base_letters

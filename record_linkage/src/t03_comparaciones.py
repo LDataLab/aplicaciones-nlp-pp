@@ -1,5 +1,5 @@
 import pandas as pd
-from t02_funciones_comparacion import (
+from record_linkage.src.t02_funciones_comparacion import (
     compare_names_trigram,
     compare_names_levenshtein,
     compare_birth_date,
