@@ -571,7 +571,7 @@ Name: count, dtype: int64
 
 ### Grafo final
 
-![](imgs/grafo.png){width="600px"}
+
 
 :::
 ::::
