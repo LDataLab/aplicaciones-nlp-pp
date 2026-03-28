@@ -84,13 +84,9 @@ def build_filtered_edges(match_scores, k=3, tau=0.95):
 
     return mutual_edges
 
-# Ejemplo de uso
 
-
-filtered_edges = build_filtered_edges(
-    match_scores=match_scores,
-    k=3,
-    tau=0.95
-)
-
-print(filtered_edges)
+def run_filtered_edges(match_scores, k=3, tau=0.95):
+    """
+    Wrapper que ejecuta el filtrado de aristas.
+    """
+    return build_filtered_edges(match_scores, k, tau)

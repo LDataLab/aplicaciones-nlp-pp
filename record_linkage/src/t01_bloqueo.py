@@ -35,7 +35,6 @@ def build_blocking_base(df_involved):
         - name
         - first_surname
         - second_surname
-        - gender
         - age
         - capture_date
 
@@ -47,7 +46,6 @@ def build_blocking_base(df_involved):
         - first_letter_name
         - first_letter_first_surname
         - full_name_clean
-        - gender
         - age
         - capture_date
     """
@@ -71,7 +69,6 @@ def build_blocking_base(df_involved):
             "first_letter_name",
             "first_letter_first_surname",
             "full_name_clean",
-            "gender",
             "age",
             "capture_date",
         ]
@@ -135,21 +132,22 @@ def build_blocking_candidate_pairs(blocking_base):
     return candidate_pairs
 
 
-# Ejemplo: por ahora la base puede estar vacía
-df_involved = pd.DataFrame(
-    columns=[
-        "name",
-        "first_surname",
-        "second_surname",
-        "gender",
-        "age",
-        "capture_date",
-    ]
-)
+def run_blocking(df_involved):
+    """
+    Wrapper que ejecuta el bloqueo completo.
 
-blocking_base = build_blocking_base(df_involved)
-blocking_candidate_pairs = build_blocking_candidate_pairs(blocking_base)
+    Regresa
+    -------
+    dict
+        Diccionario con:
+        - blocking_base
+        - blocking_candidate_pairs
+    """
+    blocking_base = build_blocking_base(df_involved)
+    blocking_candidate_pairs = build_blocking_candidate_pairs(blocking_base)
 
-print(blocking_base)
-print(blocking_candidate_pairs)
+    return {
+        "blocking_base": blocking_base,
+        "blocking_candidate_pairs": blocking_candidate_pairs,
+    }
 

@@ -1,5 +1,6 @@
 import pandas as pd
 
+from prepare_data import prepare_entidades_data
 from t01_bloqueo import run_blocking
 from t03_comparaciones import run_comparison_features
 from t04_creacion_score import run_match_scores
@@ -84,71 +85,49 @@ def run_record_linkage_pipeline(df_involved: pd.DataFrame, k: int = 3, tau: floa
 
 
 if __name__ == "__main__":
-    # Ejemplo mínimo para probar que el pipeline corre
-    df_example = pd.DataFrame(
-        [
-            {
-                "name": "Ana",
-                "first_surname": "López",
-                "second_surname": "Pérez",
-                "gender": "F",
-                "age": 30,
-                "capture_date": "2024-01-15",
-            },
-            {
-                "name": "Anna",
-                "first_surname": "Lopez",
-                "second_surname": "Perez",
-                "gender": "F",
-                "age": 31,
-                "capture_date": "2024-01-15",
-            },
-            {
-                "name": "Juan",
-                "first_surname": "Martínez",
-                "second_surname": "García",
-                "gender": "M",
-                "age": 40,
-                "capture_date": "2024-01-15",
-            },
-            {
-                "name": "Juán",
-                "first_surname": "Martinez",
-                "second_surname": "Garcia",
-                "gender": "M",
-                "age": 40,
-                "capture_date": "2024-01-15",
-            },
-            {
-                "name": "Luisa",
-                "first_surname": "Torres",
-                "second_surname": "Reyes",
-                "gender": "F",
-                "age": 28,
-                "capture_date": "2024-01-15",
-            },
-        ]
-    )
+    # Cargar y preparar datos de entidades.csv
+    print("=" * 70)
+    print("EJECUTANDO PIPELINE DE RECORD LINKAGE")
+    print("=" * 70)
+    print("\nCargando y preparando datos de entidades.csv...")
+    df_entidades = prepare_entidades_data(csv_path="../data/entidades.csv")
+    print(f"✓ {len(df_entidades)} registros cargados\n")
 
-    results = run_record_linkage_pipeline(df_example, k=3, tau=0.95)
+    print("Ejecutando pipeline...")
+    results = run_record_linkage_pipeline(df_entidades, k=3, tau=0.95)
 
-    print("\n=== blocking_base ===")
-    print(results["blocking_base"].head())
+    print("\n" + "=" * 70)
+    print("RESULTADOS DEL PIPELINE")
+    print("=" * 70)
 
-    print("\n=== blocking_candidate_pairs ===")
-    print(results["blocking_candidate_pairs"].head())
+    print(f"\nBlocking base: {len(results['blocking_base'])} registros")
+    print(results["blocking_base"].head(3))
 
-    print("\n=== comparison_features ===")
-    print(results["comparison_features"].head())
+    print(f"\nBlocking candidate pairs: {len(results['blocking_candidate_pairs'])} pares")
+    print(results["blocking_candidate_pairs"].head(3))
 
-    print("\n=== match_scores ===")
-    print(results["match_scores"].head())
+    print(f"\nComparison features: {len(results['comparison_features'])} comparaciones")
+    print(results["comparison_features"].head(3))
 
-    print("\n=== filtered_edges ===")
-    print(results["filtered_edges"].head())
+    print(f"\nMatch scores: {len(results['match_scores'])} scores")
+    high_scores = results["match_scores"][results["match_scores"]["match_score"] >= 0.95]
+    print(f"  → Pares con score >= 0.95: {len(high_scores)}")
+    print(results["match_scores"].head(3))
 
-    print("\n=== entity_members ===")
-    print(results["entity_members"].head())
+    print(f"\nFiltered edges: {len(results['filtered_edges'])} aristas")
+    print(results["filtered_edges"].head(3))
 
-    print("\n=== entity_components ===")
-    print(results["entity_components"].head())
+    print(f"\nEntity members: {len(results['entity_members'])} miembros")
+    print(results["entity_members"].head(3))
+
+    print(f"\nEntity components: {len(results['entity_components'])} componentes")
+    entity_comp = results['entity_components']
+    print(f"  → Componentes totales: {len(entity_comp)}")
+    print(f"  → Nodos en componentes: {entity_comp['component_size'].sum()}")
+    print(f"  → Tamaño máximo: {entity_comp['component_size'].max()}")
+    print(f"  → Componentes con size > 1: {(entity_comp['component_size'] > 1).sum()}")
+    print(entity_comp.head(3))
+
+    print("\n" + "=" * 70)
+    print("✓ Pipeline completado exitosamente")
+    print("=" * 70)
