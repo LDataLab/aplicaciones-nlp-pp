@@ -1,240 +1,197 @@
-# Record Linkage Pipeline
+# Record Linkage
 
-Este repositorio contiene una implementación modular de un pipeline de **record linkage** (vinculación de registros) en:
+## Proyecto final individual
 
-- SQL: ejecución paso a paso  
-- Python: ejecución completa mediante un script orquestador  
+El objetivo de este proyecto es que **modifiques y mejores el pipeline de record linkage** a partir de análisis, experimentación e investigación.
 
-El objetivo es entender el proceso completo: desde datos crudos hasta la identificación de posibles entidades duplicadas.
-
----
-
-## Idea general
-
-El pipeline sigue esta lógica:
-
-1. Reducir comparaciones (bloqueo)  
-2. Comparar registros (similitudes)  
-3. Asignar un score  
-4. Filtrar conexiones fuertes  
-5. Construir un grafo  
-6. Encontrar componentes conectadas  
-
-Cada componente conectada representa un grupo de registros que podrían referirse a la misma entidad.
+No se trata solo de ejecutar código, sino de:
+- proponer mejoras,
+- probar alternativas,
+- y validar si realmente funcionan mejor.
 
 ---
 
-## Estructura del proyecto
+## Estructura del pipeline
 
+El pipeline está organizado en 6 fases:
 
 ```
-sql/
-t01_bloqueo.sql
-t02_funciones_comparacion.sql
-t03_comparaciones.sql
-t04_creacion_score.sql
-t05_scores_cercanos.sql
-t06_grafo.sql
+1. BLOQUEO            -> record_linkage/src/t01_bloqueo.py
+   Reduce el número de pares a comparar
 
-src/
-t01_bloqueo.py
-t02_funciones_comparacion.py
-t03_comparaciones.py
-t04_creacion_score.py
-t05_scores_cercanos.py
-t06_grafo.py
-run_pipeline.py
+2. SIMILITUD          -> record_linkage/src/t02_funciones_comparacion.py
+   Define métricas de comparación entre registros
+
+3. COMPARACIONES      -> record_linkage/src/t03_comparaciones.py
+   Calcula similitud para todos los pares candidatos
+
+4. SCORING            -> record_linkage/src/t04_creacion_score.py
+   Combina métricas en un score final
+
+5. FILTROS            -> record_linkage/src/t05_scores_cercanos.py
+   Selecciona los pares más prometedores
+
+6. EMPAREJAMIENTO     -> record_linkage/src/t06_grafo.py
+   Agrupa registros en componentes conectadas
 ```
 
+El notebook:
 
+```
+notebooks/t10_record_linkage.ipynb
+```
+
+orquesta todo el pipeline.
 
 ---
 
-## Pipeline (alto nivel)
+## ¿Qué puedes modificar?
 
-| Paso | Descripción | Output principal |
-|------|------------|----------------|
-| 1 | Bloqueo | blocking_base, blocking_candidate_pairs |
-| 2 | Comparaciones | comparison_features |
-| 3 | Score | match_scores |
-| 4 | Filtrado | filtered_edges |
-| 5 | Grafo | entity_members, entity_components |
+Puedes intervenir en **cualquiera de las etapas del pipeline**. Algunas ideas:
+
+### Bloqueo
+- Probar diferentes estrategias (más estrictas o más laxas)
+- Evaluar cómo cambia el número de pares candidatos
+
+### Similitud
+- Probar métricas adicionales (ej. Jaro-Winkler, Levenshtein, etc.)
+- Incorporar nuevas variables (edad, reglas específicas, etc.)
+
+### Scoring
+- Ajustar pesos de las métricas
+- Probar diferentes combinaciones
+
+### Filtros
+- Experimentar con thresholds (`tau`)
+- Cambiar `k` en vecinos cercanos
+
+### Emparejamiento (grafos)
+- Comparar métodos (DFS, BFS, DSU)
+- Analizar cómo cambian las componentes
+
+### Datos
+La base original está en:
+
+```
+raw.entidades_rl
+```
+
+Puedes usarla para crear nuevas variables o reglas.
 
 ---
 
-## Uso en SQL
+## Explora y analiza los resultados
 
-En SQL se recomienda ejecutar cada archivo por separado.
+No basta con correr el pipeline. Es importante **entender qué está pasando**.
 
-### Orden sugerido
+Algunas sugerencias:
 
-```
-t02_funciones_comparacion.sql
-t01_bloqueo.sql
-t03_comparaciones.sql
-t04_creacion_score.sql
-t05_scores_cercanos.sql
-t06_grafo.sql
-```
-
-
-### Por qué paso a paso
-
-- Permite validar resultados intermedios  
-- Facilita debugging  
-- Hace visible la lógica del pipeline  
+- Visualizar la distribución de scores
+- Identificar thresholds razonables
+- Comparar resultados antes vs después de tus cambios
+- Analizar componentes grandes
+- Detectar:
+  - falsos positivos
+  - falsos negativos
 
 ---
 
-## Uso en Python
+## ¿Cómo trabajar?
 
-Para correr todo el pipeline:
-
-```
-python run_pipeline.py
-```
-
-
-O desde otro script o notebook:
+1. Trabaja de forma individual en una nueva rama:
 
 ```
-from run_pipeline import run_record_linkage_pipeline
-
-results = run_record_linkage_pipeline(df_involved, k=3, tau=0.95)
+rl_<tu_nombre>
 ```
 
+2. Genera uno o más notebooks:
+
+```
+notebooks/t10_record_linkage_<tu_nombre>.ipynb
+```
+
+3. Para modificar el código:
+   - crea una copia en:
+
+```
+record_linkage/src_<tu_nombre>/
+```
+
+   - o mejora funciones existentes  
+   - mantén el código limpio y documentado
+
+4. Al finalizar, crea un **merge request** hacia la rama:
+
+```
+rl
+```
 
 ---
 
-## Input esperado
+## Experimenta
 
-El pipeline requiere un DataFrame con las siguientes columnas:
-
-```
-name
-first_surname
-second_surname
-gender
-age
-capture_date
-```
-
-
-Ejemplo:
-
-```
-import pandas as pd
-
-df = pd.DataFrame([
-{
-"name": "Ana",
-"first_surname": "López",
-"second_surname": "Pérez",
-"gender": "F",
-"age": 30,
-"capture_date": "2024-01-15",
-}
-])
-```
-
+- Ejecuta el pipeline múltiples veces con distintos parámetros
+- Compara resultados
+- Visualiza datos
+- Analiza casos específicos
+- Mantén tu trabajo ordenado
 
 ---
 
-## Outputs principales
+## Propón y valida mejoras
 
-El pipeline regresa un diccionario con:
+Cuando identifiques una posible mejora:
 
-
-```
-{
-"blocking_base": ...,
-"blocking_candidate_pairs": ...,
-"comparison_features": ...,
-"match_scores": ...,
-"filtered_edges": ...,
-"entity_members": ...,
-"entity_components": ...
-}
-```
-
-
-### Interpretación
-
-- match_scores: similitud entre pares  
-- filtered_edges: conexiones confiables  
-- entity_members: pertenencia a grupo  
-- entity_components: grupos finales  
+1. Implementa el cambio  
+2. Explica por qué debería funcionar mejor  
+3. Valida los resultados en tu notebook  
+4. Compara antes vs después  
 
 ---
 
-## Parámetros clave
+## Sé curioso
 
-### k
+Este proyecto es un espacio para explorar:
 
-Número máximo de vecinos por nodo:
+- prueba combinaciones distintas  
+- cuestiona los resultados  
+- revisa documentación  
+- documenta lo que aprendes  
 
-
-```
-k=3
-
-```
-
-
-### tau
-
-Umbral mínimo de score:
-
-
-```
-tau = 0.95
-```
-
+No hay una única solución correcta.  
+Lo importante es que **justifiques tus decisiones con evidencia**.
 
 ---
 
-## Lógica del pipeline
+## Evaluación
 
-```
-Datos originales
-↓
-Bloqueo
-↓
-Pares candidatos
-↓
-Comparaciones
-↓
-Score
-↓
-Filtrado (top-k + umbral)
-↓
-Grafo
-↓
-Componentes conectadas
-↓
-Grupos de registros
-```
+Se evaluará:
 
+1. **Calidad del código**  
+   (limpio, claro, documentado)
+
+2. **Análisis**  
+   (evidencia de experimentación)
+
+3. **Resultados**  
+   (los cambios tienen sentido)
+
+4. **Documentación**  
+   (explicas qué hiciste y por qué)
+
+5. **Historial de commits**  
+   (claros, frecuentes y bien descritos)
 
 ---
 
-## Notas
+## Importante
 
-- El score no es universal  
-- Los pesos dependen del problema  
-- Este pipeline es intencionalmente simple y transparente  
-- En un caso real se recomienda:
-  - validación manual  
-  - datos etiquetados  
-  - ajuste de umbrales  
+Este es un **proyecto individual**.  
+El trabajo debe reflejar tus propias decisiones y análisis.
 
----
+Realiza commits claros, por ejemplo:
 
-## Resultado final
-
-El pipeline transforma registros individuales en:
-
-grupos de registros que probablemente representan la misma entidad
-
-
-
-
+```
+git add notebooks/t10_record_linkage.ipynb record_linkage/src/t02_funciones_comparacion.py
+git commit -m "Agrega métrica Jaro-Winkler para similitud de nombres"
+```

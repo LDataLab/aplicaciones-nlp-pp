@@ -1,9 +1,10 @@
 import pandas as pd
+from collections import defaultdict, deque
 
 
-def build_connected_components(filtered_edges, blocking_base=None):
+def build_adjacency_from_edges(filtered_edges, undirected=True):
     """
-    Encuentra componentes conectadas a partir de aristas filtradas.
+    Construye una lista de adyacencia a partir de filtered_edges.
 
     Parámetros
     ----------
@@ -11,174 +12,259 @@ def build_connected_components(filtered_edges, blocking_base=None):
         DataFrame con columnas:
         - node_left
         - node_right
-        - match_score
 
-    blocking_base : pandas.DataFrame, optional
-        DataFrame con mapeo de person_id a original_id.
-        Columnas esperadas:
-        - person_id
-        - original_id
-        Si se proporciona, los component_members contendrán original_id.
-        Si no, contendrán person_id.
-
-    Regresa
-    -------
-    entity_members : pandas.DataFrame
-        DataFrame con:
-        - component_id
-        - person_id
-        - original_id (si blocking_base fue proporcionado)
-
-    entity_components : pandas.DataFrame
-        DataFrame con:
-        - component_id
-        - component_size
-        - component_members (person_id o original_id según blocking_base)
-        - component_members_original_id (si blocking_base fue proporcionado)
-    """
-    # Crear mapeo person_id -> original_id si se proporciona blocking_base
-    person_to_original = None
-    if blocking_base is not None:
-        person_to_original = dict(
-            zip(blocking_base["person_id"], blocking_base["original_id"])
-        )
-
-    # -----------------------------------------------------
-    # 1. Construir lista de adyacencia
-    # -----------------------------------------------------
-    graph = {}
-
-    for _, row in filtered_edges.iterrows():
-        left = row["node_left"]
-        right = row["node_right"]
-
-        if left not in graph:
-            graph[left] = set()
-        if right not in graph:
-            graph[right] = set()
-
-        graph[left].add(right)
-        graph[right].add(left)
-
-    # -----------------------------------------------------
-    # 2. Buscar componentes conectadas con DFS
-    # -----------------------------------------------------
-    visited = set()
-    components = []
-    component_id = 0
-
-    for node in sorted(graph.keys()):
-        if node in visited:
-            continue
-
-        component_id += 1
-        stack = [node]
-        current_component = []
-
-        while stack:
-            current_node = stack.pop()
-
-            if current_node in visited:
-                continue
-
-            visited.add(current_node)
-            current_component.append(current_node)
-
-            for neighbor in graph[current_node]:
-                if neighbor not in visited:
-                    stack.append(neighbor)
-
-        sorted_component = sorted(current_component)
-
-        # Mapear a original_id si está disponible
-        if person_to_original is not None:
-            original_ids = [
-                person_to_original.get(pid) for pid in sorted_component
-            ]
-            components.append(
-                {
-                    "component_id": component_id,
-                    "component_members": sorted_component,
-                    "component_members_original_id": original_ids,
-                }
-            )
-        else:
-            components.append(
-                {
-                    "component_id": component_id,
-                    "component_members": sorted_component,
-                }
-            )
-
-    # -----------------------------------------------------
-    # 3. Tabla de membresía
-    # -----------------------------------------------------
-    member_rows = []
-
-    for component in components:
-        for i, person_id in enumerate(component["component_members"]):
-            row = {
-                "component_id": component["component_id"],
-                "person_id": person_id,
-            }
-            if person_to_original is not None:
-                row["original_id"] = component["component_members_original_id"][i]
-            member_rows.append(row)
-
-    entity_members = pd.DataFrame(member_rows)
-
-    # -----------------------------------------------------
-    # 4. Tabla resumen de componentes
-    # -----------------------------------------------------
-    if person_to_original is not None:
-        entity_components = pd.DataFrame(
-            [
-                {
-                    "component_id": c["component_id"],
-                    "component_members": c["component_members"],
-                    "component_members_original_id": c["component_members_original_id"],
-                }
-                for c in components
-            ]
-        )
-    else:
-        entity_components = pd.DataFrame(components)
-
-    entity_components["component_size"] = entity_components["component_members"].apply(len)
-
-    entity_components = entity_components.sort_values(
-        ["component_size", "component_id"],
-        ascending=[False, True]
-    ).reset_index(drop=True)
-
-    return entity_members, entity_components
-
-
-def run_graph_components(filtered_edges, blocking_base=None):
-    """
-    Wrapper que ejecuta la detección de componentes conectadas.
-
-    Parámetros
-    ----------
-    filtered_edges : pandas.DataFrame
-        Aristas filtradas con node_left, node_right, match_score
-
-    blocking_base : pandas.DataFrame, optional
-        Mapeo de person_id a original_id. Si no se proporciona,
-        los componentes solo contendrán person_ids.
+    undirected : bool
+        Si True, agrega aristas en ambos sentidos.
 
     Regresa
     -------
     dict
-        Diccionario con:
-        - entity_members
-        - entity_components
+        Diccionario nodo -> set(vecinos)
+    """
+    required = {"node_left", "node_right"}
+    missing = required - set(filtered_edges.columns)
+    if missing:
+        raise ValueError(f"Faltan columnas requeridas: {missing}")
+
+    adj = defaultdict(set)
+
+    for left, right in filtered_edges[["node_left", "node_right"]].itertuples(index=False):
+        adj[left].add(right)
+        if undirected:
+            adj[right].add(left)
+
+    # Asegurar que todos los nodos aparezcan aunque no tengan vecinos
+    all_nodes = set(filtered_edges["node_left"]).union(filtered_edges["node_right"])
+    for node in all_nodes:
+        adj[node]
+
+    return dict(adj)
+
+
+def find_components_dfs(adj):
+    """
+    Encuentra componentes conectadas usando DFS iterativo.
+    """
+    visited = set()
+    components = []
+
+    for start in sorted(adj):
+        if start in visited:
+            continue
+
+        stack = [start]
+        component = []
+
+        while stack:
+            node = stack.pop()   # DFS usa pop()
+            if node in visited:
+                continue
+
+            visited.add(node)
+            component.append(node)
+
+            # sorted(..., reverse=True) para recorrido estable
+            for neighbor in sorted(adj[node], reverse=True):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+
+        components.append(sorted(component))
+
+    return components
+
+
+def find_components_bfs(adj):
+    """
+    Encuentra componentes conectadas usando BFS.
+    """
+    visited = set()
+    components = []
+
+    for start in sorted(adj):
+        if start in visited:
+            continue
+
+        queue = deque([start])
+        visited.add(start)
+        component = []
+
+        while queue:
+            node = queue.popleft()
+            component.append(node)
+
+            for neighbor in sorted(adj[node]):
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+        components.append(sorted(component))
+
+    return components
+
+
+def find_components_dsu(filtered_edges):
+    """
+    Encuentra componentes conectadas usando Union-Find (DSU).
+    """
+    parent = {}
+    rank = {}
+
+    def find(x):
+        if x not in parent:
+            parent[x] = x
+            rank[x] = 0
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+
+    def union(x, y):
+        root_x = find(x)
+        root_y = find(y)
+
+        if root_x == root_y:
+            return
+
+        if rank[root_x] < rank[root_y]:
+            parent[root_x] = root_y
+        elif rank[root_x] > rank[root_y]:
+            parent[root_y] = root_x
+        else:
+            parent[root_y] = root_x
+            rank[root_x] += 1
+
+    for left, right in filtered_edges[["node_left", "node_right"]].itertuples(index=False):
+        union(left, right)
+
+    all_nodes = set(filtered_edges["node_left"]).union(filtered_edges["node_right"])
+
+    groups = defaultdict(list)
+    for node in all_nodes:
+        groups[find(node)].append(node)
+
+    components = [sorted(nodes) for nodes in groups.values()]
+    components = sorted(components, key=lambda c: (-len(c), c[0]))
+
+    return components
+
+
+def format_components_output(components, blocking_base=None):
+    """
+    Convierte la lista de componentes en:
+    - entity_members
+    - entity_components
+    """
+    person_to_original = None
+    if blocking_base is not None:
+        required = {"person_id", "original_id"}
+        missing = required - set(blocking_base.columns)
+        if missing:
+            raise ValueError(f"blocking_base no contiene columnas requeridas: {missing}")
+
+        person_to_original = dict(
+            zip(blocking_base["person_id"], blocking_base["original_id"])
+        )
+
+    component_rows = []
+    member_rows = []
+
+    for component_id, members in enumerate(components, start=1):
+        row = {
+            "component_id": component_id,
+            "component_members": members,
+            "component_size": len(members),
+        }
+
+        if person_to_original is not None:
+            original_ids = [person_to_original.get(pid) for pid in members]
+            row["component_members_original_id"] = original_ids
+        else:
+            original_ids = None
+
+        component_rows.append(row)
+
+        for i, person_id in enumerate(members):
+            member_row = {
+                "component_id": component_id,
+                "person_id": person_id,
+            }
+            if original_ids is not None:
+                member_row["original_id"] = original_ids[i]
+            member_rows.append(member_row)
+
+    entity_members = pd.DataFrame(member_rows)
+    entity_components = pd.DataFrame(component_rows)
+
+    if not entity_components.empty:
+        entity_components = entity_components.sort_values(
+            ["component_size", "component_id"],
+            ascending=[False, True]
+        ).reset_index(drop=True)
+
+    return entity_members, entity_components
+
+
+def build_connected_components(filtered_edges, blocking_base=None, method="dfs", undirected=True):
+    """
+    Encuentra componentes conectadas usando el método elegido.
+
+    Parámetros
+    ----------
+    filtered_edges : pandas.DataFrame
+        DataFrame con columnas:
+        - node_left
+        - node_right
+        - match_score (opcional, no se usa para las componentes)
+
+    blocking_base : pandas.DataFrame, optional
+        DataFrame con person_id y original_id.
+
+    method : str
+        - "dfs"
+        - "bfs"
+        - "dsu"
+
+    undirected : bool
+        Si True, trata el grafo como no dirigido.
+
+    Regresa
+    -------
+    tuple
+        entity_members, entity_components
+    """
+    if filtered_edges.empty:
+        empty_members = pd.DataFrame(columns=["component_id", "person_id"])
+        empty_components = pd.DataFrame(columns=["component_id", "component_members", "component_size"])
+        return empty_members, empty_components
+
+    if method == "dsu":
+        components = find_components_dsu(filtered_edges)
+    else:
+        adj = build_adjacency_from_edges(filtered_edges, undirected=undirected)
+
+        if method == "dfs":
+            components = find_components_dfs(adj)
+        elif method == "bfs":
+            components = find_components_bfs(adj)
+        else:
+            raise ValueError("method debe ser 'dfs', 'bfs' o 'dsu'")
+
+    return format_components_output(components, blocking_base=blocking_base)
+
+
+def run_graph_components(filtered_edges, blocking_base=None, method="dfs", undirected=True):
+    """
+    Wrapper para ejecutar el proceso completo.
     """
     entity_members, entity_components = build_connected_components(
-        filtered_edges, blocking_base=blocking_base
+        filtered_edges=filtered_edges,
+        blocking_base=blocking_base,
+        method=method,
+        undirected=undirected,
     )
 
     return {
         "entity_members": entity_members,
         "entity_components": entity_components,
+        "method": method,
+        "total_components": entity_components["component_id"].nunique() if not entity_components.empty else 0,
     }
