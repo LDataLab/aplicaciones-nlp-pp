@@ -173,38 +173,19 @@ rl_<tu_nombre>
 notebooks/t10_record_linkage_<tu_nombre>.ipynb
 ```
 
+
 3. Modificación del código (`src`):
 
-Para poder evaluar correctamente los cambios, es importante que se mantenga una referencia clara al código original.
+- Trabajarás sobre **tu propia rama**, por lo que puedes modificar directamente el código dentro de `record_linkage/src`.
 
-- Primero, realiza una copia completa del directorio:
-
-```
-record_linkage/src
-```
-
-- Renombra la copia como:
-
-```
-record_linkage/src_<tu_nombre>
-```
-
-- Haz un **commit inicial sin modificaciones** (solo la copia del código original). Esto me permitirá comparar claramente los cambios que realices después.
-
-- A partir de ese punto, realiza todas tus modificaciones y referencias al código en:
-
-```
-record_linkage/src_<tu_nombre>
-```
-
-- No modifiques directamente la carpeta original `src`.
+- No es necesario duplicar la carpeta. Los cambios se revisarán a través del historial de commits y el merge request.
 
 - Mantén el código limpio, ordenado y documentado.
 
 4. Realiza commits claros, por ejemplo:
 
 ```
-git add notebooks/t10_record_linkage<tu_nombre>.ipynb record_linkage/src_<tu_nombre>/t02_funciones_comparacion.py
+git add notebooks/t10_record_linkage<tu_nombre>.ipynb record_linkage/src/t02_funciones_comparacion.py
 
 git commit -m "Agrega métrica Jaro-Winkler para similitud de nombres"
 
