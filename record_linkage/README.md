@@ -16,38 +16,44 @@ No se trata solo de ejecutar código, sino de:
 El pipeline está organizado en 6 fases:
 
 ```
-1. BLOQUEO            -> record_linkage/src/t01_bloqueo.py
+1. BLOQUEO            
+    -> record_linkage/src/t01_bloqueo.py
    Reduce el número de pares a comparar
 
-2. SIMILITUD          -> record_linkage/src/t02_funciones_comparacion.py
+2. SIMILITUD          
+    -> record_linkage/src/t02_funciones_comparacion.py
    Define métricas de comparación entre registros
-
-3. COMPARACIONES      -> record_linkage/src/t03_comparaciones.py
+    -> record_linkage/src/t03_comparaciones.py
    Calcula similitud para todos los pares candidatos
 
-4. SCORING            -> record_linkage/src/t04_creacion_score.py
+3. SCORE           
+    -> record_linkage/src/t04_creacion_score.py
    Combina métricas en un score final
 
-5. FILTROS            -> record_linkage/src/t05_scores_cercanos.py
+4. FILTROS            
+    -> record_linkage/src/t05_scores_cercanos.py
    Selecciona los pares más prometedores
 
-6. EMPAREJAMIENTO     -> record_linkage/src/t06_grafo.py
+5. EMPAREJAMIENTO     
+    -> record_linkage/src/t06_grafo.py
    Agrupa registros en componentes conectadas
+
+6. VALIDACIÓN
+    Exploración de resultados
 ```
 
 El notebook:
 
-```
+```bash
 notebooks/t10_record_linkage.ipynb
 ```
 
 orquesta todo el pipeline.
 
----
 
 ## ¿Qué puedes modificar?
 
-Puedes intervenir en **cualquiera de las etapas del pipeline**. Algunas ideas:
+Puedes intervenir en cualquiera de las etapas del pipeline. Algunas ideas:
 
 ### Bloqueo
 - Probar diferentes estrategias (más estrictas o más laxas)
@@ -84,13 +90,13 @@ Puedes usarla para crear nuevas variables o reglas.
 
 No basta con correr el pipeline. Es importante **entender qué está pasando**.
 
-Algunas sugerencias:
+Realiza:
 
-- Visualizar la distribución de scores
-- Identificar thresholds razonables
-- Comparar resultados antes vs después de tus cambios
-- Analizar componentes grandes
-- Detectar:
+- Visualización de la distribución de scores
+- Identifica thresholds razonables
+- Compara resultados antes vs después de tus cambios
+- Analiza componentes grandes
+- Detecta:
   - falsos positivos
   - falsos negativos
 
@@ -110,25 +116,20 @@ rl_<tu_nombre>
 notebooks/t10_record_linkage_<tu_nombre>.ipynb
 ```
 
-3. Para modificar el código:
-   - crea una copia en:
+3. Modifica el código:
 
-```
-record_linkage/src_<tu_nombre>/
-```
+    - mejora funciones existentes  
+    - mantén el código limpio y documentado
+      
 
-   - o mejora funciones existentes  
-   - mantén el código limpio y documentado
-
-4. Al finalizar, crea un **merge request** hacia la rama:
+5. Al finalizar, crea un **merge request** hacia la rama:
 
 ```
 rl
 ```
 
----
 
-## Experimenta
+### Experimenta
 
 - Ejecuta el pipeline múltiples veces con distintos parámetros
 - Compara resultados
@@ -136,9 +137,8 @@ rl
 - Analiza casos específicos
 - Mantén tu trabajo ordenado
 
----
 
-## Propón y valida mejoras
+### Propón y valida mejoras
 
 Cuando identifiques una posible mejora:
 
@@ -147,9 +147,8 @@ Cuando identifiques una posible mejora:
 3. Valida los resultados en tu notebook  
 4. Compara antes vs después  
 
----
 
-## Sé curioso
+### Sé curioso
 
 Este proyecto es un espacio para explorar:
 
@@ -182,16 +181,17 @@ Se evaluará:
 5. **Historial de commits**  
    (claros, frecuentes y bien descritos)
 
----
 
-## Importante
+### Importante
 
 Este es un **proyecto individual**.  
+
 El trabajo debe reflejar tus propias decisiones y análisis.
 
 Realiza commits claros, por ejemplo:
 
 ```
 git add notebooks/t10_record_linkage.ipynb record_linkage/src/t02_funciones_comparacion.py
+
 git commit -m "Agrega métrica Jaro-Winkler para similitud de nombres"
 ```
