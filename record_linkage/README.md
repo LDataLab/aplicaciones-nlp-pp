@@ -11,7 +11,7 @@ No se trata solo de ejecutar código, sino de:
 
 ---
 
-## Estructura del pipeline
+## 1. Estructura del pipeline
 
 El pipeline está organizado en 6 fases:
 
@@ -39,7 +39,7 @@ El pipeline está organizado en 6 fases:
    Agrupa registros en componentes conectadas
 
 6. VALIDACIÓN
-    Exploración de resultados
+   Exploración y análisis de resultados
 ```
 
 El notebook:
@@ -50,8 +50,9 @@ notebooks/t10_record_linkage.ipynb
 
 orquesta todo el pipeline.
 
+---
 
-## ¿Qué puedes modificar?
+## 2. ¿Qué puedes modificar?
 
 Puedes intervenir en cualquiera de las etapas del pipeline. Algunas ideas:
 
@@ -60,7 +61,7 @@ Puedes intervenir en cualquiera de las etapas del pipeline. Algunas ideas:
 - Evaluar cómo cambia el número de pares candidatos
 
 ### Similitud
-- Probar métricas adicionales (ej. Jaro-Winkler, Levenshtein, etc.)
+- Probar métricas adicionales (ej. Jaro-Winkler, Levenshtein, Jaccard, etc.)
 - Incorporar nuevas variables (edad, reglas específicas, etc.)
 
 ### Scoring
@@ -73,101 +74,69 @@ Puedes intervenir en cualquiera de las etapas del pipeline. Algunas ideas:
 
 ### Emparejamiento (grafos)
 - Comparar métodos (DFS, BFS, DSU)
-- Analizar cómo cambian las componentes
+- Analizar cómo (y si) cambian las componentes
 
-### Datos
+---
+
+## 3. Datos
+
 La base original está en:
 
 ```
 raw.entidades_rl
 ```
 
-Puedes usarla para crear nuevas variables o reglas.
+La base limpia está en:
+
+```
+clean.entidades_rl
+```
+
+También puedes descargar los datos desde AWS:
+
+```
+aws s3 cp s3://egobiernoytp-nlp/entidades.csv data/entidades.csv
+```
 
 ---
 
-## Explora y analiza los resultados
+## 4. Análisis y validación
 
-No basta con correr el pipeline. Es importante **entender qué está pasando**.
+### Explora y analiza los resultados
 
-Realiza:
+No basta con correr el pipeline. Es importante **entender qué está pasando en el código**, por lo que tendrás que revisarlo con detalle.
 
-- Visualización de la distribución de scores
-- Identifica thresholds razonables
-- Compara resultados antes vs después de tus cambios
-- Analiza componentes grandes
-- Detecta:
+Además de lo que ya está en el notebook, realiza:
+
+- Visualización de:
+  - métricas de exploración de datos en NLP
+  - distribución de scores
+- Identificación de thresholds razonables
+- Ejecución del pipeline múltiples veces con distintos parámetros
+- Comparación de resultados antes vs después de tus cambios:
+  - analiza casos específicos
+  - cuestiona resultados
+- Análisis de componentes grandes
+- Identificación de:
   - falsos positivos
   - falsos negativos
+- Documentación de lo aprendido en el notebook y en el código
+
+
+
+### Organización
+
+- Mantén tu trabajo ordenado: esto facilita la evaluación y te ayuda a estructurar mejor tus ideas.
+
 
 ---
 
-## ¿Cómo trabajar?
-
-1. Trabaja de forma individual en una nueva rama:
-
-```
-rl_<tu_nombre>
-```
-
-2. Genera uno o más notebooks:
-
-```
-notebooks/t10_record_linkage_<tu_nombre>.ipynb
-```
-
-3. Modifica el código:
-
-    - mejora funciones existentes  
-    - mantén el código limpio y documentado
-      
-
-5. Al finalizar, crea un **merge request** hacia la rama:
-
-```
-rl
-```
-
-
-### Experimenta
-
-- Ejecuta el pipeline múltiples veces con distintos parámetros
-- Compara resultados
-- Visualiza datos
-- Analiza casos específicos
-- Mantén tu trabajo ordenado
-
-
-### Propón y valida mejoras
-
-Cuando identifiques una posible mejora:
-
-1. Implementa el cambio  
-2. Explica por qué debería funcionar mejor  
-3. Valida los resultados en tu notebook  
-4. Compara antes vs después  
-
-
-### Sé curioso
-
-Este proyecto es un espacio para explorar:
-
-- prueba combinaciones distintas  
-- cuestiona los resultados  
-- revisa documentación  
-- documenta lo que aprendes  
-
-No hay una única solución correcta.  
-Lo importante es que **justifiques tus decisiones con evidencia**.
-
----
-
-## Evaluación
+## 5. Evaluación
 
 Se evaluará:
 
 1. **Calidad del código**  
-   (limpio, claro, documentado)
+   (limpio, claro, documentado, ordenado)
 
 2. **Análisis**  
    (evidencia de experimentación)
@@ -181,17 +150,81 @@ Se evaluará:
 5. **Historial de commits**  
    (claros, frecuentes y bien descritos)
 
+6. **Los puntos del apartado 4. Análisis y validación**
 
-### Importante
+    No hay una única solución correcta.  
+    Lo importante es que **justifiques tus decisiones con evidencia**.
 
-Este es un **proyecto individual**.  
+
+**Sean curiosos.**
+
+---
+## 6. Entrega
+
+1. La entrega y evaluación es **individual**. En el repositorio de la clase (`aplicaciones-nlp-pp`), crea una nueva rama:
+
+```
+rl_<tu_nombre>
+```
+
+2. Genera uno o más notebooks:
+
+```
+notebooks/t10_record_linkage_<tu_nombre>.ipynb
+```
+
+3. Modificación del código (`src`):
+
+Para poder evaluar correctamente los cambios, es importante que se mantenga una referencia clara al código original.
+
+- Primero, realiza una copia completa del directorio:
+
+```
+record_linkage/src
+```
+
+- Renombra la copia como:
+
+```
+record_linkage/src_<tu_nombre>
+```
+
+- Haz un **commit inicial sin modificaciones** (solo la copia del código original). Esto me permitirá comparar claramente los cambios que realices después.
+
+- A partir de ese punto, realiza todas tus modificaciones y referencias al código en:
+
+```
+record_linkage/src_<tu_nombre>
+```
+
+- No modifiques directamente la carpeta original `src`.
+
+- Mantén el código limpio, ordenado y documentado.
+
+4. Realiza commits claros, por ejemplo:
+
+```
+git add notebooks/t10_record_linkage<tu_nombre>.ipynb record_linkage/src_<tu_nombre>/t02_funciones_comparacion.py
+
+git commit -m "Agrega métrica Jaro-Winkler para similitud de nombres"
+
+```
+
+5. Al finalizar, crea un **merge request** hacia la rama:
+
+```
+rl
+```
+
+- Esto permitirá revisar tus cambios respecto al código original.
+
 
 El trabajo debe reflejar tus propias decisiones y análisis.
 
-Realiza commits claros, por ejemplo:
+---
 
-```
-git add notebooks/t10_record_linkage.ipynb record_linkage/src/t02_funciones_comparacion.py
+Si tienen dudas, escríbanme.
 
-git commit -m "Agrega métrica Jaro-Winkler para similitud de nombres"
-```
+¡Suerte!
+
+E.
